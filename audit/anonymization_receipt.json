@@ -1,0 +1,9 @@
+{
+  "schema_version": "1.0.0",
+  "candidate_stubs_total": 100,
+  "candidate_stubs_typecheck_pass": 100,
+  "anonymized_stubs_total": 100,
+  "anonymized_stubs_typecheck_pass": 100,
+  "anonymization_level": "wrapper_alias_over_proof_free_specs",
+  "note": "All 100 standard stubs and 100 wrapper-anonymized stubs import ONLY proof-free `YangmingLean.Bench.T*_Spec` (zero reference proofs; `B*_Bridge` hidden in T2). Note: wrapper-anonymized stubs hide task IDs, filenames, natural-language prompts, and theorem names while aliasing `T*_Spec` types; deep structural AST renaming of `Core.*` is scheduled for v1.1."
+}

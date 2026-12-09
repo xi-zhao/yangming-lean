@@ -1,0 +1,2750 @@
+{
+  "schema_version": "1.0.0",
+  "solver": "Z3 version 4.15.4 - 64 bit (native SMT-LIB2 QF_LIA incremental)",
+  "elapsed_seconds": 0.06,
+  "switches": [
+    "A0_noValenceTi",
+    "A1_valencedYi",
+    "A2_flatTiYi",
+    "A3_praxisNeedsValence",
+    "A4_immediateUnity",
+    "A5_unobstructedDelay",
+    "A6_knowledgeMonism",
+    "A7_activeLiangzhi",
+    "A8_exhaustiveExtGewu",
+    "A9_unseenRealism",
+    "A10_diffLove",
+    "A11_impartialSym"
+  ],
+  "switch_stats": [
+    {
+      "id": "A0",
+      "name": "A0_noValenceTi",
+      "module": "M6",
+      "zh": "无善无恶心之体",
+      "en": "Unvalenced mind-substance (Ti)",
+      "mus_count": 2,
+      "muses": [
+        "MUS-1",
+        "MUS-2"
+      ],
+      "mcs_enabled_count": 32,
+      "mcs_enabled_frac": 0.6667,
+      "sat_enabled_count": 837,
+      "sat_survival_rate": 0.4087
+    },
+    {
+      "id": "A1",
+      "name": "A1_valencedYi",
+      "module": "M6",
+      "zh": "有善有恶意之动",
+      "en": "Valenced aroused intention (Yi)",
+      "mus_count": 1,
+      "muses": [
+        "MUS-1"
+      ],
+      "mcs_enabled_count": 32,
+      "mcs_enabled_frac": 0.6667,
+      "sat_enabled_count": 864,
+      "sat_survival_rate": 0.4219
+    },
+    {
+      "id": "A2",
+      "name": "A2_flatTiYi",
+      "module": "M6",
+      "zh": "体用扁平无分",
+      "en": "Flat Ti=Yi collapse (Yi ⊆ Ti)",
+      "mus_count": 2,
+      "muses": [
+        "MUS-1",
+        "MUS-2"
+      ],
+      "mcs_enabled_count": 32,
+      "mcs_enabled_frac": 0.6667,
+      "sat_enabled_count": 837,
+      "sat_survival_rate": 0.4087
+    },
+    {
+      "id": "A3",
+      "name": "A3_praxisNeedsValence",
+      "module": "M3×M6",
+      "zh": "行动须善恶可辨",
+      "en": "Unobscured praxis needs valence",
+      "mus_count": 1,
+      "muses": [
+        "MUS-2"
+      ],
+      "mcs_enabled_count": 40,
+      "mcs_enabled_frac": 0.8333,
+      "sat_enabled_count": 981,
+      "sat_survival_rate": 0.479
+    },
+    {
+      "id": "A4",
+      "name": "A4_immediateUnity",
+      "module": "M3",
+      "zh": "知行合一零延迟",
+      "en": "Immediate unity of liangzhi & act",
+      "mus_count": 2,
+      "muses": [
+        "MUS-2",
+        "MUS-3"
+      ],
+      "mcs_enabled_count": 36,
+      "mcs_enabled_frac": 0.75,
+      "sat_enabled_count": 855,
+      "sat_survival_rate": 0.4175
+    },
+    {
+      "id": "A5",
+      "name": "A5_unobstructedDelay",
+      "module": "M3×M4",
+      "zh": "未遮蔽闻见延迟",
+      "en": "Unobstructed hearsay delay",
+      "mus_count": 2,
+      "muses": [
+        "MUS-3",
+        "MUS-5"
+      ],
+      "mcs_enabled_count": 30,
+      "mcs_enabled_frac": 0.625,
+      "sat_enabled_count": 831,
+      "sat_survival_rate": 0.4058
+    },
+    {
+      "id": "A6",
+      "name": "A6_knowledgeMonism",
+      "module": "M3",
+      "zh": "知无二知",
+      "en": "Knowledge monism (info → liangzhi)",
+      "mus_count": 2,
+      "muses": [
+        "MUS-3",
+        "MUS-5"
+      ],
+      "mcs_enabled_count": 30,
+      "mcs_enabled_frac": 0.625,
+      "sat_enabled_count": 831,
+      "sat_survival_rate": 0.4058
+    },
+    {
+      "id": "A7",
+      "name": "A7_activeLiangzhi",
+      "module": "M5",
+      "zh": "良知现成发动",
+      "en": "Active unobstructed liangzhi",
+      "mus_count": 2,
+      "muses": [
+        "MUS-2",
+        "MUS-4"
+      ],
+      "mcs_enabled_count": 36,
+      "mcs_enabled_frac": 0.75,
+      "sat_enabled_count": 855,
+      "sat_survival_rate": 0.4175
+    },
+    {
+      "id": "A8",
+      "name": "A8_exhaustiveExtGewu",
+      "module": "M1×M4",
+      "zh": "强外在穷理格物",
+      "en": "Exhaustive externalist gewu",
+      "mus_count": 2,
+      "muses": [
+        "MUS-4",
+        "MUS-5"
+      ],
+      "mcs_enabled_count": 30,
+      "mcs_enabled_frac": 0.625,
+      "sat_enabled_count": 831,
+      "sat_survival_rate": 0.4058
+    },
+    {
+      "id": "A9",
+      "name": "A9_unseenRealism",
+      "module": "M2",
+      "zh": "深山花树实在论",
+      "en": "Realism of unobserved things",
+      "mus_count": 2,
+      "muses": [
+        "MUS-4",
+        "MUS-5"
+      ],
+      "mcs_enabled_count": 30,
+      "mcs_enabled_frac": 0.625,
+      "sat_enabled_count": 831,
+      "sat_survival_rate": 0.4058
+    },
+    {
+      "id": "A10",
+      "name": "A10_diffLove",
+      "module": "M8",
+      "zh": "儒家爱有差等",
+      "en": "Confucian graded love (houbo)",
+      "mus_count": 1,
+      "muses": [
+        "MUS-6"
+      ],
+      "mcs_enabled_count": 24,
+      "mcs_enabled_frac": 0.5,
+      "sat_enabled_count": 663,
+      "sat_survival_rate": 0.3237
+    },
+    {
+      "id": "A11",
+      "name": "A11_impartialSym",
+      "module": "M8",
+      "zh": "墨家兼爱无差等",
+      "en": "Mohist impartial symmetry",
+      "mus_count": 1,
+      "muses": [
+        "MUS-6"
+      ],
+      "mcs_enabled_count": 24,
+      "mcs_enabled_frac": 0.5,
+      "sat_enabled_count": 663,
+      "sat_survival_rate": 0.3237
+    }
+  ],
+  "total": 4096,
+  "sat_count": 1989,
+  "unsat_count": 2107,
+  "lean_kernel_exact_match": true,
+  "domain_checks": [
+    {
+      "label": "canonical_3_2_2_2",
+      "dims": {
+        "State": 3,
+        "Thing": 2,
+        "Norm": 2,
+        "Time": 2
+      },
+      "sat_count": 1989,
+      "unsat_count": 2107,
+      "matches_lean_4096": true,
+      "elapsed_seconds": 0.06,
+      "note": "Matches Lean `canonicalModel`"
+    },
+    {
+      "label": "stability_4_3_3_2",
+      "dims": {
+        "State": 4,
+        "Thing": 3,
+        "Norm": 3,
+        "Time": 2
+      },
+      "sat_count": 1989,
+      "unsat_count": 2107,
+      "matches_lean_4096": true,
+      "elapsed_seconds": 0.0776,
+      "note": "Larger carrier stability cross-check"
+    },
+    {
+      "label": "submin_state_2",
+      "dims": {
+        "State": 2,
+        "Thing": 2,
+        "Norm": 2,
+        "Time": 2
+      },
+      "sat_count": 1701,
+      "unsat_count": 2395,
+      "matches_lean_4096": false,
+      "elapsed_seconds": 0.0548,
+      "note": "Tests tightness of |State| >= 3 (A0 ∧ A1 needs 3 distinct states)"
+    },
+    {
+      "label": "submin_thing_1",
+      "dims": {
+        "State": 3,
+        "Thing": 1,
+        "Norm": 2,
+        "Time": 2
+      },
+      "sat_count": 1326,
+      "unsat_count": 2770,
+      "matches_lean_4096": false,
+      "elapsed_seconds": 0.0477,
+      "note": "Tests tightness of |Thing| >= 2 (A10 strict priority needs 2 things)"
+    },
+    {
+      "label": "submin_norm_1",
+      "dims": {
+        "State": 3,
+        "Thing": 2,
+        "Norm": 1,
+        "Time": 1
+      },
+      "sat_count": 1872,
+      "unsat_count": 2224,
+      "matches_lean_4096": false,
+      "elapsed_seconds": 0.0531,
+      "note": "Tests tightness of |Norm|×|Time| >= 2 (A4 ∧ A5 ∧ A7)"
+    }
+  ],
+  "muses": [
+    {
+      "id": "MUS-1",
+      "lean_def": "mus1_Tianquan",
+      "module_span": "M6",
+      "size": 3,
+      "short": [
+        "A0",
+        "A1",
+        "A2"
+      ],
+      "switches": [
+        "A0_noValenceTi",
+        "A1_valencedYi",
+        "A2_flatTiYi"
+      ],
+      "mask": 7,
+      "unsat_covered": 512,
+      "zh": "天泉扁平四句教悖论",
+      "en": "Flat Tianquan Four-Sentences paradox"
+    },
+    {
+      "id": "MUS-2",
+      "lean_def": "mus2_DonglinCritique",
+      "module_span": "M3×M5×M6",
+      "size": 5,
+      "short": [
+        "A0",
+        "A2",
+        "A3",
+        "A4",
+        "A7"
+      ],
+      "switches": [
+        "A0_noValenceTi",
+        "A2_flatTiYi",
+        "A3_praxisNeedsValence",
+        "A4_immediateUnity",
+        "A7_activeLiangzhi"
+      ],
+      "mask": 157,
+      "unsat_covered": 128,
+      "zh": "东林/钱德洪批评激进四无",
+      "en": "Donglin / Qian Dehong critique of radical Siwu"
+    },
+    {
+      "id": "MUS-3",
+      "lean_def": "mus3_ZhiXingTrilemma",
+      "module_span": "M3×M4",
+      "size": 3,
+      "short": [
+        "A4",
+        "A5",
+        "A6"
+      ],
+      "switches": [
+        "A4_immediateUnity",
+        "A5_unobstructedDelay",
+        "A6_knowledgeMonism"
+      ],
+      "mask": 112,
+      "unsat_covered": 512,
+      "zh": "知行合一三难困境",
+      "en": "Unity of knowledge & action trilemma"
+    },
+    {
+      "id": "MUS-4",
+      "lean_def": "mus4_BambooFlowerLiangzhi",
+      "module_span": "M2×M4×M5",
+      "size": 3,
+      "short": [
+        "A7",
+        "A8",
+        "A9"
+      ],
+      "switches": [
+        "A7_activeLiangzhi",
+        "A8_exhaustiveExtGewu",
+        "A9_unseenRealism"
+      ],
+      "mask": 896,
+      "unsat_covered": 512,
+      "zh": "格竹×花树×良知三难",
+      "en": "Bamboo gewu × valley flower × liangzhi"
+    },
+    {
+      "id": "MUS-5",
+      "lean_def": "mus5_MonismBambooFlower",
+      "module_span": "M2×M3×M4",
+      "size": 4,
+      "short": [
+        "A5",
+        "A6",
+        "A8",
+        "A9"
+      ],
+      "switches": [
+        "A5_unobstructedDelay",
+        "A6_knowledgeMonism",
+        "A8_exhaustiveExtGewu",
+        "A9_unseenRealism"
+      ],
+      "mask": 864,
+      "unsat_covered": 256,
+      "zh": "知无二知×格竹×花树四难",
+      "en": "Knowledge monism × bamboo × valley flower"
+    },
+    {
+      "id": "MUS-6",
+      "lean_def": "mus6_LoveConflict",
+      "module_span": "M8",
+      "size": 2,
+      "short": [
+        "A10",
+        "A11"
+      ],
+      "switches": [
+        "A10_diffLove",
+        "A11_impartialSym"
+      ],
+      "mask": 3072,
+      "unsat_covered": 1024,
+      "zh": "厚薄差等与墨家兼爱冲突",
+      "en": "Graded love vs. Mohist impartiality"
+    }
+  ],
+  "mcs_count": 48,
+  "mcs_size_hist": {
+    "8": 40,
+    "7": 8
+  },
+  "mcses": [
+    {
+      "id": "MCS-01",
+      "size": 8,
+      "mask": 1467,
+      "enabled_short": [
+        "A0",
+        "A1",
+        "A3",
+        "A4",
+        "A5",
+        "A7",
+        "A8",
+        "A10"
+      ],
+      "dropped_short": [
+        "A2",
+        "A6",
+        "A9",
+        "A11"
+      ],
+      "enabled": [
+        "A0_noValenceTi",
+        "A1_valencedYi",
+        "A3_praxisNeedsValence",
+        "A4_immediateUnity",
+        "A5_unobstructedDelay",
+        "A7_activeLiangzhi",
+        "A8_exhaustiveExtGewu",
+        "A10_diffLove"
+      ],
+      "dropped": [
+        "A2_flatTiYi",
+        "A6_knowledgeMonism",
+        "A9_unseenRealism",
+        "A11_impartialSym"
+      ],
+      "classification": "Berkeleyan Strawman"
+    },
+    {
+      "id": "MCS-02",
+      "size": 8,
+      "mask": 1470,
+      "enabled_short": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A7",
+        "A8",
+        "A10"
+      ],
+      "dropped_short": [
+        "A0",
+        "A6",
+        "A9",
+        "A11"
+      ],
+      "enabled": [
+        "A1_valencedYi",
+        "A2_flatTiYi",
+        "A3_praxisNeedsValence",
+        "A4_immediateUnity",
+        "A5_unobstructedDelay",
+        "A7_activeLiangzhi",
+        "A8_exhaustiveExtGewu",
+        "A10_diffLove"
+      ],
+      "dropped": [
+        "A0_noValenceTi",
+        "A6_knowledgeMonism",
+        "A9_unseenRealism",
+        "A11_impartialSym"
+      ],
+      "classification": "Hybrid: Good-Substance Monism (A1+A2) | Berkeley-like (A8,¬A9) | Confucian (A10)"
+    },
+    {
+      "id": "MCS-03",
+      "size": 8,
+      "mask": 1499,
+      "enabled_short": [
+        "A0",
+        "A1",
+        "A3",
+        "A4",
+        "A6",
+        "A7",
+        "A8",
+        "A10"
+      ],
+      "dropped_short": [
+        "A2",
+        "A5",
+        "A9",
+        "A11"
+      ],
+      "enabled": [
+        "A0_noValenceTi",
+        "A1_valencedYi",
+        "A3_praxisNeedsValence",
+        "A4_immediateUnity",
+        "A6_knowledgeMonism",
+        "A7_activeLiangzhi",
+        "A8_exhaustiveExtGewu",
+        "A10_diffLove"
+      ],
+      "dropped": [
+        "A2_flatTiYi",
+        "A5_unobstructedDelay",
+        "A9_unseenRealism",
+        "A11_impartialSym"
+      ],
+      "classification": "Hybrid: Stratified Ti-Yong (A0+A1) | Berkeley-like (A8,¬A9) | Confucian (A10)"
+    },
+    {
+      "id": "MCS-04",
+      "size": 8,
+      "mask": 1502,
+      "enabled_short": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A6",
+        "A7",
+        "A8",
+        "A10"
+      ],
+      "dropped_short": [
+        "A0",
+        "A5",
+        "A9",
+        "A11"
+      ],
+      "enabled": [
+        "A1_valencedYi",
+        "A2_flatTiYi",
+        "A3_praxisNeedsValence",
+        "A4_immediateUnity",
+        "A6_knowledgeMonism",
+        "A7_activeLiangzhi",
+        "A8_exhaustiveExtGewu",
+        "A10_diffLove"
+      ],
+      "dropped": [
+        "A0_noValenceTi",
+        "A5_unobstructedDelay",
+        "A9_unseenRealism",
+        "A11_impartialSym"
+      ],
+      "classification": "Hybrid: Good-Substance Monism (A1+A2) | Berkeley-like (A8,¬A9) | Confucian (A10)"
+    },
+    {
+      "id": "MCS-05",
+      "size": 8,
+      "mask": 1515,
+      "enabled_short": [
+        "A0",
+        "A1",
+        "A3",
+        "A5",
+        "A6",
+        "A7",
+        "A8",
+        "A10"
+      ],
+      "dropped_short": [
+        "A2",
+        "A4",
+        "A9",
+        "A11"
+      ],
+      "enabled": [
+        "A0_noValenceTi",
+        "A1_valencedYi",
+        "A3_praxisNeedsValence",
+        "A5_unobstructedDelay",
+        "A6_knowledgeMonism",
+        "A7_activeLiangzhi",
+        "A8_exhaustiveExtGewu",
+        "A10_diffLove"
+      ],
+      "dropped": [
+        "A2_flatTiYi",
+        "A4_immediateUnity",
+        "A9_unseenRealism",
+        "A11_impartialSym"
+      ],
+      "classification": "Hybrid: Stratified Ti-Yong (A0+A1) | Berkeley-like (A8,¬A9) | Confucian (A10)"
+    },
+    {
+      "id": "MCS-06",
+      "size": 8,
+      "mask": 1517,
+      "enabled_short": [
+        "A0",
+        "A2",
+        "A3",
+        "A5",
+        "A6",
+        "A7",
+        "A8",
+        "A10"
+      ],
+      "dropped_short": [
+        "A1",
+        "A4",
+        "A9",
+        "A11"
+      ],
+      "enabled": [
+        "A0_noValenceTi",
+        "A2_flatTiYi",
+        "A3_praxisNeedsValence",
+        "A5_unobstructedDelay",
+        "A6_knowledgeMonism",
+        "A7_activeLiangzhi",
+        "A8_exhaustiveExtGewu",
+        "A10_diffLove"
+      ],
+      "dropped": [
+        "A1_valencedYi",
+        "A4_immediateUnity",
+        "A9_unseenRealism",
+        "A11_impartialSym"
+      ],
+      "classification": "Hybrid: Non-standard Ti-Yong | Berkeley-like (A8,¬A9) | Confucian (A10)"
+    },
+    {
+      "id": "MCS-07",
+      "size": 8,
+      "mask": 1518,
+      "enabled_short": [
+        "A1",
+        "A2",
+        "A3",
+        "A5",
+        "A6",
+        "A7",
+        "A8",
+        "A10"
+      ],
+      "dropped_short": [
+        "A0",
+        "A4",
+        "A9",
+        "A11"
+      ],
+      "enabled": [
+        "A1_valencedYi",
+        "A2_flatTiYi",
+        "A3_praxisNeedsValence",
+        "A5_unobstructedDelay",
+        "A6_knowledgeMonism",
+        "A7_activeLiangzhi",
+        "A8_exhaustiveExtGewu",
+        "A10_diffLove"
+      ],
+      "dropped": [
+        "A0_noValenceTi",
+        "A4_immediateUnity",
+        "A9_unseenRealism",
+        "A11_impartialSym"
+      ],
+      "classification": "Hybrid: Good-Substance Monism (A1+A2) | Berkeley-like (A8,¬A9) | Confucian (A10)"
+    },
+    {
+      "id": "MCS-08",
+      "size": 8,
+      "mask": 1723,
+      "enabled_short": [
+        "A0",
+        "A1",
+        "A3",
+        "A4",
+        "A5",
+        "A7",
+        "A9",
+        "A10"
+      ],
+      "dropped_short": [
+        "A2",
+        "A6",
+        "A8",
+        "A11"
+      ],
+      "enabled": [
+        "A0_noValenceTi",
+        "A1_valencedYi",
+        "A3_praxisNeedsValence",
+        "A4_immediateUnity",
+        "A5_unobstructedDelay",
+        "A7_activeLiangzhi",
+        "A9_unseenRealism",
+        "A10_diffLove"
+      ],
+      "dropped": [
+        "A2_flatTiYi",
+        "A6_knowledgeMonism",
+        "A8_exhaustiveExtGewu",
+        "A11_impartialSym"
+      ],
+      "classification": "Yangming / Qian Dehong (Siyou)"
+    },
+    {
+      "id": "MCS-09",
+      "size": 8,
+      "mask": 1726,
+      "enabled_short": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A7",
+        "A9",
+        "A10"
+      ],
+      "dropped_short": [
+        "A0",
+        "A6",
+        "A8",
+        "A11"
+      ],
+      "enabled": [
+        "A1_valencedYi",
+        "A2_flatTiYi",
+        "A3_praxisNeedsValence",
+        "A4_immediateUnity",
+        "A5_unobstructedDelay",
+        "A7_activeLiangzhi",
+        "A9_unseenRealism",
+        "A10_diffLove"
+      ],
+      "dropped": [
+        "A0_noValenceTi",
+        "A6_knowledgeMonism",
+        "A8_exhaustiveExtGewu",
+        "A11_impartialSym"
+      ],
+      "classification": "Donglin / Liu Zongzhou"
+    },
+    {
+      "id": "MCS-10",
+      "size": 8,
+      "mask": 1755,
+      "enabled_short": [
+        "A0",
+        "A1",
+        "A3",
+        "A4",
+        "A6",
+        "A7",
+        "A9",
+        "A10"
+      ],
+      "dropped_short": [
+        "A2",
+        "A5",
+        "A8",
+        "A11"
+      ],
+      "enabled": [
+        "A0_noValenceTi",
+        "A1_valencedYi",
+        "A3_praxisNeedsValence",
+        "A4_immediateUnity",
+        "A6_knowledgeMonism",
+        "A7_activeLiangzhi",
+        "A9_unseenRealism",
+        "A10_diffLove"
+      ],
+      "dropped": [
+        "A2_flatTiYi",
+        "A5_unobstructedDelay",
+        "A8_exhaustiveExtGewu",
+        "A11_impartialSym"
+      ],
+      "classification": "Socratic Intellectualism"
+    },
+    {
+      "id": "MCS-11",
+      "size": 8,
+      "mask": 1758,
+      "enabled_short": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A6",
+        "A7",
+        "A9",
+        "A10"
+      ],
+      "dropped_short": [
+        "A0",
+        "A5",
+        "A8",
+        "A11"
+      ],
+      "enabled": [
+        "A1_valencedYi",
+        "A2_flatTiYi",
+        "A3_praxisNeedsValence",
+        "A4_immediateUnity",
+        "A6_knowledgeMonism",
+        "A7_activeLiangzhi",
+        "A9_unseenRealism",
+        "A10_diffLove"
+      ],
+      "dropped": [
+        "A0_noValenceTi",
+        "A5_unobstructedDelay",
+        "A8_exhaustiveExtGewu",
+        "A11_impartialSym"
+      ],
+      "classification": "Hybrid: Good-Substance Monism (A1+A2) | Realist (A9) | Confucian (A10)"
+    },
+    {
+      "id": "MCS-12",
+      "size": 8,
+      "mask": 1771,
+      "enabled_short": [
+        "A0",
+        "A1",
+        "A3",
+        "A5",
+        "A6",
+        "A7",
+        "A9",
+        "A10"
+      ],
+      "dropped_short": [
+        "A2",
+        "A4",
+        "A8",
+        "A11"
+      ],
+      "enabled": [
+        "A0_noValenceTi",
+        "A1_valencedYi",
+        "A3_praxisNeedsValence",
+        "A5_unobstructedDelay",
+        "A6_knowledgeMonism",
+        "A7_activeLiangzhi",
+        "A9_unseenRealism",
+        "A10_diffLove"
+      ],
+      "dropped": [
+        "A2_flatTiYi",
+        "A4_immediateUnity",
+        "A8_exhaustiveExtGewu",
+        "A11_impartialSym"
+      ],
+      "classification": "Hybrid: Stratified Ti-Yong (A0+A1) | Realist (A9) | Confucian (A10)"
+    },
+    {
+      "id": "MCS-13",
+      "size": 8,
+      "mask": 1773,
+      "enabled_short": [
+        "A0",
+        "A2",
+        "A3",
+        "A5",
+        "A6",
+        "A7",
+        "A9",
+        "A10"
+      ],
+      "dropped_short": [
+        "A1",
+        "A4",
+        "A8",
+        "A11"
+      ],
+      "enabled": [
+        "A0_noValenceTi",
+        "A2_flatTiYi",
+        "A3_praxisNeedsValence",
+        "A5_unobstructedDelay",
+        "A6_knowledgeMonism",
+        "A7_activeLiangzhi",
+        "A9_unseenRealism",
+        "A10_diffLove"
+      ],
+      "dropped": [
+        "A1_valencedYi",
+        "A4_immediateUnity",
+        "A8_exhaustiveExtGewu",
+        "A11_impartialSym"
+      ],
+      "classification": "Hybrid: Non-standard Ti-Yong | Realist (A9) | Confucian (A10)"
+    },
+    {
+      "id": "MCS-14",
+      "size": 8,
+      "mask": 1774,
+      "enabled_short": [
+        "A1",
+        "A2",
+        "A3",
+        "A5",
+        "A6",
+        "A7",
+        "A9",
+        "A10"
+      ],
+      "dropped_short": [
+        "A0",
+        "A4",
+        "A8",
+        "A11"
+      ],
+      "enabled": [
+        "A1_valencedYi",
+        "A2_flatTiYi",
+        "A3_praxisNeedsValence",
+        "A5_unobstructedDelay",
+        "A6_knowledgeMonism",
+        "A7_activeLiangzhi",
+        "A9_unseenRealism",
+        "A10_diffLove"
+      ],
+      "dropped": [
+        "A0_noValenceTi",
+        "A4_immediateUnity",
+        "A8_exhaustiveExtGewu",
+        "A11_impartialSym"
+      ],
+      "classification": "Hybrid: Good-Substance Monism (A1+A2) | Realist (A9) | Confucian (A10)"
+    },
+    {
+      "id": "MCS-15",
+      "size": 8,
+      "mask": 1851,
+      "enabled_short": [
+        "A0",
+        "A1",
+        "A3",
+        "A4",
+        "A5",
+        "A8",
+        "A9",
+        "A10"
+      ],
+      "dropped_short": [
+        "A2",
+        "A6",
+        "A7",
+        "A11"
+      ],
+      "enabled": [
+        "A0_noValenceTi",
+        "A1_valencedYi",
+        "A3_praxisNeedsValence",
+        "A4_immediateUnity",
+        "A5_unobstructedDelay",
+        "A8_exhaustiveExtGewu",
+        "A9_unseenRealism",
+        "A10_diffLove"
+      ],
+      "dropped": [
+        "A2_flatTiYi",
+        "A6_knowledgeMonism",
+        "A7_activeLiangzhi",
+        "A11_impartialSym"
+      ],
+      "classification": "Hybrid: Stratified Ti-Yong (A0+A1) | Realist (A9) | Confucian (A10)"
+    },
+    {
+      "id": "MCS-16",
+      "size": 8,
+      "mask": 1853,
+      "enabled_short": [
+        "A0",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A8",
+        "A9",
+        "A10"
+      ],
+      "dropped_short": [
+        "A1",
+        "A6",
+        "A7",
+        "A11"
+      ],
+      "enabled": [
+        "A0_noValenceTi",
+        "A2_flatTiYi",
+        "A3_praxisNeedsValence",
+        "A4_immediateUnity",
+        "A5_unobstructedDelay",
+        "A8_exhaustiveExtGewu",
+        "A9_unseenRealism",
+        "A10_diffLove"
+      ],
+      "dropped": [
+        "A1_valencedYi",
+        "A6_knowledgeMonism",
+        "A7_activeLiangzhi",
+        "A11_impartialSym"
+      ],
+      "classification": "Hybrid: Non-standard Ti-Yong | Realist (A9) | Confucian (A10)"
+    },
+    {
+      "id": "MCS-17",
+      "size": 8,
+      "mask": 1854,
+      "enabled_short": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A8",
+        "A9",
+        "A10"
+      ],
+      "dropped_short": [
+        "A0",
+        "A6",
+        "A7",
+        "A11"
+      ],
+      "enabled": [
+        "A1_valencedYi",
+        "A2_flatTiYi",
+        "A3_praxisNeedsValence",
+        "A4_immediateUnity",
+        "A5_unobstructedDelay",
+        "A8_exhaustiveExtGewu",
+        "A9_unseenRealism",
+        "A10_diffLove"
+      ],
+      "dropped": [
+        "A0_noValenceTi",
+        "A6_knowledgeMonism",
+        "A7_activeLiangzhi",
+        "A11_impartialSym"
+      ],
+      "classification": "Hybrid: Good-Substance Monism (A1+A2) | Realist (A9) | Confucian (A10)"
+    },
+    {
+      "id": "MCS-18",
+      "size": 8,
+      "mask": 1883,
+      "enabled_short": [
+        "A0",
+        "A1",
+        "A3",
+        "A4",
+        "A6",
+        "A8",
+        "A9",
+        "A10"
+      ],
+      "dropped_short": [
+        "A2",
+        "A5",
+        "A7",
+        "A11"
+      ],
+      "enabled": [
+        "A0_noValenceTi",
+        "A1_valencedYi",
+        "A3_praxisNeedsValence",
+        "A4_immediateUnity",
+        "A6_knowledgeMonism",
+        "A8_exhaustiveExtGewu",
+        "A9_unseenRealism",
+        "A10_diffLove"
+      ],
+      "dropped": [
+        "A2_flatTiYi",
+        "A5_unobstructedDelay",
+        "A7_activeLiangzhi",
+        "A11_impartialSym"
+      ],
+      "classification": "Hybrid: Stratified Ti-Yong (A0+A1) | Realist (A9) | Confucian (A10)"
+    },
+    {
+      "id": "MCS-19",
+      "size": 8,
+      "mask": 1885,
+      "enabled_short": [
+        "A0",
+        "A2",
+        "A3",
+        "A4",
+        "A6",
+        "A8",
+        "A9",
+        "A10"
+      ],
+      "dropped_short": [
+        "A1",
+        "A5",
+        "A7",
+        "A11"
+      ],
+      "enabled": [
+        "A0_noValenceTi",
+        "A2_flatTiYi",
+        "A3_praxisNeedsValence",
+        "A4_immediateUnity",
+        "A6_knowledgeMonism",
+        "A8_exhaustiveExtGewu",
+        "A9_unseenRealism",
+        "A10_diffLove"
+      ],
+      "dropped": [
+        "A1_valencedYi",
+        "A5_unobstructedDelay",
+        "A7_activeLiangzhi",
+        "A11_impartialSym"
+      ],
+      "classification": "Hybrid: Non-standard Ti-Yong | Realist (A9) | Confucian (A10)"
+    },
+    {
+      "id": "MCS-20",
+      "size": 8,
+      "mask": 1886,
+      "enabled_short": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A6",
+        "A8",
+        "A9",
+        "A10"
+      ],
+      "dropped_short": [
+        "A0",
+        "A5",
+        "A7",
+        "A11"
+      ],
+      "enabled": [
+        "A1_valencedYi",
+        "A2_flatTiYi",
+        "A3_praxisNeedsValence",
+        "A4_immediateUnity",
+        "A6_knowledgeMonism",
+        "A8_exhaustiveExtGewu",
+        "A9_unseenRealism",
+        "A10_diffLove"
+      ],
+      "dropped": [
+        "A0_noValenceTi",
+        "A5_unobstructedDelay",
+        "A7_activeLiangzhi",
+        "A11_impartialSym"
+      ],
+      "classification": "Hybrid: Good-Substance Monism (A1+A2) | Realist (A9) | Confucian (A10)"
+    },
+    {
+      "id": "MCS-21",
+      "size": 8,
+      "mask": 2491,
+      "enabled_short": [
+        "A0",
+        "A1",
+        "A3",
+        "A4",
+        "A5",
+        "A7",
+        "A8",
+        "A11"
+      ],
+      "dropped_short": [
+        "A2",
+        "A6",
+        "A9",
+        "A10"
+      ],
+      "enabled": [
+        "A0_noValenceTi",
+        "A1_valencedYi",
+        "A3_praxisNeedsValence",
+        "A4_immediateUnity",
+        "A5_unobstructedDelay",
+        "A7_activeLiangzhi",
+        "A8_exhaustiveExtGewu",
+        "A11_impartialSym"
+      ],
+      "dropped": [
+        "A2_flatTiYi",
+        "A6_knowledgeMonism",
+        "A9_unseenRealism",
+        "A10_diffLove"
+      ],
+      "classification": "Hybrid: Stratified Ti-Yong (A0+A1) | Berkeley-like (A8,¬A9) | Mohist (A11)"
+    },
+    {
+      "id": "MCS-22",
+      "size": 8,
+      "mask": 2494,
+      "enabled_short": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A7",
+        "A8",
+        "A11"
+      ],
+      "dropped_short": [
+        "A0",
+        "A6",
+        "A9",
+        "A10"
+      ],
+      "enabled": [
+        "A1_valencedYi",
+        "A2_flatTiYi",
+        "A3_praxisNeedsValence",
+        "A4_immediateUnity",
+        "A5_unobstructedDelay",
+        "A7_activeLiangzhi",
+        "A8_exhaustiveExtGewu",
+        "A11_impartialSym"
+      ],
+      "dropped": [
+        "A0_noValenceTi",
+        "A6_knowledgeMonism",
+        "A9_unseenRealism",
+        "A10_diffLove"
+      ],
+      "classification": "Hybrid: Good-Substance Monism (A1+A2) | Berkeley-like (A8,¬A9) | Mohist (A11)"
+    },
+    {
+      "id": "MCS-23",
+      "size": 8,
+      "mask": 2523,
+      "enabled_short": [
+        "A0",
+        "A1",
+        "A3",
+        "A4",
+        "A6",
+        "A7",
+        "A8",
+        "A11"
+      ],
+      "dropped_short": [
+        "A2",
+        "A5",
+        "A9",
+        "A10"
+      ],
+      "enabled": [
+        "A0_noValenceTi",
+        "A1_valencedYi",
+        "A3_praxisNeedsValence",
+        "A4_immediateUnity",
+        "A6_knowledgeMonism",
+        "A7_activeLiangzhi",
+        "A8_exhaustiveExtGewu",
+        "A11_impartialSym"
+      ],
+      "dropped": [
+        "A2_flatTiYi",
+        "A5_unobstructedDelay",
+        "A9_unseenRealism",
+        "A10_diffLove"
+      ],
+      "classification": "Hybrid: Stratified Ti-Yong (A0+A1) | Berkeley-like (A8,¬A9) | Mohist (A11)"
+    },
+    {
+      "id": "MCS-24",
+      "size": 8,
+      "mask": 2526,
+      "enabled_short": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A6",
+        "A7",
+        "A8",
+        "A11"
+      ],
+      "dropped_short": [
+        "A0",
+        "A5",
+        "A9",
+        "A10"
+      ],
+      "enabled": [
+        "A1_valencedYi",
+        "A2_flatTiYi",
+        "A3_praxisNeedsValence",
+        "A4_immediateUnity",
+        "A6_knowledgeMonism",
+        "A7_activeLiangzhi",
+        "A8_exhaustiveExtGewu",
+        "A11_impartialSym"
+      ],
+      "dropped": [
+        "A0_noValenceTi",
+        "A5_unobstructedDelay",
+        "A9_unseenRealism",
+        "A10_diffLove"
+      ],
+      "classification": "Hybrid: Good-Substance Monism (A1+A2) | Berkeley-like (A8,¬A9) | Mohist (A11)"
+    },
+    {
+      "id": "MCS-25",
+      "size": 8,
+      "mask": 2539,
+      "enabled_short": [
+        "A0",
+        "A1",
+        "A3",
+        "A5",
+        "A6",
+        "A7",
+        "A8",
+        "A11"
+      ],
+      "dropped_short": [
+        "A2",
+        "A4",
+        "A9",
+        "A10"
+      ],
+      "enabled": [
+        "A0_noValenceTi",
+        "A1_valencedYi",
+        "A3_praxisNeedsValence",
+        "A5_unobstructedDelay",
+        "A6_knowledgeMonism",
+        "A7_activeLiangzhi",
+        "A8_exhaustiveExtGewu",
+        "A11_impartialSym"
+      ],
+      "dropped": [
+        "A2_flatTiYi",
+        "A4_immediateUnity",
+        "A9_unseenRealism",
+        "A10_diffLove"
+      ],
+      "classification": "Hybrid: Stratified Ti-Yong (A0+A1) | Berkeley-like (A8,¬A9) | Mohist (A11)"
+    },
+    {
+      "id": "MCS-26",
+      "size": 8,
+      "mask": 2541,
+      "enabled_short": [
+        "A0",
+        "A2",
+        "A3",
+        "A5",
+        "A6",
+        "A7",
+        "A8",
+        "A11"
+      ],
+      "dropped_short": [
+        "A1",
+        "A4",
+        "A9",
+        "A10"
+      ],
+      "enabled": [
+        "A0_noValenceTi",
+        "A2_flatTiYi",
+        "A3_praxisNeedsValence",
+        "A5_unobstructedDelay",
+        "A6_knowledgeMonism",
+        "A7_activeLiangzhi",
+        "A8_exhaustiveExtGewu",
+        "A11_impartialSym"
+      ],
+      "dropped": [
+        "A1_valencedYi",
+        "A4_immediateUnity",
+        "A9_unseenRealism",
+        "A10_diffLove"
+      ],
+      "classification": "Hybrid: Non-standard Ti-Yong | Berkeley-like (A8,¬A9) | Mohist (A11)"
+    },
+    {
+      "id": "MCS-27",
+      "size": 8,
+      "mask": 2542,
+      "enabled_short": [
+        "A1",
+        "A2",
+        "A3",
+        "A5",
+        "A6",
+        "A7",
+        "A8",
+        "A11"
+      ],
+      "dropped_short": [
+        "A0",
+        "A4",
+        "A9",
+        "A10"
+      ],
+      "enabled": [
+        "A1_valencedYi",
+        "A2_flatTiYi",
+        "A3_praxisNeedsValence",
+        "A5_unobstructedDelay",
+        "A6_knowledgeMonism",
+        "A7_activeLiangzhi",
+        "A8_exhaustiveExtGewu",
+        "A11_impartialSym"
+      ],
+      "dropped": [
+        "A0_noValenceTi",
+        "A4_immediateUnity",
+        "A9_unseenRealism",
+        "A10_diffLove"
+      ],
+      "classification": "Hybrid: Good-Substance Monism (A1+A2) | Berkeley-like (A8,¬A9) | Mohist (A11)"
+    },
+    {
+      "id": "MCS-28",
+      "size": 8,
+      "mask": 2747,
+      "enabled_short": [
+        "A0",
+        "A1",
+        "A3",
+        "A4",
+        "A5",
+        "A7",
+        "A9",
+        "A11"
+      ],
+      "dropped_short": [
+        "A2",
+        "A6",
+        "A8",
+        "A10"
+      ],
+      "enabled": [
+        "A0_noValenceTi",
+        "A1_valencedYi",
+        "A3_praxisNeedsValence",
+        "A4_immediateUnity",
+        "A5_unobstructedDelay",
+        "A7_activeLiangzhi",
+        "A9_unseenRealism",
+        "A11_impartialSym"
+      ],
+      "dropped": [
+        "A2_flatTiYi",
+        "A6_knowledgeMonism",
+        "A8_exhaustiveExtGewu",
+        "A10_diffLove"
+      ],
+      "classification": "Hybrid: Stratified Ti-Yong (A0+A1) | Realist (A9) | Mohist (A11)"
+    },
+    {
+      "id": "MCS-29",
+      "size": 8,
+      "mask": 2750,
+      "enabled_short": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A7",
+        "A9",
+        "A11"
+      ],
+      "dropped_short": [
+        "A0",
+        "A6",
+        "A8",
+        "A10"
+      ],
+      "enabled": [
+        "A1_valencedYi",
+        "A2_flatTiYi",
+        "A3_praxisNeedsValence",
+        "A4_immediateUnity",
+        "A5_unobstructedDelay",
+        "A7_activeLiangzhi",
+        "A9_unseenRealism",
+        "A11_impartialSym"
+      ],
+      "dropped": [
+        "A0_noValenceTi",
+        "A6_knowledgeMonism",
+        "A8_exhaustiveExtGewu",
+        "A10_diffLove"
+      ],
+      "classification": "Hybrid: Good-Substance Monism (A1+A2) | Realist (A9) | Mohist (A11)"
+    },
+    {
+      "id": "MCS-30",
+      "size": 8,
+      "mask": 2779,
+      "enabled_short": [
+        "A0",
+        "A1",
+        "A3",
+        "A4",
+        "A6",
+        "A7",
+        "A9",
+        "A11"
+      ],
+      "dropped_short": [
+        "A2",
+        "A5",
+        "A8",
+        "A10"
+      ],
+      "enabled": [
+        "A0_noValenceTi",
+        "A1_valencedYi",
+        "A3_praxisNeedsValence",
+        "A4_immediateUnity",
+        "A6_knowledgeMonism",
+        "A7_activeLiangzhi",
+        "A9_unseenRealism",
+        "A11_impartialSym"
+      ],
+      "dropped": [
+        "A2_flatTiYi",
+        "A5_unobstructedDelay",
+        "A8_exhaustiveExtGewu",
+        "A10_diffLove"
+      ],
+      "classification": "Hybrid: Stratified Ti-Yong (A0+A1) | Realist (A9) | Mohist (A11)"
+    },
+    {
+      "id": "MCS-31",
+      "size": 8,
+      "mask": 2782,
+      "enabled_short": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A6",
+        "A7",
+        "A9",
+        "A11"
+      ],
+      "dropped_short": [
+        "A0",
+        "A5",
+        "A8",
+        "A10"
+      ],
+      "enabled": [
+        "A1_valencedYi",
+        "A2_flatTiYi",
+        "A3_praxisNeedsValence",
+        "A4_immediateUnity",
+        "A6_knowledgeMonism",
+        "A7_activeLiangzhi",
+        "A9_unseenRealism",
+        "A11_impartialSym"
+      ],
+      "dropped": [
+        "A0_noValenceTi",
+        "A5_unobstructedDelay",
+        "A8_exhaustiveExtGewu",
+        "A10_diffLove"
+      ],
+      "classification": "Hybrid: Good-Substance Monism (A1+A2) | Realist (A9) | Mohist (A11)"
+    },
+    {
+      "id": "MCS-32",
+      "size": 8,
+      "mask": 2795,
+      "enabled_short": [
+        "A0",
+        "A1",
+        "A3",
+        "A5",
+        "A6",
+        "A7",
+        "A9",
+        "A11"
+      ],
+      "dropped_short": [
+        "A2",
+        "A4",
+        "A8",
+        "A10"
+      ],
+      "enabled": [
+        "A0_noValenceTi",
+        "A1_valencedYi",
+        "A3_praxisNeedsValence",
+        "A5_unobstructedDelay",
+        "A6_knowledgeMonism",
+        "A7_activeLiangzhi",
+        "A9_unseenRealism",
+        "A11_impartialSym"
+      ],
+      "dropped": [
+        "A2_flatTiYi",
+        "A4_immediateUnity",
+        "A8_exhaustiveExtGewu",
+        "A10_diffLove"
+      ],
+      "classification": "Hybrid: Stratified Ti-Yong (A0+A1) | Realist (A9) | Mohist (A11)"
+    },
+    {
+      "id": "MCS-33",
+      "size": 8,
+      "mask": 2797,
+      "enabled_short": [
+        "A0",
+        "A2",
+        "A3",
+        "A5",
+        "A6",
+        "A7",
+        "A9",
+        "A11"
+      ],
+      "dropped_short": [
+        "A1",
+        "A4",
+        "A8",
+        "A10"
+      ],
+      "enabled": [
+        "A0_noValenceTi",
+        "A2_flatTiYi",
+        "A3_praxisNeedsValence",
+        "A5_unobstructedDelay",
+        "A6_knowledgeMonism",
+        "A7_activeLiangzhi",
+        "A9_unseenRealism",
+        "A11_impartialSym"
+      ],
+      "dropped": [
+        "A1_valencedYi",
+        "A4_immediateUnity",
+        "A8_exhaustiveExtGewu",
+        "A10_diffLove"
+      ],
+      "classification": "Hybrid: Non-standard Ti-Yong | Realist (A9) | Mohist (A11)"
+    },
+    {
+      "id": "MCS-34",
+      "size": 8,
+      "mask": 2798,
+      "enabled_short": [
+        "A1",
+        "A2",
+        "A3",
+        "A5",
+        "A6",
+        "A7",
+        "A9",
+        "A11"
+      ],
+      "dropped_short": [
+        "A0",
+        "A4",
+        "A8",
+        "A10"
+      ],
+      "enabled": [
+        "A1_valencedYi",
+        "A2_flatTiYi",
+        "A3_praxisNeedsValence",
+        "A5_unobstructedDelay",
+        "A6_knowledgeMonism",
+        "A7_activeLiangzhi",
+        "A9_unseenRealism",
+        "A11_impartialSym"
+      ],
+      "dropped": [
+        "A0_noValenceTi",
+        "A4_immediateUnity",
+        "A8_exhaustiveExtGewu",
+        "A10_diffLove"
+      ],
+      "classification": "Hybrid: Good-Substance Monism (A1+A2) | Realist (A9) | Mohist (A11)"
+    },
+    {
+      "id": "MCS-35",
+      "size": 8,
+      "mask": 2875,
+      "enabled_short": [
+        "A0",
+        "A1",
+        "A3",
+        "A4",
+        "A5",
+        "A8",
+        "A9",
+        "A11"
+      ],
+      "dropped_short": [
+        "A2",
+        "A6",
+        "A7",
+        "A10"
+      ],
+      "enabled": [
+        "A0_noValenceTi",
+        "A1_valencedYi",
+        "A3_praxisNeedsValence",
+        "A4_immediateUnity",
+        "A5_unobstructedDelay",
+        "A8_exhaustiveExtGewu",
+        "A9_unseenRealism",
+        "A11_impartialSym"
+      ],
+      "dropped": [
+        "A2_flatTiYi",
+        "A6_knowledgeMonism",
+        "A7_activeLiangzhi",
+        "A10_diffLove"
+      ],
+      "classification": "Hybrid: Stratified Ti-Yong (A0+A1) | Realist (A9) | Mohist (A11)"
+    },
+    {
+      "id": "MCS-36",
+      "size": 8,
+      "mask": 2877,
+      "enabled_short": [
+        "A0",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A8",
+        "A9",
+        "A11"
+      ],
+      "dropped_short": [
+        "A1",
+        "A6",
+        "A7",
+        "A10"
+      ],
+      "enabled": [
+        "A0_noValenceTi",
+        "A2_flatTiYi",
+        "A3_praxisNeedsValence",
+        "A4_immediateUnity",
+        "A5_unobstructedDelay",
+        "A8_exhaustiveExtGewu",
+        "A9_unseenRealism",
+        "A11_impartialSym"
+      ],
+      "dropped": [
+        "A1_valencedYi",
+        "A6_knowledgeMonism",
+        "A7_activeLiangzhi",
+        "A10_diffLove"
+      ],
+      "classification": "Hybrid: Non-standard Ti-Yong | Realist (A9) | Mohist (A11)"
+    },
+    {
+      "id": "MCS-37",
+      "size": 8,
+      "mask": 2878,
+      "enabled_short": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A8",
+        "A9",
+        "A11"
+      ],
+      "dropped_short": [
+        "A0",
+        "A6",
+        "A7",
+        "A10"
+      ],
+      "enabled": [
+        "A1_valencedYi",
+        "A2_flatTiYi",
+        "A3_praxisNeedsValence",
+        "A4_immediateUnity",
+        "A5_unobstructedDelay",
+        "A8_exhaustiveExtGewu",
+        "A9_unseenRealism",
+        "A11_impartialSym"
+      ],
+      "dropped": [
+        "A0_noValenceTi",
+        "A6_knowledgeMonism",
+        "A7_activeLiangzhi",
+        "A10_diffLove"
+      ],
+      "classification": "Hybrid: Good-Substance Monism (A1+A2) | Realist (A9) | Mohist (A11)"
+    },
+    {
+      "id": "MCS-38",
+      "size": 8,
+      "mask": 2907,
+      "enabled_short": [
+        "A0",
+        "A1",
+        "A3",
+        "A4",
+        "A6",
+        "A8",
+        "A9",
+        "A11"
+      ],
+      "dropped_short": [
+        "A2",
+        "A5",
+        "A7",
+        "A10"
+      ],
+      "enabled": [
+        "A0_noValenceTi",
+        "A1_valencedYi",
+        "A3_praxisNeedsValence",
+        "A4_immediateUnity",
+        "A6_knowledgeMonism",
+        "A8_exhaustiveExtGewu",
+        "A9_unseenRealism",
+        "A11_impartialSym"
+      ],
+      "dropped": [
+        "A2_flatTiYi",
+        "A5_unobstructedDelay",
+        "A7_activeLiangzhi",
+        "A10_diffLove"
+      ],
+      "classification": "Hybrid: Stratified Ti-Yong (A0+A1) | Realist (A9) | Mohist (A11)"
+    },
+    {
+      "id": "MCS-39",
+      "size": 8,
+      "mask": 2909,
+      "enabled_short": [
+        "A0",
+        "A2",
+        "A3",
+        "A4",
+        "A6",
+        "A8",
+        "A9",
+        "A11"
+      ],
+      "dropped_short": [
+        "A1",
+        "A5",
+        "A7",
+        "A10"
+      ],
+      "enabled": [
+        "A0_noValenceTi",
+        "A2_flatTiYi",
+        "A3_praxisNeedsValence",
+        "A4_immediateUnity",
+        "A6_knowledgeMonism",
+        "A8_exhaustiveExtGewu",
+        "A9_unseenRealism",
+        "A11_impartialSym"
+      ],
+      "dropped": [
+        "A1_valencedYi",
+        "A5_unobstructedDelay",
+        "A7_activeLiangzhi",
+        "A10_diffLove"
+      ],
+      "classification": "Hybrid: Non-standard Ti-Yong | Realist (A9) | Mohist (A11)"
+    },
+    {
+      "id": "MCS-40",
+      "size": 8,
+      "mask": 2910,
+      "enabled_short": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A6",
+        "A8",
+        "A9",
+        "A11"
+      ],
+      "dropped_short": [
+        "A0",
+        "A5",
+        "A7",
+        "A10"
+      ],
+      "enabled": [
+        "A1_valencedYi",
+        "A2_flatTiYi",
+        "A3_praxisNeedsValence",
+        "A4_immediateUnity",
+        "A6_knowledgeMonism",
+        "A8_exhaustiveExtGewu",
+        "A9_unseenRealism",
+        "A11_impartialSym"
+      ],
+      "dropped": [
+        "A0_noValenceTi",
+        "A5_unobstructedDelay",
+        "A7_activeLiangzhi",
+        "A10_diffLove"
+      ],
+      "classification": "Hybrid: Good-Substance Monism (A1+A2) | Realist (A9) | Mohist (A11)"
+    },
+    {
+      "id": "MCS-41",
+      "size": 7,
+      "mask": 1461,
+      "enabled_short": [
+        "A0",
+        "A2",
+        "A4",
+        "A5",
+        "A7",
+        "A8",
+        "A10"
+      ],
+      "dropped_short": [
+        "A1",
+        "A3",
+        "A6",
+        "A9",
+        "A11"
+      ],
+      "enabled": [
+        "A0_noValenceTi",
+        "A2_flatTiYi",
+        "A4_immediateUnity",
+        "A5_unobstructedDelay",
+        "A7_activeLiangzhi",
+        "A8_exhaustiveExtGewu",
+        "A10_diffLove"
+      ],
+      "dropped": [
+        "A1_valencedYi",
+        "A3_praxisNeedsValence",
+        "A6_knowledgeMonism",
+        "A9_unseenRealism",
+        "A11_impartialSym"
+      ],
+      "classification": "Hybrid: Radical Siwu (A0+A2) | Berkeley-like (A8,¬A9) | Confucian (A10)"
+    },
+    {
+      "id": "MCS-42",
+      "size": 7,
+      "mask": 1493,
+      "enabled_short": [
+        "A0",
+        "A2",
+        "A4",
+        "A6",
+        "A7",
+        "A8",
+        "A10"
+      ],
+      "dropped_short": [
+        "A1",
+        "A3",
+        "A5",
+        "A9",
+        "A11"
+      ],
+      "enabled": [
+        "A0_noValenceTi",
+        "A2_flatTiYi",
+        "A4_immediateUnity",
+        "A6_knowledgeMonism",
+        "A7_activeLiangzhi",
+        "A8_exhaustiveExtGewu",
+        "A10_diffLove"
+      ],
+      "dropped": [
+        "A1_valencedYi",
+        "A3_praxisNeedsValence",
+        "A5_unobstructedDelay",
+        "A9_unseenRealism",
+        "A11_impartialSym"
+      ],
+      "classification": "Hybrid: Radical Siwu (A0+A2) | Berkeley-like (A8,¬A9) | Confucian (A10)"
+    },
+    {
+      "id": "MCS-43",
+      "size": 7,
+      "mask": 1717,
+      "enabled_short": [
+        "A0",
+        "A2",
+        "A4",
+        "A5",
+        "A7",
+        "A9",
+        "A10"
+      ],
+      "dropped_short": [
+        "A1",
+        "A3",
+        "A6",
+        "A8",
+        "A11"
+      ],
+      "enabled": [
+        "A0_noValenceTi",
+        "A2_flatTiYi",
+        "A4_immediateUnity",
+        "A5_unobstructedDelay",
+        "A7_activeLiangzhi",
+        "A9_unseenRealism",
+        "A10_diffLove"
+      ],
+      "dropped": [
+        "A1_valencedYi",
+        "A3_praxisNeedsValence",
+        "A6_knowledgeMonism",
+        "A8_exhaustiveExtGewu",
+        "A11_impartialSym"
+      ],
+      "classification": "Wang Ji (Radical Siwu)"
+    },
+    {
+      "id": "MCS-44",
+      "size": 7,
+      "mask": 1749,
+      "enabled_short": [
+        "A0",
+        "A2",
+        "A4",
+        "A6",
+        "A7",
+        "A9",
+        "A10"
+      ],
+      "dropped_short": [
+        "A1",
+        "A3",
+        "A5",
+        "A8",
+        "A11"
+      ],
+      "enabled": [
+        "A0_noValenceTi",
+        "A2_flatTiYi",
+        "A4_immediateUnity",
+        "A6_knowledgeMonism",
+        "A7_activeLiangzhi",
+        "A9_unseenRealism",
+        "A10_diffLove"
+      ],
+      "dropped": [
+        "A1_valencedYi",
+        "A3_praxisNeedsValence",
+        "A5_unobstructedDelay",
+        "A8_exhaustiveExtGewu",
+        "A11_impartialSym"
+      ],
+      "classification": "Hybrid: Radical Siwu (A0+A2) | Realist (A9) | Confucian (A10)"
+    },
+    {
+      "id": "MCS-45",
+      "size": 7,
+      "mask": 2485,
+      "enabled_short": [
+        "A0",
+        "A2",
+        "A4",
+        "A5",
+        "A7",
+        "A8",
+        "A11"
+      ],
+      "dropped_short": [
+        "A1",
+        "A3",
+        "A6",
+        "A9",
+        "A10"
+      ],
+      "enabled": [
+        "A0_noValenceTi",
+        "A2_flatTiYi",
+        "A4_immediateUnity",
+        "A5_unobstructedDelay",
+        "A7_activeLiangzhi",
+        "A8_exhaustiveExtGewu",
+        "A11_impartialSym"
+      ],
+      "dropped": [
+        "A1_valencedYi",
+        "A3_praxisNeedsValence",
+        "A6_knowledgeMonism",
+        "A9_unseenRealism",
+        "A10_diffLove"
+      ],
+      "classification": "Hybrid: Radical Siwu (A0+A2) | Berkeley-like (A8,¬A9) | Mohist (A11)"
+    },
+    {
+      "id": "MCS-46",
+      "size": 7,
+      "mask": 2517,
+      "enabled_short": [
+        "A0",
+        "A2",
+        "A4",
+        "A6",
+        "A7",
+        "A8",
+        "A11"
+      ],
+      "dropped_short": [
+        "A1",
+        "A3",
+        "A5",
+        "A9",
+        "A10"
+      ],
+      "enabled": [
+        "A0_noValenceTi",
+        "A2_flatTiYi",
+        "A4_immediateUnity",
+        "A6_knowledgeMonism",
+        "A7_activeLiangzhi",
+        "A8_exhaustiveExtGewu",
+        "A11_impartialSym"
+      ],
+      "dropped": [
+        "A1_valencedYi",
+        "A3_praxisNeedsValence",
+        "A5_unobstructedDelay",
+        "A9_unseenRealism",
+        "A10_diffLove"
+      ],
+      "classification": "Hybrid: Radical Siwu (A0+A2) | Berkeley-like (A8,¬A9) | Mohist (A11)"
+    },
+    {
+      "id": "MCS-47",
+      "size": 7,
+      "mask": 2741,
+      "enabled_short": [
+        "A0",
+        "A2",
+        "A4",
+        "A5",
+        "A7",
+        "A9",
+        "A11"
+      ],
+      "dropped_short": [
+        "A1",
+        "A3",
+        "A6",
+        "A8",
+        "A10"
+      ],
+      "enabled": [
+        "A0_noValenceTi",
+        "A2_flatTiYi",
+        "A4_immediateUnity",
+        "A5_unobstructedDelay",
+        "A7_activeLiangzhi",
+        "A9_unseenRealism",
+        "A11_impartialSym"
+      ],
+      "dropped": [
+        "A1_valencedYi",
+        "A3_praxisNeedsValence",
+        "A6_knowledgeMonism",
+        "A8_exhaustiveExtGewu",
+        "A10_diffLove"
+      ],
+      "classification": "Hybrid: Radical Siwu (A0+A2) | Realist (A9) | Mohist (A11)"
+    },
+    {
+      "id": "MCS-48",
+      "size": 7,
+      "mask": 2773,
+      "enabled_short": [
+        "A0",
+        "A2",
+        "A4",
+        "A6",
+        "A7",
+        "A9",
+        "A11"
+      ],
+      "dropped_short": [
+        "A1",
+        "A3",
+        "A5",
+        "A8",
+        "A10"
+      ],
+      "enabled": [
+        "A0_noValenceTi",
+        "A2_flatTiYi",
+        "A4_immediateUnity",
+        "A6_knowledgeMonism",
+        "A7_activeLiangzhi",
+        "A9_unseenRealism",
+        "A11_impartialSym"
+      ],
+      "dropped": [
+        "A1_valencedYi",
+        "A3_praxisNeedsValence",
+        "A5_unobstructedDelay",
+        "A8_exhaustiveExtGewu",
+        "A10_diffLove"
+      ],
+      "classification": "Hybrid: Radical Siwu (A0+A2) | Realist (A9) | Mohist (A11)"
+    }
+  ],
+  "by_size": {
+    "0": {
+      "sat": 1,
+      "unsat": 0,
+      "total": 1
+    },
+    "1": {
+      "sat": 12,
+      "unsat": 0,
+      "total": 12
+    },
+    "2": {
+      "sat": 65,
+      "unsat": 1,
+      "total": 66
+    },
+    "3": {
+      "sat": 207,
+      "unsat": 13,
+      "total": 220
+    },
+    "4": {
+      "sat": 422,
+      "unsat": 73,
+      "total": 495
+    },
+    "5": {
+      "sat": 560,
+      "unsat": 232,
+      "total": 792
+    },
+    "6": {
+      "sat": 466,
+      "unsat": 458,
+      "total": 924
+    },
+    "7": {
+      "sat": 216,
+      "unsat": 576,
+      "total": 792
+    },
+    "8": {
+      "sat": 40,
+      "unsat": 455,
+      "total": 495
+    },
+    "9": {
+      "sat": 0,
+      "unsat": 220,
+      "total": 220
+    },
+    "10": {
+      "sat": 0,
+      "unsat": 66,
+      "total": 66
+    },
+    "11": {
+      "sat": 0,
+      "unsat": 12,
+      "total": 12
+    },
+    "12": {
+      "sat": 0,
+      "unsat": 1,
+      "total": 1
+    }
+  },
+  "profiles": [
+    {
+      "key": "yangming",
+      "zh": "王阳明 / 钱德洪（四有）",
+      "en": "Yangming / Qian Dehong (Siyou)",
+      "idxs": [
+        0,
+        1,
+        3,
+        4,
+        5,
+        7,
+        9,
+        10
+      ],
+      "kind": "historical",
+      "mask": 1723,
+      "size": 8,
+      "switches": [
+        "A0",
+        "A1",
+        "A3",
+        "A4",
+        "A5",
+        "A7",
+        "A9",
+        "A10"
+      ],
+      "consistent": true,
+      "is_mcs": true,
+      "hit_muses": [],
+      "containing_mcs_count": 1
+    },
+    {
+      "key": "wangji",
+      "zh": "王畿 / 龙溪（四无）",
+      "en": "Wang Ji (Radical Siwu)",
+      "idxs": [
+        0,
+        2,
+        4,
+        5,
+        7,
+        9,
+        10
+      ],
+      "kind": "historical",
+      "mask": 1717,
+      "size": 7,
+      "switches": [
+        "A0",
+        "A2",
+        "A4",
+        "A5",
+        "A7",
+        "A9",
+        "A10"
+      ],
+      "consistent": true,
+      "is_mcs": true,
+      "hit_muses": [],
+      "containing_mcs_count": 1
+    },
+    {
+      "key": "zhuxi",
+      "zh": "朱熹（先知后行·未发已发分层）",
+      "en": "Zhu Xi (Sequential, ¬A2)",
+      "idxs": [
+        1,
+        3,
+        5,
+        6,
+        7,
+        9,
+        10
+      ],
+      "kind": "historical",
+      "mask": 1770,
+      "size": 7,
+      "switches": [
+        "A1",
+        "A3",
+        "A5",
+        "A6",
+        "A7",
+        "A9",
+        "A10"
+      ],
+      "consistent": true,
+      "is_mcs": false,
+      "hit_muses": [],
+      "containing_mcs_count": 2
+    },
+    {
+      "key": "donglin",
+      "zh": "东林学派 / 刘宗周（性善本体）",
+      "en": "Donglin / Liu Zongzhou",
+      "idxs": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        9,
+        10
+      ],
+      "kind": "historical",
+      "mask": 1726,
+      "size": 8,
+      "switches": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A7",
+        "A9",
+        "A10"
+      ],
+      "consistent": true,
+      "is_mcs": true,
+      "hit_muses": [],
+      "containing_mcs_count": 1
+    },
+    {
+      "key": "socratic",
+      "zh": "苏格拉底强理智主义",
+      "en": "Socratic Intellectualism",
+      "idxs": [
+        0,
+        1,
+        3,
+        4,
+        6,
+        7,
+        9,
+        10
+      ],
+      "kind": "comparative",
+      "mask": 1755,
+      "size": 8,
+      "switches": [
+        "A0",
+        "A1",
+        "A3",
+        "A4",
+        "A6",
+        "A7",
+        "A9",
+        "A10"
+      ],
+      "consistent": true,
+      "is_mcs": true,
+      "hit_muses": [],
+      "containing_mcs_count": 1
+    },
+    {
+      "key": "berkeley",
+      "zh": "贝克莱唯心主义稻草人",
+      "en": "Berkeleyan Strawman",
+      "idxs": [
+        0,
+        1,
+        3,
+        4,
+        5,
+        7,
+        8,
+        10
+      ],
+      "kind": "comparative",
+      "mask": 1467,
+      "size": 8,
+      "switches": [
+        "A0",
+        "A1",
+        "A3",
+        "A4",
+        "A5",
+        "A7",
+        "A8",
+        "A10"
+      ],
+      "consistent": true,
+      "is_mcs": true,
+      "hit_muses": [],
+      "containing_mcs_count": 1
+    },
+    {
+      "key": "mohist",
+      "zh": "墨家兼爱变体",
+      "en": "Mohist Impartial Care",
+      "idxs": [
+        1,
+        3,
+        5,
+        6,
+        7,
+        9,
+        11
+      ],
+      "kind": "comparative",
+      "mask": 2794,
+      "size": 7,
+      "switches": [
+        "A1",
+        "A3",
+        "A5",
+        "A6",
+        "A7",
+        "A9",
+        "A11"
+      ],
+      "consistent": true,
+      "is_mcs": false,
+      "hit_muses": [],
+      "containing_mcs_count": 2
+    },
+    {
+      "key": "flat4",
+      "zh": "扁平四句教（矛盾靶点）",
+      "en": "Flat Four Sentences [UNSAT]",
+      "idxs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        7,
+        9,
+        10
+      ],
+      "kind": "contradiction",
+      "mask": 1695,
+      "size": 8,
+      "switches": [
+        "A0",
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A7",
+        "A9",
+        "A10"
+      ],
+      "consistent": false,
+      "is_mcs": false,
+      "hit_muses": [
+        "MUS-1",
+        "MUS-2"
+      ],
+      "containing_mcs_count": 0
+    },
+    {
+      "key": "wj_praxis",
+      "zh": "王畿四无 + 格物善恶（东林靶点）",
+      "en": "Wang Ji + Praxis [UNSAT]",
+      "idxs": [
+        0,
+        2,
+        3,
+        4,
+        7,
+        9,
+        10
+      ],
+      "kind": "contradiction",
+      "mask": 1693,
+      "size": 7,
+      "switches": [
+        "A0",
+        "A2",
+        "A3",
+        "A4",
+        "A7",
+        "A9",
+        "A10"
+      ],
+      "consistent": false,
+      "is_mcs": false,
+      "hit_muses": [
+        "MUS-2"
+      ],
+      "containing_mcs_count": 0
+    },
+    {
+      "key": "bamboo",
+      "zh": "格竹七日困境（矛盾靶点）",
+      "en": "Bamboo Gewu Predicament [UNSAT]",
+      "idxs": [
+        1,
+        3,
+        5,
+        7,
+        8,
+        9,
+        10
+      ],
+      "kind": "contradiction",
+      "mask": 1962,
+      "size": 7,
+      "switches": [
+        "A1",
+        "A3",
+        "A5",
+        "A7",
+        "A8",
+        "A9",
+        "A10"
+      ],
+      "consistent": false,
+      "is_mcs": false,
+      "hit_muses": [
+        "MUS-4"
+      ],
+      "containing_mcs_count": 0
+    }
+  ],
+  "hamming_matrix": {
+    "yangming": {
+      "yangming": 0,
+      "wangji": 3,
+      "zhuxi": 3,
+      "donglin": 2,
+      "socratic": 2,
+      "berkeley": 2,
+      "mohist": 5,
+      "flat4": 2,
+      "wj_praxis": 3,
+      "bamboo": 3
+    },
+    "wangji": {
+      "yangming": 3,
+      "wangji": 0,
+      "zhuxi": 6,
+      "donglin": 3,
+      "socratic": 5,
+      "berkeley": 5,
+      "mohist": 8,
+      "flat4": 3,
+      "wj_praxis": 2,
+      "bamboo": 6
+    },
+    "zhuxi": {
+      "yangming": 3,
+      "wangji": 6,
+      "zhuxi": 0,
+      "donglin": 3,
+      "socratic": 3,
+      "berkeley": 5,
+      "mohist": 2,
+      "flat4": 5,
+      "wj_praxis": 6,
+      "bamboo": 2
+    },
+    "donglin": {
+      "yangming": 2,
+      "wangji": 3,
+      "zhuxi": 3,
+      "donglin": 0,
+      "socratic": 4,
+      "berkeley": 4,
+      "mohist": 5,
+      "flat4": 2,
+      "wj_praxis": 3,
+      "bamboo": 3
+    },
+    "socratic": {
+      "yangming": 2,
+      "wangji": 5,
+      "zhuxi": 3,
+      "donglin": 4,
+      "socratic": 0,
+      "berkeley": 4,
+      "mohist": 5,
+      "flat4": 2,
+      "wj_praxis": 3,
+      "bamboo": 5
+    },
+    "berkeley": {
+      "yangming": 2,
+      "wangji": 5,
+      "zhuxi": 5,
+      "donglin": 4,
+      "socratic": 4,
+      "berkeley": 0,
+      "mohist": 7,
+      "flat4": 4,
+      "wj_praxis": 5,
+      "bamboo": 3
+    },
+    "mohist": {
+      "yangming": 5,
+      "wangji": 8,
+      "zhuxi": 2,
+      "donglin": 5,
+      "socratic": 5,
+      "berkeley": 7,
+      "mohist": 0,
+      "flat4": 7,
+      "wj_praxis": 8,
+      "bamboo": 4
+    },
+    "flat4": {
+      "yangming": 2,
+      "wangji": 3,
+      "zhuxi": 5,
+      "donglin": 2,
+      "socratic": 2,
+      "berkeley": 4,
+      "mohist": 7,
+      "flat4": 0,
+      "wj_praxis": 1,
+      "bamboo": 5
+    },
+    "wj_praxis": {
+      "yangming": 3,
+      "wangji": 2,
+      "zhuxi": 6,
+      "donglin": 3,
+      "socratic": 3,
+      "berkeley": 5,
+      "mohist": 8,
+      "flat4": 1,
+      "wj_praxis": 0,
+      "bamboo": 6
+    },
+    "bamboo": {
+      "yangming": 3,
+      "wangji": 6,
+      "zhuxi": 2,
+      "donglin": 3,
+      "socratic": 5,
+      "berkeley": 3,
+      "mohist": 4,
+      "flat4": 5,
+      "wj_praxis": 6,
+      "bamboo": 0
+    }
+  }
+}

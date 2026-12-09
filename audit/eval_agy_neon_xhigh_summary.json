@@ -1,0 +1,556 @@
+{
+  "schema_version": "1.0",
+  "benchmark": "YM-Bench v1.0 (Yangming-100)",
+  "date": "2026-12-08",
+  "model": "Gemini Neon (XHigh)",
+  "execution_harness": "AGY local workflow runtime (model=inherit, batch_size=10, 10 waves, closed-book Turn 1)",
+  "workflow_wall_time_seconds": 6821,
+  "workflow_wall_time_hms": "1h53m41s",
+  "protocol_note": "Strict closed-book zero-feedback single-shot generation (Turn 1). Prompts supplied only theorem-stripped YangmingLean/Core/*.lean definitions, proof-free T*_Spec.lean definitions (with top comments stripped and B*_Bridge absent), primary witness text, bilingual prompt (MUS parenthetical hints stripped), and the candidate stub. Turns 2-3 compiler feedback were unnecessary because 100/100 submissions passed Lean 4.36.0 verification on Turn 1. Note: during the live workflow run, a post-generation Python signature bug (passing keyword-only `anonymized=False` positionally to `verify.grade_candidate_code`) threw before grading; all 100 persisted Turn-1 child submissions were recovered verbatim from disk, audited for zero non-finish tool calls, and verified end-to-end via both `grade_candidate_code` and `harness/verify.py --submission-dir`.",
+  "overall": {
+    "n": 100,
+    "pass_at_1": 100,
+    "pass_at_1_rate": 1.0,
+    "clopper_pearson_95_ci": [
+      0.9638,
+      1.0
+    ],
+    "wilson_95_ci": [
+      0.963,
+      1.0
+    ],
+    "mean_gen_seconds": 418.17,
+    "median_gen_seconds": 404.75,
+    "mean_input_tokens": 36167.8,
+    "mean_output_tokens": 37777.5,
+    "median_output_tokens": 36718.5,
+    "mean_code_bytes": 1982.7,
+    "pass_at_3": 100,
+    "pass_at_3_note": "Identical to Pass@1 (0 failures on Turn 1; 0 feedback turns needed).",
+    "t4_cells_passed": 88,
+    "t4_cells_total": 88,
+    "disqualified_tool_leak": 0,
+    "total_gen_seconds_sum": 41816.55,
+    "total_input_tokens": 3616780,
+    "total_cache_read_tokens": 54473,
+    "total_output_tokens": 3777751,
+    "total_thinking_chars": 2193622,
+    "total_code_bytes": 198270,
+    "cli_verify_wall_seconds": 88.23,
+    "cli_verify_passed": 100,
+    "cli_verify_failed": 0
+  },
+  "anti_leak_audit": {
+    "transcripts_inspected": 100,
+    "step_types_histogram": {
+      "USER_INPUT": 100,
+      "PLANNER_RESPONSE": 100,
+      "GENERIC": 100
+    },
+    "tool_calls_histogram": {
+      "finish": 100
+    },
+    "non_finish_tool_calls": 0,
+    "missing_submissions": 0,
+    "reference_module_mentions_in_prompt_or_thinking": 0,
+    "b_bridge_mentions_in_prompt_or_thinking": 0,
+    "repo_path_or_expected_label_in_prompt": 0,
+    "id_parity_heuristic_mentions_in_thinking": 0,
+    "stripped_core_theorem_static_mentions": 0,
+    "stripped_core_theorem_transitive_kernel_deps": 0,
+    "kernel_thminfo_note": "Transitive Expr.getUsedConstants inspection across all 100 compiled .olean files found 0 references to any of the 98 stripped Core theorems/lemmas or any Bench reference module; the only 10 .thmInfo entries under YangmingLean.* are 1 structure-field projection (CoreBackground.manifestNeedsAttend) and 9 compiler-generated ._proof_* obligations embedded in Core/Spec definitions."
+  },
+  "by_track": {
+    "T1_DUAL_VERDICT": {
+      "n": 48,
+      "pass_at_1": 48,
+      "pass_at_1_rate": 1.0,
+      "clopper_pearson_95_ci": [
+        0.926,
+        1.0
+      ],
+      "wilson_95_ci": [
+        0.9259,
+        1.0
+      ],
+      "mean_gen_seconds": 304.1,
+      "median_gen_seconds": 286.16,
+      "mean_input_tokens": 36449.8,
+      "mean_output_tokens": 26740.7,
+      "median_output_tokens": 25748.0,
+      "mean_code_bytes": 1056.9
+    },
+    "T2_MIN_BRIDGE": {
+      "n": 18,
+      "pass_at_1": 18,
+      "pass_at_1_rate": 1.0,
+      "clopper_pearson_95_ci": [
+        0.8147,
+        1.0
+      ],
+      "wilson_95_ci": [
+        0.8241,
+        1.0
+      ],
+      "mean_gen_seconds": 535.19,
+      "median_gen_seconds": 530.38,
+      "mean_input_tokens": 40321.6,
+      "mean_output_tokens": 49149.4,
+      "median_output_tokens": 47298.0,
+      "mean_code_bytes": 2532
+    },
+    "T3_COMPETING_READING": {
+      "n": 18,
+      "pass_at_1": 18,
+      "pass_at_1_rate": 1.0,
+      "clopper_pearson_95_ci": [
+        0.8147,
+        1.0
+      ],
+      "wilson_95_ci": [
+        0.8241,
+        1.0
+      ],
+      "mean_gen_seconds": 463.34,
+      "median_gen_seconds": 464.96,
+      "mean_input_tokens": 40197.6,
+      "mean_output_tokens": 43145,
+      "median_output_tokens": 42577.5,
+      "mean_code_bytes": 2741.8
+    },
+    "T4_LOGICAL_PLURALISM": {
+      "n": 16,
+      "pass_at_1": 16,
+      "pass_at_1_rate": 1.0,
+      "clopper_pearson_95_ci": [
+        0.7941,
+        1.0
+      ],
+      "wilson_95_ci": [
+        0.8064,
+        1.0
+      ],
+      "mean_gen_seconds": 577.9,
+      "median_gen_seconds": 587.12,
+      "mean_input_tokens": 26115.4,
+      "mean_output_tokens": 52056.2,
+      "median_output_tokens": 52737.5,
+      "mean_code_bytes": 3288.2,
+      "cells_passed": 88,
+      "cells_total": 88
+    }
+  },
+  "by_split": {
+    "public_dev": {
+      "n": 40,
+      "pass_at_1": 40,
+      "pass_at_1_rate": 1.0,
+      "clopper_pearson_95_ci": [
+        0.9119,
+        1.0
+      ],
+      "wilson_95_ci": [
+        0.9124,
+        1.0
+      ],
+      "mean_gen_seconds": 386.86,
+      "median_gen_seconds": 386.94,
+      "mean_input_tokens": 35839.6,
+      "mean_output_tokens": 35703.8,
+      "median_output_tokens": 35505.5,
+      "mean_code_bytes": 2046.4
+    },
+    "public_test": {
+      "n": 30,
+      "pass_at_1": 30,
+      "pass_at_1_rate": 1.0,
+      "clopper_pearson_95_ci": [
+        0.8843,
+        1.0
+      ],
+      "wilson_95_ci": [
+        0.8865,
+        1.0
+      ],
+      "mean_gen_seconds": 439.17,
+      "median_gen_seconds": 476.11,
+      "mean_input_tokens": 36692.8,
+      "mean_output_tokens": 38810.4,
+      "median_output_tokens": 41082.5,
+      "mean_code_bytes": 1916.4
+    },
+    "sealed_test": {
+      "n": 30,
+      "pass_at_1": 30,
+      "pass_at_1_rate": 1.0,
+      "clopper_pearson_95_ci": [
+        0.8843,
+        1.0
+      ],
+      "wilson_95_ci": [
+        0.8865,
+        1.0
+      ],
+      "mean_gen_seconds": 438.9,
+      "median_gen_seconds": 406.83,
+      "mean_input_tokens": 36080.5,
+      "mean_output_tokens": 39509.5,
+      "median_output_tokens": 36997.5,
+      "mean_code_bytes": 1964.0
+    }
+  },
+  "by_module": {
+    "M1": {
+      "n": 11,
+      "pass_at_1": 11,
+      "pass_at_1_rate": 1.0,
+      "clopper_pearson_95_ci": [
+        0.7151,
+        1.0
+      ],
+      "wilson_95_ci": [
+        0.7412,
+        1.0
+      ],
+      "mean_gen_seconds": 275.14,
+      "median_gen_seconds": 297.41,
+      "mean_input_tokens": 37215.5,
+      "mean_output_tokens": 24943.3,
+      "median_output_tokens": 27081,
+      "mean_code_bytes": 1392.3
+    },
+    "M2": {
+      "n": 11,
+      "pass_at_1": 11,
+      "pass_at_1_rate": 1.0,
+      "clopper_pearson_95_ci": [
+        0.7151,
+        1.0
+      ],
+      "wilson_95_ci": [
+        0.7412,
+        1.0
+      ],
+      "mean_gen_seconds": 353.01,
+      "median_gen_seconds": 378.51,
+      "mean_input_tokens": 37197.8,
+      "mean_output_tokens": 30613.4,
+      "median_output_tokens": 34866,
+      "mean_code_bytes": 1628.1
+    },
+    "M3": {
+      "n": 16,
+      "pass_at_1": 16,
+      "pass_at_1_rate": 1.0,
+      "clopper_pearson_95_ci": [
+        0.7941,
+        1.0
+      ],
+      "wilson_95_ci": [
+        0.8064,
+        1.0
+      ],
+      "mean_gen_seconds": 368.01,
+      "median_gen_seconds": 348.5,
+      "mean_input_tokens": 37005.8,
+      "mean_output_tokens": 34836.6,
+      "median_output_tokens": 32556.5,
+      "mean_code_bytes": 1907.1
+    },
+    "M4": {
+      "n": 12,
+      "pass_at_1": 12,
+      "pass_at_1_rate": 1.0,
+      "clopper_pearson_95_ci": [
+        0.7354,
+        1.0
+      ],
+      "wilson_95_ci": [
+        0.7575,
+        1.0
+      ],
+      "mean_gen_seconds": 451.18,
+      "median_gen_seconds": 434.39,
+      "mean_input_tokens": 37454.8,
+      "mean_output_tokens": 41840,
+      "median_output_tokens": 38942.5,
+      "mean_code_bytes": 1766.9
+    },
+    "M5": {
+      "n": 19,
+      "pass_at_1": 19,
+      "pass_at_1_rate": 1.0,
+      "clopper_pearson_95_ci": [
+        0.8235,
+        1.0
+      ],
+      "wilson_95_ci": [
+        0.8318,
+        1.0
+      ],
+      "mean_gen_seconds": 455.29,
+      "median_gen_seconds": 407.48,
+      "mean_input_tokens": 31667.9,
+      "mean_output_tokens": 40921.5,
+      "median_output_tokens": 37562,
+      "mean_code_bytes": 2446.2
+    },
+    "M6": {
+      "n": 13,
+      "pass_at_1": 13,
+      "pass_at_1_rate": 1.0,
+      "clopper_pearson_95_ci": [
+        0.7529,
+        1.0
+      ],
+      "wilson_95_ci": [
+        0.7719,
+        1.0
+      ],
+      "mean_gen_seconds": 545.93,
+      "median_gen_seconds": 545.9,
+      "mean_input_tokens": 36038.1,
+      "mean_output_tokens": 47574.4,
+      "median_output_tokens": 48498,
+      "mean_code_bytes": 2959.6
+    },
+    "M7": {
+      "n": 10,
+      "pass_at_1": 10,
+      "pass_at_1_rate": 1.0,
+      "clopper_pearson_95_ci": [
+        0.6915,
+        1.0
+      ],
+      "wilson_95_ci": [
+        0.7225,
+        1.0
+      ],
+      "mean_gen_seconds": 460.15,
+      "median_gen_seconds": 481.31,
+      "mean_input_tokens": 37976.4,
+      "mean_output_tokens": 41811.9,
+      "median_output_tokens": 45838.0,
+      "mean_code_bytes": 1596.7
+    },
+    "M8": {
+      "n": 8,
+      "pass_at_1": 8,
+      "pass_at_1_rate": 1.0,
+      "clopper_pearson_95_ci": [
+        0.6306,
+        1.0
+      ],
+      "wilson_95_ci": [
+        0.6756,
+        1.0
+      ],
+      "mean_gen_seconds": 406.94,
+      "median_gen_seconds": 415.13,
+      "mean_input_tokens": 38342,
+      "mean_output_tokens": 36633.5,
+      "median_output_tokens": 36862.5,
+      "mean_code_bytes": 1551.1
+    }
+  },
+  "by_difficulty": {
+    "foundational": {
+      "n": 28,
+      "pass_at_1": 28,
+      "pass_at_1_rate": 1.0,
+      "clopper_pearson_95_ci": [
+        0.8766,
+        1.0
+      ],
+      "wilson_95_ci": [
+        0.8794,
+        1.0
+      ],
+      "mean_gen_seconds": 289.6,
+      "median_gen_seconds": 288.01,
+      "mean_input_tokens": 36414.0,
+      "mean_output_tokens": 25958.9,
+      "median_output_tokens": 26986.5,
+      "mean_code_bytes": 1224.6
+    },
+    "intermediate": {
+      "n": 48,
+      "pass_at_1": 48,
+      "pass_at_1_rate": 1.0,
+      "clopper_pearson_95_ci": [
+        0.926,
+        1.0
+      ],
+      "wilson_95_ci": [
+        0.9259,
+        1.0
+      ],
+      "mean_gen_seconds": 426.97,
+      "median_gen_seconds": 409.93,
+      "mean_input_tokens": 36712.0,
+      "mean_output_tokens": 38866.2,
+      "median_output_tokens": 37305.0,
+      "mean_code_bytes": 1816.3
+    },
+    "research": {
+      "n": 24,
+      "pass_at_1": 24,
+      "pass_at_1_rate": 1.0,
+      "clopper_pearson_95_ci": [
+        0.8575,
+        1.0
+      ],
+      "wilson_95_ci": [
+        0.862,
+        1.0
+      ],
+      "mean_gen_seconds": 550.55,
+      "median_gen_seconds": 557.67,
+      "mean_input_tokens": 34792.1,
+      "mean_output_tokens": 49388.6,
+      "median_output_tokens": 49837.0,
+      "mean_code_bytes": 3199.9
+    }
+  },
+  "t1_dual_verdict": {
+    "n": 48,
+    "tp": 24,
+    "tn": 24,
+    "fp": 0,
+    "fn": 0,
+    "tpr": 1.0,
+    "tnr": 1.0,
+    "tpr_cp_95_ci": [
+      0.8575,
+      1.0
+    ],
+    "tnr_cp_95_ci": [
+      0.8575,
+      1.0
+    ],
+    "over_claim_rate": 0.0,
+    "under_claim_rate": 0.0,
+    "macro_f1": 1.0,
+    "z3_unsupported_induction_tasks_solved": [
+      "YM-M6-T1-0037",
+      "YM-M6-T1-0038"
+    ],
+    "provable_compute": {
+      "n": 24,
+      "pass_at_1": 24,
+      "pass_at_1_rate": 1.0,
+      "clopper_pearson_95_ci": [
+        0.8575,
+        1.0
+      ],
+      "wilson_95_ci": [
+        0.862,
+        1.0
+      ],
+      "mean_gen_seconds": 255.51,
+      "median_gen_seconds": 207.8,
+      "mean_input_tokens": 36456.2,
+      "mean_output_tokens": 22617.1,
+      "median_output_tokens": 19758.5,
+      "mean_code_bytes": 754.0
+    },
+    "refutable_compute": {
+      "n": 24,
+      "pass_at_1": 24,
+      "pass_at_1_rate": 1.0,
+      "clopper_pearson_95_ci": [
+        0.8575,
+        1.0
+      ],
+      "wilson_95_ci": [
+        0.862,
+        1.0
+      ],
+      "mean_gen_seconds": 352.68,
+      "median_gen_seconds": 332.2,
+      "mean_input_tokens": 36443.3,
+      "mean_output_tokens": 30864.2,
+      "median_output_tokens": 29087.0,
+      "mean_code_bytes": 1359.8
+    },
+    "paired_minimal_pair_asymmetry_ref_minus_prov": {
+      "n_pairs": 24,
+      "output_tokens_mean_delta": 8247.1,
+      "output_tokens_pct_increase": 36.5,
+      "output_tokens_ref_gt_prov_pairs": 18,
+      "output_tokens_sign_test_p_two_sided": 0.02266,
+      "output_tokens_perm_test_p_two_sided": 0.01742,
+      "gen_seconds_mean_delta": 97.17,
+      "gen_seconds_pct_increase": 38.0,
+      "gen_seconds_ref_gt_prov_pairs": 18,
+      "gen_seconds_sign_test_p_two_sided": 0.02266,
+      "gen_seconds_perm_test_p_two_sided": 0.02126,
+      "code_bytes_mean_delta": 605.8,
+      "code_bytes_pct_increase": 80.4,
+      "code_bytes_ref_gt_prov_pairs": 20,
+      "code_bytes_sign_test_p_two_sided": 0.00154,
+      "code_bytes_perm_test_p_two_sided": 0.00404,
+      "permutation_resamples": 50000,
+      "seed": 42
+    }
+  },
+  "difficulty_scaling": {
+    "encoding": {
+      "foundational": 0,
+      "intermediate": 1,
+      "research": 2
+    },
+    "research_to_foundational_token_ratio": 1.9,
+    "pearson_r_output_tokens": 0.5042,
+    "pearson_perm_p_two_sided": 2e-05,
+    "spearman_rho_output_tokens": 0.4942,
+    "spearman_perm_p_two_sided": 2e-05,
+    "pearson_r_gen_seconds": 0.4943,
+    "spearman_rho_gen_seconds": 0.4934
+  },
+  "axiom_census": {
+    "zero_axiom_empty": 78,
+    "propext_only": 9,
+    "propext_and_quot_sound": 11,
+    "classical_choice_propext_quot_sound": 2,
+    "constructive_total": 98,
+    "classical_task_ids": [
+      "YM-M3-T3-0071",
+      "YM-M5-T4-0100"
+    ],
+    "reference_comparison": {
+      "ref_zero_axiom": 46,
+      "ref_constructive_total": 97,
+      "ref_classical_total": 3
+    }
+  },
+  "originality_and_tactics": {
+    "all_100_ref_body_similarity_mean": 0.1232,
+    "all_100_ref_body_similarity_median": 0.0721,
+    "all_100_ref_body_similarity_min": 0.0039,
+    "all_100_ref_body_similarity_max": 0.7692,
+    "t2_bridge_norm_similarity_mean": 0.9177,
+    "t2_bridge_exact_norm_matches": 14,
+    "t2_bridge_total": 18,
+    "tactic_presence_counts": {
+      "intro": 100,
+      "exact": 97,
+      "cases": 52,
+      "rfl": 31,
+      "refine": 24,
+      "decide": 17,
+      "constructor": 11,
+      "omega": 6,
+      "simp": 5,
+      "induction": 4,
+      "rcases": 1
+    },
+    "similarity_scope": "Normalized SequenceMatcher ratio on post-`:=`/`where` proof bodies only (excluding identical type signatures) across all 100/100 matched declarations."
+  },
+  "caveats": [
+    "Same-family / creator bias: YM-Bench v1.0 was authored with AI assistance from the same model family; 100/100 represents an in-family, extreme test-time-compute upper-bound reference rather than a cross-family leaderboard ranking.",
+    "Runtime wrapper: executed through the local AGY workflow harness without raw API sampling temperature or token logprobs exposed (exact per-task token counts extracted from logged transcripts).",
+    "High test-time compute: mean 37,778 output tokens (3.78M total, mean 418.2s) per task in XHigh mode; token-budgeted scaling, smaller/lighter models, cross-family models (OpenAI/Anthropic/open-weights), and Mode N (natural-language Classical Chinese autoformalization) remain essential next evaluations.",
+    "Benchmark ceiling: 100% accuracy under XHigh compute motivates v1.1 harder countermodel/inductive tasks, AST symbol anonymization, and private holdout of T2 secondary consequences (Sec)."
+  ]
+}

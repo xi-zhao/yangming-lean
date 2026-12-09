@@ -1,0 +1,135 @@
+{
+  "schema_version": "1.0.0",
+  "elapsed_seconds": 11.44,
+  "mus_count": 6,
+  "mus_single_switch_drops_tested": 20,
+  "mus_single_switch_drops_restored": 20,
+  "drops": [
+    {
+      "mus": "MUS-1",
+      "dropped": "A0_noValenceTi",
+      "remaining_size": 2,
+      "restored_consistent": true
+    },
+    {
+      "mus": "MUS-1",
+      "dropped": "A1_valencedYi",
+      "remaining_size": 2,
+      "restored_consistent": true
+    },
+    {
+      "mus": "MUS-1",
+      "dropped": "A2_flatTiYi",
+      "remaining_size": 2,
+      "restored_consistent": true
+    },
+    {
+      "mus": "MUS-2",
+      "dropped": "A0_noValenceTi",
+      "remaining_size": 4,
+      "restored_consistent": true
+    },
+    {
+      "mus": "MUS-2",
+      "dropped": "A2_flatTiYi",
+      "remaining_size": 4,
+      "restored_consistent": true
+    },
+    {
+      "mus": "MUS-2",
+      "dropped": "A3_praxisNeedsValence",
+      "remaining_size": 4,
+      "restored_consistent": true
+    },
+    {
+      "mus": "MUS-2",
+      "dropped": "A4_immediateUnity",
+      "remaining_size": 4,
+      "restored_consistent": true
+    },
+    {
+      "mus": "MUS-2",
+      "dropped": "A7_activeLiangzhi",
+      "remaining_size": 4,
+      "restored_consistent": true
+    },
+    {
+      "mus": "MUS-3",
+      "dropped": "A4_immediateUnity",
+      "remaining_size": 2,
+      "restored_consistent": true
+    },
+    {
+      "mus": "MUS-3",
+      "dropped": "A5_unobstructedDelay",
+      "remaining_size": 2,
+      "restored_consistent": true
+    },
+    {
+      "mus": "MUS-3",
+      "dropped": "A6_knowledgeMonism",
+      "remaining_size": 2,
+      "restored_consistent": true
+    },
+    {
+      "mus": "MUS-4",
+      "dropped": "A7_activeLiangzhi",
+      "remaining_size": 2,
+      "restored_consistent": true
+    },
+    {
+      "mus": "MUS-4",
+      "dropped": "A8_exhaustiveExtGewu",
+      "remaining_size": 2,
+      "restored_consistent": true
+    },
+    {
+      "mus": "MUS-4",
+      "dropped": "A9_unseenRealism",
+      "remaining_size": 2,
+      "restored_consistent": true
+    },
+    {
+      "mus": "MUS-5",
+      "dropped": "A5_unobstructedDelay",
+      "remaining_size": 3,
+      "restored_consistent": true
+    },
+    {
+      "mus": "MUS-5",
+      "dropped": "A6_knowledgeMonism",
+      "remaining_size": 3,
+      "restored_consistent": true
+    },
+    {
+      "mus": "MUS-5",
+      "dropped": "A8_exhaustiveExtGewu",
+      "remaining_size": 3,
+      "restored_consistent": true
+    },
+    {
+      "mus": "MUS-5",
+      "dropped": "A9_unseenRealism",
+      "remaining_size": 3,
+      "restored_consistent": true
+    },
+    {
+      "mus": "MUS-6",
+      "dropped": "A10_diffLove",
+      "remaining_size": 1,
+      "restored_consistent": true
+    },
+    {
+      "mus": "MUS-6",
+      "dropped": "A11_impartialSym",
+      "remaining_size": 1,
+      "restored_consistent": true
+    }
+  ],
+  "t1_minimal_pairs_verified": 24,
+  "t1_cross_split_pair_leaks": 0,
+  "t2_base_nonvacuity_passed": 18,
+  "t2_bridge_necessity_passed": 18,
+  "t2_noncircularity_target_rejected_passed": 18,
+  "t3_reading_consistency_passed": 36
+}

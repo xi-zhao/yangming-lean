@@ -1,0 +1,23 @@
+# Lean / Lake build cache
+.lake/
+
+# Python / linter cache
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.pytest_cache/
+
+# LaTeX intermediate artifacts (keep main.pdf and main.bbl)
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.blg
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+paper/*.toc
+
+# OS / editor noise
+.DS_Store
+*.swp
+*.tmp

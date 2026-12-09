@@ -1,0 +1,61 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.9pt}
+\caption{Complete enumeration of all 48 Maximal Consistent Subsets (MCSes) of the 12-switch \texttt{YMModel} space (40 of size $8/12$ and 8 of size $7/12$), kernel-verified by \texttt{countMCS\_eq} (\texttt{[]}\ axioms) and cross-checked by native Z3 4.15.4. Named historical/comparative profiles are shown in bold.}
+\label{tab:all_mcs}
+\begin{tabular}{@{}lrrll@{}}
+\toprule
+\textbf{ID} & \textbf{Size} & \textbf{Mask} & \textbf{Dropped Switches} & \textbf{Structural / Historical Classification} \\
+\midrule
+\texttt{MCS-01} & 8/12 & \texttt{1467} & \texttt{A2, A6, A9, A11} & \textbf{Berkeleyan Strawman} \\
+\texttt{MCS-02} & 8/12 & \texttt{1470} & \texttt{A0, A6, A9, A11} & Hybrid: Good-Substance Monism (A1+A2) $\mid$ Berkeley-like (A8,$\neg$A9) $\mid$ Confucian (A10) \\
+\texttt{MCS-03} & 8/12 & \texttt{1499} & \texttt{A2, A5, A9, A11} & Hybrid: Stratified Ti-Yong (A0+A1) $\mid$ Berkeley-like (A8,$\neg$A9) $\mid$ Confucian (A10) \\
+\texttt{MCS-04} & 8/12 & \texttt{1502} & \texttt{A0, A5, A9, A11} & Hybrid: Good-Substance Monism (A1+A2) $\mid$ Berkeley-like (A8,$\neg$A9) $\mid$ Confucian (A10) \\
+\texttt{MCS-05} & 8/12 & \texttt{1515} & \texttt{A2, A4, A9, A11} & Hybrid: Stratified Ti-Yong (A0+A1) $\mid$ Berkeley-like (A8,$\neg$A9) $\mid$ Confucian (A10) \\
+\texttt{MCS-06} & 8/12 & \texttt{1517} & \texttt{A1, A4, A9, A11} & Hybrid: Non-standard Ti-Yong $\mid$ Berkeley-like (A8,$\neg$A9) $\mid$ Confucian (A10) \\
+\texttt{MCS-07} & 8/12 & \texttt{1518} & \texttt{A0, A4, A9, A11} & Hybrid: Good-Substance Monism (A1+A2) $\mid$ Berkeley-like (A8,$\neg$A9) $\mid$ Confucian (A10) \\
+\texttt{MCS-08} & 8/12 & \texttt{1723} & \texttt{A2, A6, A8, A11} & \textbf{Yangming / Qian Dehong (Siyou)} \\
+\texttt{MCS-09} & 8/12 & \texttt{1726} & \texttt{A0, A6, A8, A11} & \textbf{Donglin / Liu Zongzhou} \\
+\texttt{MCS-10} & 8/12 & \texttt{1755} & \texttt{A2, A5, A8, A11} & \textbf{Socratic Intellectualism} \\
+\texttt{MCS-11} & 8/12 & \texttt{1758} & \texttt{A0, A5, A8, A11} & Hybrid: Good-Substance Monism (A1+A2) $\mid$ Realist (A9) $\mid$ Confucian (A10) \\
+\texttt{MCS-12} & 8/12 & \texttt{1771} & \texttt{A2, A4, A8, A11} & Hybrid: Stratified Ti-Yong (A0+A1) $\mid$ Realist (A9) $\mid$ Confucian (A10) \\
+\texttt{MCS-13} & 8/12 & \texttt{1773} & \texttt{A1, A4, A8, A11} & Hybrid: Non-standard Ti-Yong $\mid$ Realist (A9) $\mid$ Confucian (A10) \\
+\texttt{MCS-14} & 8/12 & \texttt{1774} & \texttt{A0, A4, A8, A11} & Hybrid: Good-Substance Monism (A1+A2) $\mid$ Realist (A9) $\mid$ Confucian (A10) \\
+\texttt{MCS-15} & 8/12 & \texttt{1851} & \texttt{A2, A6, A7, A11} & Hybrid: Stratified Ti-Yong (A0+A1) $\mid$ Realist (A9) $\mid$ Confucian (A10) \\
+\texttt{MCS-16} & 8/12 & \texttt{1853} & \texttt{A1, A6, A7, A11} & Hybrid: Non-standard Ti-Yong $\mid$ Realist (A9) $\mid$ Confucian (A10) \\
+\texttt{MCS-17} & 8/12 & \texttt{1854} & \texttt{A0, A6, A7, A11} & Hybrid: Good-Substance Monism (A1+A2) $\mid$ Realist (A9) $\mid$ Confucian (A10) \\
+\texttt{MCS-18} & 8/12 & \texttt{1883} & \texttt{A2, A5, A7, A11} & Hybrid: Stratified Ti-Yong (A0+A1) $\mid$ Realist (A9) $\mid$ Confucian (A10) \\
+\texttt{MCS-19} & 8/12 & \texttt{1885} & \texttt{A1, A5, A7, A11} & Hybrid: Non-standard Ti-Yong $\mid$ Realist (A9) $\mid$ Confucian (A10) \\
+\texttt{MCS-20} & 8/12 & \texttt{1886} & \texttt{A0, A5, A7, A11} & Hybrid: Good-Substance Monism (A1+A2) $\mid$ Realist (A9) $\mid$ Confucian (A10) \\
+\texttt{MCS-21} & 8/12 & \texttt{2491} & \texttt{A2, A6, A9, A10} & Hybrid: Stratified Ti-Yong (A0+A1) $\mid$ Berkeley-like (A8,$\neg$A9) $\mid$ Mohist (A11) \\
+\texttt{MCS-22} & 8/12 & \texttt{2494} & \texttt{A0, A6, A9, A10} & Hybrid: Good-Substance Monism (A1+A2) $\mid$ Berkeley-like (A8,$\neg$A9) $\mid$ Mohist (A11) \\
+\texttt{MCS-23} & 8/12 & \texttt{2523} & \texttt{A2, A5, A9, A10} & Hybrid: Stratified Ti-Yong (A0+A1) $\mid$ Berkeley-like (A8,$\neg$A9) $\mid$ Mohist (A11) \\
+\texttt{MCS-24} & 8/12 & \texttt{2526} & \texttt{A0, A5, A9, A10} & Hybrid: Good-Substance Monism (A1+A2) $\mid$ Berkeley-like (A8,$\neg$A9) $\mid$ Mohist (A11) \\
+\texttt{MCS-25} & 8/12 & \texttt{2539} & \texttt{A2, A4, A9, A10} & Hybrid: Stratified Ti-Yong (A0+A1) $\mid$ Berkeley-like (A8,$\neg$A9) $\mid$ Mohist (A11) \\
+\texttt{MCS-26} & 8/12 & \texttt{2541} & \texttt{A1, A4, A9, A10} & Hybrid: Non-standard Ti-Yong $\mid$ Berkeley-like (A8,$\neg$A9) $\mid$ Mohist (A11) \\
+\texttt{MCS-27} & 8/12 & \texttt{2542} & \texttt{A0, A4, A9, A10} & Hybrid: Good-Substance Monism (A1+A2) $\mid$ Berkeley-like (A8,$\neg$A9) $\mid$ Mohist (A11) \\
+\texttt{MCS-28} & 8/12 & \texttt{2747} & \texttt{A2, A6, A8, A10} & Hybrid: Stratified Ti-Yong (A0+A1) $\mid$ Realist (A9) $\mid$ Mohist (A11) \\
+\texttt{MCS-29} & 8/12 & \texttt{2750} & \texttt{A0, A6, A8, A10} & Hybrid: Good-Substance Monism (A1+A2) $\mid$ Realist (A9) $\mid$ Mohist (A11) \\
+\texttt{MCS-30} & 8/12 & \texttt{2779} & \texttt{A2, A5, A8, A10} & Hybrid: Stratified Ti-Yong (A0+A1) $\mid$ Realist (A9) $\mid$ Mohist (A11) \\
+\texttt{MCS-31} & 8/12 & \texttt{2782} & \texttt{A0, A5, A8, A10} & Hybrid: Good-Substance Monism (A1+A2) $\mid$ Realist (A9) $\mid$ Mohist (A11) \\
+\texttt{MCS-32} & 8/12 & \texttt{2795} & \texttt{A2, A4, A8, A10} & Hybrid: Stratified Ti-Yong (A0+A1) $\mid$ Realist (A9) $\mid$ Mohist (A11) \\
+\texttt{MCS-33} & 8/12 & \texttt{2797} & \texttt{A1, A4, A8, A10} & Hybrid: Non-standard Ti-Yong $\mid$ Realist (A9) $\mid$ Mohist (A11) \\
+\texttt{MCS-34} & 8/12 & \texttt{2798} & \texttt{A0, A4, A8, A10} & Hybrid: Good-Substance Monism (A1+A2) $\mid$ Realist (A9) $\mid$ Mohist (A11) \\
+\texttt{MCS-35} & 8/12 & \texttt{2875} & \texttt{A2, A6, A7, A10} & Hybrid: Stratified Ti-Yong (A0+A1) $\mid$ Realist (A9) $\mid$ Mohist (A11) \\
+\texttt{MCS-36} & 8/12 & \texttt{2877} & \texttt{A1, A6, A7, A10} & Hybrid: Non-standard Ti-Yong $\mid$ Realist (A9) $\mid$ Mohist (A11) \\
+\texttt{MCS-37} & 8/12 & \texttt{2878} & \texttt{A0, A6, A7, A10} & Hybrid: Good-Substance Monism (A1+A2) $\mid$ Realist (A9) $\mid$ Mohist (A11) \\
+\texttt{MCS-38} & 8/12 & \texttt{2907} & \texttt{A2, A5, A7, A10} & Hybrid: Stratified Ti-Yong (A0+A1) $\mid$ Realist (A9) $\mid$ Mohist (A11) \\
+\texttt{MCS-39} & 8/12 & \texttt{2909} & \texttt{A1, A5, A7, A10} & Hybrid: Non-standard Ti-Yong $\mid$ Realist (A9) $\mid$ Mohist (A11) \\
+\texttt{MCS-40} & 8/12 & \texttt{2910} & \texttt{A0, A5, A7, A10} & Hybrid: Good-Substance Monism (A1+A2) $\mid$ Realist (A9) $\mid$ Mohist (A11) \\
+\texttt{MCS-41} & 7/12 & \texttt{1461} & \texttt{A1, A3, A6, A9, A11} & Hybrid: Radical Siwu (A0+A2) $\mid$ Berkeley-like (A8,$\neg$A9) $\mid$ Confucian (A10) \\
+\texttt{MCS-42} & 7/12 & \texttt{1493} & \texttt{A1, A3, A5, A9, A11} & Hybrid: Radical Siwu (A0+A2) $\mid$ Berkeley-like (A8,$\neg$A9) $\mid$ Confucian (A10) \\
+\texttt{MCS-43} & 7/12 & \texttt{1717} & \texttt{A1, A3, A6, A8, A11} & \textbf{Wang Ji (Radical Siwu)} \\
+\texttt{MCS-44} & 7/12 & \texttt{1749} & \texttt{A1, A3, A5, A8, A11} & Hybrid: Radical Siwu (A0+A2) $\mid$ Realist (A9) $\mid$ Confucian (A10) \\
+\texttt{MCS-45} & 7/12 & \texttt{2485} & \texttt{A1, A3, A6, A9, A10} & Hybrid: Radical Siwu (A0+A2) $\mid$ Berkeley-like (A8,$\neg$A9) $\mid$ Mohist (A11) \\
+\texttt{MCS-46} & 7/12 & \texttt{2517} & \texttt{A1, A3, A5, A9, A10} & Hybrid: Radical Siwu (A0+A2) $\mid$ Berkeley-like (A8,$\neg$A9) $\mid$ Mohist (A11) \\
+\texttt{MCS-47} & 7/12 & \texttt{2741} & \texttt{A1, A3, A6, A8, A10} & Hybrid: Radical Siwu (A0+A2) $\mid$ Realist (A9) $\mid$ Mohist (A11) \\
+\texttt{MCS-48} & 7/12 & \texttt{2773} & \texttt{A1, A3, A5, A8, A10} & Hybrid: Radical Siwu (A0+A2) $\mid$ Realist (A9) $\mid$ Mohist (A11) \\
+\bottomrule
+\end{tabular}
+\end{table}

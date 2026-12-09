@@ -1,0 +1,155 @@
+\begin{thebibliography}{25}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Belnap(1977)]{belnap1977useful}
+Nuel~D. Belnap.
+\newblock A useful four-valued logic.
+\newblock In J.~Michael Dunn and George Epstein, editors, \emph{Modern Uses of Multiple-Valued Logic}, pages 5--37. D. Reidel, Dordrecht, 1977.
+\newblock \doi{10.1007/978-94-010-1161-7_2}.
+
+\bibitem[Bennett(1984)]{bennett1984spinoza}
+Jonathan Bennett.
+\newblock \emph{A Study of {Spinoza}'s Ethics}.
+\newblock Hackett Publishing, 1984.
+
+\bibitem[Benzm{\"u}ller(2026)]{benzmuller2026godel}
+Christoph Benzm{\"u}ller.
+\newblock {G\"odel}'s and {Scott}'s variants of the ontological argument in {Lean 4} and {TPTP THF}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2609.26806}.
+
+\bibitem[Benzm{\"u}ller and Woltzenlogel~Paleo(2014)]{benzmuller2014automating}
+Christoph Benzm{\"u}ller and Bruno Woltzenlogel~Paleo.
+\newblock Automating {G\"odel}'s ontological proof of {God}'s existence with higher-order automated theorem provers.
+\newblock In \emph{Proceedings of the 21st European Conference on Artificial Intelligence (ECAI)}, pages 93--98, 2014.
+\newblock \doi{10.3233/978-1-61499-419-0-93}.
+
+\bibitem[Benzm{\"u}ller et~al.(2020)Benzm{\"u}ller, Parent, and van~der Torre]{benzmuller2020logikey}
+Christoph Benzm{\"u}ller, Xavier Parent, and Leendert van~der Torre.
+\newblock Designing normative theories for ethical and legal reasoning: {LogiKEy} framework, methodology, and tool support.
+\newblock \emph{Artificial Intelligence}, 287:\penalty0 103348, 2020.
+\newblock \doi{10.1016/j.artint.2020.103348}.
+
+\bibitem[de~Moura and Bj{\o}rner(2008)]{demoura2008z3}
+Leonardo de~Moura and Nikolaj Bj{\o}rner.
+\newblock {Z3}: An efficient {SMT} solver.
+\newblock In \emph{Tools and Algorithms for the Construction and Analysis of Systems (TACAS)}, volume 4963 of \emph{LNCS}, pages 337--340. Springer, 2008.
+\newblock \doi{10.1007/978-3-540-78800-3_24}.
+
+\bibitem[de~Moura and Ullrich(2021)]{moura2021lean4}
+Leonardo de~Moura and Sebastian Ullrich.
+\newblock The {Lean 4} theorem prover and programming language.
+\newblock In \emph{Automated Deduction -- CADE 28}, volume 12699 of \emph{LNCS}, pages 625--635. Springer, 2021.
+\newblock \doi{10.1007/978-3-030-79876-5_37}.
+
+\bibitem[Ennen(2026)]{ennen2026goodness}
+Timo Ennen.
+\newblock {Wang Yangming} on goodness as knowledge and action.
+\newblock \emph{Journal of Confucian Philosophy and Culture}, 46:\penalty0 115--136, 2026.
+\newblock \doi{10.22916/jcpc.2026..46.115}.
+
+\bibitem[Fitelson and Zalta(2007)]{fitelson2007steps}
+Branden Fitelson and Edward~N. Zalta.
+\newblock Steps toward a computational metaphysics.
+\newblock \emph{Journal of Philosophical Logic}, 36\penalty0 (2):\penalty0 227--247, 2007.
+\newblock \doi{10.1007/s10992-006-9038-7}.
+
+\bibitem[Gebru et~al.(2021)Gebru, Morgenstern, Vecchione, Vaughan, Wallach, Daum{\'e}~III, and Crawford]{gebru2021datasheets}
+Timnit Gebru, Jamie Morgenstern, Briana Vecchione, Jennifer~Wortman Vaughan, Hanna Wallach, Hal Daum{\'e}~III, and Kate Crawford.
+\newblock Datasheets for datasets.
+\newblock \emph{Communications of the ACM}, 64\penalty0 (12):\penalty0 86--92, 2021.
+\newblock \doi{10.1145/3458723}.
+
+\bibitem[Huang(2017)]{huang2017knowing}
+Yong Huang.
+\newblock Knowing-that, knowing-how, or knowing-to? {Wang Yangming}'s conception of moral knowledge (\textit{Liangzhi}).
+\newblock \emph{Journal of Philosophical Research}, 42:\penalty0 65--94, 2017.
+\newblock \doi{10.5840/jpr2017927112}.
+
+\bibitem[Ivanhoe(2022)]{ivanhoe2022models}
+Philip~J. Ivanhoe.
+\newblock The introspective, perceptual, and spontaneous response models of {Wang Yangming}'s philosophy.
+\newblock \emph{Journal of Confucian Philosophy and Culture}, 38:\penalty0 43--65, 2022.
+\newblock \doi{10.22916/jcpc.2022..38.43}.
+
+\bibitem[Kirchner et~al.(2019)Kirchner, Benzm{\"u}ller, and Zalta]{kirchner2019computer}
+Daniel Kirchner, Christoph Benzm{\"u}ller, and Edward~N. Zalta.
+\newblock Computer science and metaphysics: A cross-fertilization.
+\newblock \emph{Open Philosophy}, 2\penalty0 (1):\penalty0 230--251, 2019.
+\newblock \doi{10.1515/opphil-2019-0015}.
+
+\bibitem[Lederman(2022)]{lederman2022introspective}
+Harvey Lederman.
+\newblock The introspective model of genuine knowledge in {Wang Yangming}.
+\newblock \emph{The Philosophical Review}, 131\penalty0 (2):\penalty0 169--213, 2022.
+\newblock \doi{10.1215/00318108-9554691}.
+
+\bibitem[Lee(2023)]{lee2023unity}
+Ming-huei Lee.
+\newblock {Wang Yangming}'s doctrine of the ``unity of knowing and acting'' in the light of {Kant}'s practical philosophy.
+\newblock \emph{Journal of Confucian Philosophy and Culture}, 39:\penalty0 91--128, 2023.
+\newblock \doi{10.22916/jcpc.2023..39.91}.
+
+\bibitem[Nakamura(2026)]{nakamura2026bennett}
+Yuki Nakamura.
+\newblock Bennett's conjecture in {Lean 4}: Counter-models for the {PSR}-reducibility of {Spinoza}'s propositions {V} and {XIV}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2605.02331}.
+
+\bibitem[Priest(1979)]{priest1979lp}
+Graham Priest.
+\newblock The logic of paradox.
+\newblock \emph{Journal of Philosophical Logic}, 8\penalty0 (1):\penalty0 219--241, 1979.
+\newblock \doi{10.1007/BF00258428}.
+
+\bibitem[Priest(2010)]{priest2010catuskoti}
+Graham Priest.
+\newblock The logic of the \textit{Catu\d{s}ko\d{t}i}.
+\newblock \emph{Comparative Philosophy}, 1\penalty0 (2):\penalty0 24--54, 2010.
+\newblock \doi{10.31979/2151-6014(2010).010206}.
+
+\bibitem[Reiter(1987)]{reiter1987theory}
+Raymond Reiter.
+\newblock A theory of diagnosis from first principles.
+\newblock \emph{Artificial Intelligence}, 32\penalty0 (1):\penalty0 57--95, 1987.
+\newblock \doi{10.1016/0004-3702(87)90062-2}.
+
+\bibitem[Tien(2010)]{tien2010metaphysics}
+David~W. Tien.
+\newblock Metaphysics and the basis of morality in the philosophy of {Wang Yangming}.
+\newblock In John Makeham, editor, \emph{Dao Companion to Neo-Confucian Philosophy}, pages 295--314. Springer, 2010.
+\newblock \doi{10.1007/978-90-481-2930-0_14}.
+
+\bibitem[Tiwald(2023)]{tiwald2023nativism}
+Justin Tiwald.
+\newblock Coming to terms with {Wang Yangming}'s strong ethical nativism: On {Wang}'s claim that ``establishing sincerity'' (\textit{Licheng}) can help us fully grasp everything that matters ethically.
+\newblock \emph{Journal of Confucian Philosophy and Culture}, 39:\penalty0 65--90, 2023.
+\newblock \doi{10.22916/jcpc.2023..39.65}.
+
+\bibitem[Van~Norden(2024)]{vannorden2024wang}
+Bryan~W. Van~Norden.
+\newblock {Wang Yangming}.
+\newblock In Edward~N. Zalta and Uri Nodelman, editors, \emph{The Stanford Encyclopedia of Philosophy}. 2024.
+\newblock URL \url{https://plato.stanford.edu/entries/wang-yangming/}.
+\newblock Substantive revision September 17, 2024.
+
+\bibitem[Wang(1963)]{chan1963instructions}
+Yang-ming Wang.
+\newblock \emph{Instructions for Practical Living and Other Neo-Confucian Writings}.
+\newblock Columbia University Press, New York, 1963.
+\newblock English translation of \textit{Chuanxilu} and \textit{Daxuewen}.
+
+\bibitem[Zheng et~al.(2022)Zheng, Han, and Polu]{zheng2022minif2f}
+Kunhao Zheng, Jesse~Michael Han, and Stanislas Polu.
+\newblock {miniF2F}: A cross-system benchmark for formal {Olympiad}-level mathematics.
+\newblock In \emph{International Conference on Learning Representations (ICLR)}, 2022.
+
+\bibitem[Zheng(2024)]{zheng2024mind}
+Zemian Zheng.
+\newblock Mind, \textit{Liangzhi}, and \textit{Qi} in {Wang Yangming}'s view that ``nothing is external to the mind''.
+\newblock \emph{Asian Journal of Philosophy}, 3:\penalty0 62, 2024.
+\newblock \doi{10.1007/s44204-024-00194-3}.
+
+\end{thebibliography}

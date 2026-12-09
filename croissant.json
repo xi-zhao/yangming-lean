@@ -1,0 +1,223 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "sc": "https://schema.org/",
+    "cr": "http://mlcommons.org/croissant/",
+    "dct": "http://purl.org/dc/terms/",
+    "citeAs": "cr:citeAs",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileObject": "cr:fileObject",
+    "jsonPath": "cr:jsonPath",
+    "recordSet": "cr:recordSet",
+    "source": "cr:source",
+    "conformsTo": "dct:conformsTo"
+  },
+  "@type": "sc:Dataset",
+  "name": "YangmingLean (YM-Bench v1.0 / Yangming-100)",
+  "description": "A zero-Mathlib Lean 4.36.0 unified formalization, exact 4,096-theory consistency atlas, and 100-task dual-polarity / bridge-discovery / competing-reading / logical-pluralism benchmark for Wang Yangming's Chuanxilu and Daxuewen.",
+  "version": "1.0.0",
+  "datePublished": "2026-12-09",
+  "url": "https://github.com/xi-zhao/yangming-lean",
+  "license": "https://www.apache.org/licenses/LICENSE-2.0",
+  "citeAs": "Xi Zhao (2026). Chuanxilu in Lean 4: A Unified Formalization, Exact Consistency Atlas, and Dual-Polarity Reasoning Benchmark for Wang Yangming's Philosophy (v1.0.0). https://github.com/xi-zhao/yangming-lean",
+  "inLanguage": [
+    "lzh",
+    "zh",
+    "en"
+  ],
+  "keywords": [
+    "Lean 4",
+    "theorem proving",
+    "formal philosophy",
+    "Wang Yangming",
+    "Neo-Confucianism",
+    "Chuanxilu",
+    "dual polarity",
+    "logical pluralism",
+    "consistency atlas",
+    "MUS",
+    "MCS",
+    "benchmark"
+  ],
+  "dct:conformsTo": "http://mlcommons.org/croissant/1.0",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "ym-bench-full",
+      "name": "ym_bench_100.jsonl",
+      "contentUrl": "data/ym_bench_100.jsonl",
+      "encodingFormat": "application/jsonlines",
+      "sha256": "f149305e4473a18cf4bd55766a05c4a17660fc0a2bbd6734be6d66aeea4872f5",
+      "contentSize": "398592 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "ym-atlas-4096",
+      "name": "atlas_4096.json",
+      "contentUrl": "audit/atlas_4096.json",
+      "encodingFormat": "application/json",
+      "sha256": "7e53c0a583c557390af3a9e838322ad7f6a6b7fb06efdb8014f83f92b4d20b89",
+      "contentSize": "56366 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "ym-concordance",
+      "name": "chuanxilu_concordance.json",
+      "contentUrl": "sources/chuanxilu_concordance.json",
+      "encodingFormat": "application/json",
+      "sha256": "496c58960bbbb6eebe97031154a83436b4ae49ded9a865c3e4e53116a162cea1",
+      "contentSize": "15861 B"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "@id": "tasks",
+      "name": "tasks",
+      "description": "100 kernel-verified tasks spanning Tracks T1–T4 and Modules M1–M8 (40 public_dev, 30 public_test, 30 sealed_test).",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "tasks/id",
+          "name": "id",
+          "description": "Unique canonical task identifier (YM-M*-T*-****).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "ym-bench-full"
+            },
+            "extract": {
+              "jsonPath": "$.id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "tasks/module",
+          "name": "module",
+          "description": "Philosophical module M1..M8.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "ym-bench-full"
+            },
+            "extract": {
+              "jsonPath": "$.module"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "tasks/track",
+          "name": "track",
+          "description": "Benchmark track T1..T4.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "ym-bench-full"
+            },
+            "extract": {
+              "jsonPath": "$.track"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "tasks/split",
+          "name": "split",
+          "description": "Pair-grouped split (public_dev, public_test, sealed_test).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "ym-bench-full"
+            },
+            "extract": {
+              "jsonPath": "$.split"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "tasks/difficulty_tier",
+          "name": "difficulty_tier",
+          "description": "foundational, intermediate, or research.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "ym-bench-full"
+            },
+            "extract": {
+              "jsonPath": "$.difficulty_tier"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "tasks/prompt_zh",
+          "name": "prompt_zh",
+          "description": "Modern Chinese task prompt.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "ym-bench-full"
+            },
+            "extract": {
+              "jsonPath": "$.prompt_zh"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "tasks/prompt_en",
+          "name": "prompt_en",
+          "description": "English task prompt.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "ym-bench-full"
+            },
+            "extract": {
+              "jsonPath": "$.prompt_en"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "tasks/spec_module_path",
+          "name": "lean_spec.spec_module_path",
+          "description": "Proof-free Lean 4 specification module.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "ym-bench-full"
+            },
+            "extract": {
+              "jsonPath": "$.lean_spec.spec_module_path"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "tasks/expected_label",
+          "name": "grading.expected_label",
+          "description": "Ground-truth polarity, certificate type, or multi-logic flip vector.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "ym-bench-full"
+            },
+            "extract": {
+              "jsonPath": "$.grading.expected_label"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

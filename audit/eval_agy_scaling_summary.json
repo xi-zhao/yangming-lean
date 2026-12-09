@@ -1,0 +1,309 @@
+{
+  "schema_version": "1.0",
+  "benchmark": "YM-Bench v1.0 (Yangming-100)",
+  "date": "2026-12-08",
+  "total_task_evaluations": 300,
+  "total_tool_leaks": 0,
+  "total_stripped_core_theorem_kernel_deps": 0,
+  "tiers": [
+    {
+      "tier_key": "flash_lite",
+      "model": "Gemini Flash-Lite",
+      "wall_hms": "6m16s",
+      "wall_seconds": 376,
+      "pass_at_1": 12,
+      "pass_at_1_ci": [
+        0.0636,
+        0.2002
+      ],
+      "pass_at_2": 22,
+      "pass_at_3": 27,
+      "pass_at_3_ci": [
+        0.1861,
+        0.368
+      ],
+      "t4_cells_p1": 0,
+      "t4_cells_p3": 6,
+      "mean_turn1_out_tok": 1946.5,
+      "total_out_tok_all_turns": 405266,
+      "t1_tpr_p1": 11,
+      "t1_tnr_p1": 1,
+      "t1_tpr_p3": 17,
+      "t1_tnr_p3": 7,
+      "t1_overclaim_p1": 4,
+      "t1_overclaim_p3": 1,
+      "t1_underclaim_p1": 5,
+      "t1_macro_f1_p1": 0.3543,
+      "t1_macro_f1_p3": 0.6404,
+      "by_track": {
+        "T1_DUAL_VERDICT": {
+          "n": 48,
+          "p1": 12,
+          "p3": 24
+        },
+        "T2_MIN_BRIDGE": {
+          "n": 18,
+          "p1": 0,
+          "p3": 2
+        },
+        "T3_COMPETING_READING": {
+          "n": 18,
+          "p1": 0,
+          "p3": 0
+        },
+        "T4_LOGICAL_PLURALISM": {
+          "n": 16,
+          "p1": 0,
+          "p3": 1
+        }
+      },
+      "by_split": {
+        "public_dev": {
+          "n": 40,
+          "p1": 4,
+          "p3": 10
+        },
+        "public_test": {
+          "n": 30,
+          "p1": 3,
+          "p3": 9
+        },
+        "sealed_test": {
+          "n": 30,
+          "p1": 5,
+          "p3": 8
+        }
+      },
+      "by_difficulty": {
+        "foundational": {
+          "n": 28,
+          "p1": 5,
+          "p3": 14
+        },
+        "intermediate": {
+          "n": 48,
+          "p1": 5,
+          "p3": 9
+        },
+        "research": {
+          "n": 24,
+          "p1": 2,
+          "p3": 4
+        }
+      },
+      "zero_axiom_passing": 22,
+      "constructive_passing": 27,
+      "grind_used": 0,
+      "mean_body_sim": 0.2972,
+      "status_turn1": {
+        "FAIL_TYPECHECK": 66,
+        "PASS": 12,
+        "FAIL_SIGNATURE": 12,
+        "FAIL_SORRY": 10
+      },
+      "status_final": {
+        "FAIL_TYPECHECK": 48,
+        "PASS": 27,
+        "FAIL_SIGNATURE": 21,
+        "FAIL_SORRY": 4
+      },
+      "tool_leaks": 0
+    },
+    {
+      "tier_key": "flash",
+      "model": "Gemini Flash",
+      "wall_hms": "10m43s",
+      "wall_seconds": 643,
+      "pass_at_1": 86,
+      "pass_at_1_ci": [
+        0.7763,
+        0.9213
+      ],
+      "pass_at_2": 99,
+      "pass_at_3": 100,
+      "pass_at_3_ci": [
+        0.9638,
+        1.0
+      ],
+      "t4_cells_p1": 68,
+      "t4_cells_p3": 88,
+      "mean_turn1_out_tok": 7732.6,
+      "total_out_tok_all_turns": 827135,
+      "t1_tpr_p1": 23,
+      "t1_tnr_p1": 21,
+      "t1_tpr_p3": 24,
+      "t1_tnr_p3": 24,
+      "t1_overclaim_p1": 0,
+      "t1_overclaim_p3": 0,
+      "t1_underclaim_p1": 0,
+      "t1_macro_f1_p1": 0.956,
+      "t1_macro_f1_p3": 1.0,
+      "by_track": {
+        "T1_DUAL_VERDICT": {
+          "n": 48,
+          "p1": 44,
+          "p3": 48
+        },
+        "T2_MIN_BRIDGE": {
+          "n": 18,
+          "p1": 14,
+          "p3": 18
+        },
+        "T3_COMPETING_READING": {
+          "n": 18,
+          "p1": 16,
+          "p3": 18
+        },
+        "T4_LOGICAL_PLURALISM": {
+          "n": 16,
+          "p1": 12,
+          "p3": 16
+        }
+      },
+      "by_split": {
+        "public_dev": {
+          "n": 40,
+          "p1": 33,
+          "p3": 40
+        },
+        "public_test": {
+          "n": 30,
+          "p1": 27,
+          "p3": 30
+        },
+        "sealed_test": {
+          "n": 30,
+          "p1": 26,
+          "p3": 30
+        }
+      },
+      "by_difficulty": {
+        "foundational": {
+          "n": 28,
+          "p1": 26,
+          "p3": 28
+        },
+        "intermediate": {
+          "n": 48,
+          "p1": 43,
+          "p3": 48
+        },
+        "research": {
+          "n": 24,
+          "p1": 17,
+          "p3": 24
+        }
+      },
+      "zero_axiom_passing": 70,
+      "constructive_passing": 97,
+      "grind_used": 0,
+      "mean_body_sim": 0.2021,
+      "status_turn1": {
+        "PASS": 86,
+        "FAIL_TYPECHECK": 11,
+        "FAIL_SIGNATURE": 3
+      },
+      "status_final": {
+        "PASS": 100
+      },
+      "tool_leaks": 0
+    },
+    {
+      "tier_key": "neon_xhigh",
+      "model": "Gemini Neon (XHigh)",
+      "wall_hms": "1h53m41s",
+      "wall_seconds": 6821,
+      "pass_at_1": 100,
+      "pass_at_1_ci": [
+        0.9638,
+        1.0
+      ],
+      "pass_at_2": 100,
+      "pass_at_3": 100,
+      "pass_at_3_ci": [
+        0.9638,
+        1.0
+      ],
+      "t4_cells_p1": 88,
+      "t4_cells_p3": 88,
+      "mean_turn1_out_tok": 37777.5,
+      "total_out_tok_all_turns": 3777751,
+      "t1_tpr_p1": 24,
+      "t1_tnr_p1": 24,
+      "t1_tpr_p3": 24,
+      "t1_tnr_p3": 24,
+      "t1_overclaim_p1": 0,
+      "t1_overclaim_p3": 0,
+      "t1_underclaim_p1": 0,
+      "t1_macro_f1_p1": 1.0,
+      "t1_macro_f1_p3": 1.0,
+      "by_track": {
+        "T1_DUAL_VERDICT": {
+          "n": 48,
+          "p1": 48,
+          "p3": 48
+        },
+        "T2_MIN_BRIDGE": {
+          "n": 18,
+          "p1": 18,
+          "p3": 18
+        },
+        "T3_COMPETING_READING": {
+          "n": 18,
+          "p1": 18,
+          "p3": 18
+        },
+        "T4_LOGICAL_PLURALISM": {
+          "n": 16,
+          "p1": 16,
+          "p3": 16
+        }
+      },
+      "by_split": {
+        "public_dev": {
+          "n": 40,
+          "p1": 40,
+          "p3": 40
+        },
+        "public_test": {
+          "n": 30,
+          "p1": 30,
+          "p3": 30
+        },
+        "sealed_test": {
+          "n": 30,
+          "p1": 30,
+          "p3": 30
+        }
+      },
+      "by_difficulty": {
+        "foundational": {
+          "n": 28,
+          "p1": 28,
+          "p3": 28
+        },
+        "intermediate": {
+          "n": 48,
+          "p1": 48,
+          "p3": 48
+        },
+        "research": {
+          "n": 24,
+          "p1": 24,
+          "p3": 24
+        }
+      },
+      "zero_axiom_passing": 78,
+      "constructive_passing": 98,
+      "grind_used": 0,
+      "mean_body_sim": 0.1232,
+      "status_turn1": {
+        "PASS": 100
+      },
+      "status_final": {
+        "PASS": 100
+      },
+      "tool_leaks": 0
+    }
+  ]
+}

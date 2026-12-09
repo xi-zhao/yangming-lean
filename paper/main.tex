@@ -1,0 +1,610 @@
+\documentclass[10pt]{article}
+
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage{hyperref}
+\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks\do\/\do\.\do\_\do\-}
+\usepackage{microtype}
+\usepackage{natbib}
+\usepackage{listings}
+\usepackage{subcaption}
+\usepackage{xeCJK}
+
+% Prevent long Lean identifiers in \texttt{} from sticking into margins
+\emergencystretch=2.2em
+
+% Use macOS bundled Traditional+Simplified Chinese serif font (complete glyph coverage incl. 喻)
+\setCJKmainfont{STFangsong}
+\setCJKmonofont{Heiti TC}
+
+\definecolor{ymjade}{HTML}{25634E}
+\definecolor{ymred}{HTML}{A83526}
+\definecolor{ymgold}{HTML}{9A711C}
+\definecolor{ymslate}{HTML}{2F5475}
+\definecolor{ymbg}{HTML}{F7F4EC}
+\definecolor{ymrule}{HTML}{C8C1B2}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=ymslate,
+  citecolor=ymjade,
+  urlcolor=ymslate,
+  pdftitle={Chuanxilu in Lean 4: A Unified Formalization, Consistency Atlas, and Dual-Polarity Reasoning Benchmark for Wang Yangming's Philosophy},
+  pdfauthor={Xi Zhao}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\lstdefinelanguage{Lean4}{
+  morekeywords={structure,inductive,def,abbrev,theorem,lemma,where,by,fun,match,with,if,then,else,forall,exists,import,namespace,end,open,private,example,deriving,let,in,Prop,Type,Nat,Bool},
+  sensitive=true,
+  morecomment=[l]{--},
+  morecomment=[n]{/-}{-/},
+  morestring=[b]"
+}
+\lstset{
+  language=Lean4,
+  basicstyle=\ttfamily\scriptsize,
+  keywordstyle=\color{ymslate}\bfseries,
+  commentstyle=\color{gray}\itshape,
+  backgroundcolor=\color{ymbg},
+  frame=single,
+  rulecolor=\color{ymrule},
+  breaklines=true,
+  columns=flexible,
+  xleftmargin=0.6em,
+  xrightmargin=0.6em,
+  aboveskip=0.6em,
+  belowskip=0.6em
+}
+
+\title{\vspace{-2.2em}\rule{\linewidth}{1.6pt}\\[0.45em]
+\textbf{\large Chuanxilu in Lean 4: A Unified Formalization, Exact Consistency Atlas,\\
+and Dual-Polarity Reasoning Benchmark for Wang Yangming's Philosophy}\\[0.28em]
+\rule{\linewidth}{0.8pt}}
+
+\author{
+  \textbf{Xi Zhao} \\
+  \small Independent Researcher \\
+  \small \href{mailto:zx4612@mail.ustc.edu.cn}{\texttt{zx4612@mail.ustc.edu.cn}} $\cdot$ \href{https://github.com/xi-zhao/yangming-lean}{\texttt{github.com/xi-zhao/yangming-lean}} \\
+  \small \texttt{Toolchain: leanprover/lean4:v4.36.0} $\cdot$ \texttt{Zero Mathlib} $\cdot$ \texttt{License: Apache-2.0}
+}
+\date{December 9, 2026}
+
+\begin{document}
+\maketitle
+\vspace{-1.4em}
+
+\begin{abstract}
+Formal theorem-proving benchmarks in Lean~4 predominantly evaluate single-polarity proof search in classical mathematics, where every target statement is known in advance to be provable. By contrast, real-world normative, legal, alignment, and philosophical reasoning requires four orthogonal capabilities: (i)~deciding \emph{hidden polarity} (producing a proof or an explicit finite countermodel), (ii)~discovering \emph{non-trivial hidden bridge premises} without vacuity or circularity, (iii)~separating \emph{competing scholarly interpretations} over a shared neutral signature, and (iv)~tracking \emph{validity flips across non-classical and modal logics}.
+
+We introduce \textbf{\textsc{YangmingLean}} and its companion benchmark \textbf{\textsc{YM-Bench v1.0}} (\textsc{Yangming-100}), the first zero-Mathlib, machine-checked Lean~4 (\texttt{v4.36.0}) formalization of Ming-dynasty Neo-Confucian philosophy, anchored in Wang Yangming's public-domain \emph{Chuanxilu} (《傳習錄》) and \emph{Daxuewen} (《大學問》). Adhering strictly to a \emph{zero-global-axiom, conditional-auditing} methodology---never adjudicating doctrinal truth---we construct six self-contained semantic modules paired with physically separated proof-free benchmark specification modules (15 \texttt{.lean} files, 4,479 lines, 185 \texttt{theorem}s + 65 computational \texttt{Type}-valued certificate \texttt{def}s = 250 certified declarations, zero \texttt{sorry}, verified by external \texttt{leanchecker}). Over a shared 12-switch carrier \texttt{YMModel} ($2^{12} = 4{,}096$ doctrinal combinations), we prove a constructive, unbounded-domain classification theorem (\texttt{consistent\_iff\_musFree}) establishing exactly \textbf{1,989 consistent} and \textbf{2,107 inconsistent} theories, \textbf{6 strictly minimal unsatisfiable cores (MUSes)}---including a 5-way cross-module core reproducing the late-Ming Donglin critique of Wang Ji's radical \emph{Siwu} (四無)---and \textbf{48 maximal consistent subsets (MCSes)}: 40 of size 8/12 and 8 of size 7/12, with no consistent theory exceeding $k=8$. Exact counts are proved inside Lean's kernel \emph{without} \texttt{native\_decide} (\texttt{[]}\ axioms) and cross-checked by native Z3~4.15.4 across five carrier sizes, proving our $(3,2,2)$ canonical model is strictly minimal.
+
+On this kernel we release \textbf{100 bilingual tasks} spanning 8 modules (\texttt{M1}--\texttt{M8}) and 4 tracks (\texttt{T1}: 48 minimal-pair dual-polarity, 24/24; \texttt{T2}: 18 four-gate bridge certificates with kernel-proved non-circularity; \texttt{T3}: 18 six-clause reading splits; \texttt{T4}: 16 multi-logic flip vectors totaling 88 certified cells across five propositional and six modal logics). Crucially, \texttt{Verdict}, \texttt{Flip5}, and \texttt{Flip6} reside in \texttt{Type} (not \texttt{Prop}) with definitional \texttt{rfl} polarity extraction, blocking trivialization by \texttt{Classical.em} and \texttt{Classical.propDecidable}, enforced by an \texttt{.olean}-isolated verification harness defeating 19/19 adversarial exploit tests. Empirical audits reveal a striking \textbf{polarity asymmetry} in Lean~4.36's \texttt{grind}: bare and single-unfold tactics solve \textbf{0/48}, whereas deep domain unfolding lifts \texttt{grind} to \textbf{18/48 (37.5\%)} via \textbf{75.0\% TPR} (18/24 provable) yet \textbf{0.0\% TNR} (0/24 refutable). Native Z3~4.15.4 decides \textbf{46/48 (95.8\%)} of manually encoded first-order/arithmetic \texttt{T1} tasks (including exact Skolemization of positive-polarity modal world predicates) in 309.5\,ms (0.0\% over-claim), leaving only 2 recursive \texttt{Nat}-induction tasks unsupported, without yielding Lean proof terms. We further execute a strict \textbf{three-tier closed-book LLM scaling study} across all 100 tasks (300 task runs, 484 planner turns) under transcript-audited tool isolation (\textbf{0/300} non-\texttt{finish} tool calls, \textbf{0/227} transitive kernel dependencies on the 98 stripped \texttt{Core.*} theorems, \textbf{0/227} \texttt{grind} calls): zero-feedback \textbf{Pass@1} rises sharply from \textbf{12/100} (Gemini Flash-Lite, 95\% CP CI [6.4\%, 20.0\%]) to \textbf{86/100} (Gemini Flash, [77.6\%, 92.1\%], McNemar $p=1.1\times 10^{-22}$) to \textbf{100/100} (Gemini Neon XHigh, [96.4\%, 100\%], $p=1.2\times 10^{-4}$). Adding up to 3 turns of Lean~4.36.0 compiler feedback lifts Flash-Lite only to \textbf{27/100} (\texttt{T3}: 0/18, \texttt{T4}: 1/16), yet lifts Flash from 86\% $\to$ \textbf{99\% (Pass@2)} $\to$ \textbf{100/100 (Pass@3)} using \textbf{4.57$\times$ fewer output tokens} (0.83M vs.\ 3.78M) and \textbf{10.6$\times$ less wall-clock time} (10m43s vs.\ 1h53m41s) than single-shot Neon XHigh. Crucially, the \texttt{T1} countermodel asymmetry manifests across \emph{every} tier, transitioning from an \textbf{accuracy gap} in weaker solvers (Flash-Lite Pass@1: 45.8\% TPR vs.\ 4.2\% TNR, Fisher $p=0.0018$, 16.7\% Turn-1 over-claim rate; Flash Pass@1: 95.8\% vs.\ 87.5\%) to a \textbf{test-time compute gap} at the frontier (Turn-1 output tokens: Flash +48.2\%, 20/24 pairs, $p=0.002$; Neon XHigh +36.5\%, 18/24 pairs, $p=0.017$). Because all three tiers belong to the authoring model family, we candidly report them as an in-family scaling reference and stage cross-family API models and blind domain-expert review as next steps. Finally, to demonstrate utility beyond self-authored switches, we release a companion module (\texttt{ScholarAudit.lean}, 760 lines, 40 theorems, 33/40 zero-axiom \texttt{[]}) auditing six peer-reviewed 2022--2026 open-access Wang Yangming articles under a steelman-first protocol (pairing every literal UNSAT/gap with its minimal SAT repair), surfacing hidden bridge premises, \emph{tu quoque} reversals, a cosmic-principle overgeneration theorem, a 64-configuration metaphysical lattice, and two verified published errata.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Automated formal reasoning has progressed rapidly on mathematical corpora such as \texttt{miniF2F}~\citep{zheng2022minif2f}. Yet mathematical proof-search benchmarks share three simplifying assumptions that fail in normative, legal, and philosophical discourse: (1)~\emph{positive polarity} (every benchmark target is assumed true), (2)~\emph{complete premises} (no suppressed bridge assumptions), and (3)~\emph{monolithic classical foundations} (validity does not vary across rival object logics or interpretations). When large language models (LLMs) are placed in settings with genuinely flawed or under-specified arguments, single-polarity training encourages sycophantic ``proof forcing'' rather than constructing countermodels or exposing hidden assumptions.
+
+\paragraph{Why Wang Yangming's \emph{Chuanxilu} and \emph{Daxuewen}?}
+Computational metaphysics has successfully audited Western canonical arguments---including Anselm, G\"odel, Leibniz, and Spinoza---in higher-order proof assistants~\citep{fitelson2007steps,benzmuller2014automating,kirchner2019computer,nakamura2026bennett,benzmuller2026godel}. Extending this paradigm vertically to Wang Yangming (王陽明, 1472--1529) offers three unique advantages:
+\begin{enumerate}
+  \item \textbf{Zero prior Lean~4 formalization (genuine low contamination):} To our knowledge, no prior Lean~4 library formalizes Song--Ming Neo-Confucianism; every file and task in \textsc{YangmingLean} is freshly authored.
+  \item \textbf{Five centuries of sharp structural tensions:} The \emph{Chuanxilu} (《傳習錄》, 1518--1528) and \emph{Daxuewen} (《大學問》) anchor famous, finely specified disputes---the Tianquan Four-Sentences debate (天泉證道, §315), unity of knowing and acting (知行合一, §5, §226) vs.\ Zhu Xi's sequential reading (先知後行), investigating bamboo (格竹七日, §318), flowers in the valley (岩中花樹, §275), the pure-gold analogy (精金喻, §99), and graded one-body care (一體之仁/厚薄, §276)---supported by rich contemporary analytic scholarship~\citep{chan1963instructions,tien2010metaphysics,huang2017knowing,lederman2022introspective}.
+  \item \textbf{Clean legal provenance:} The 16th-century primary texts are worldwide public domain, enabling pure \texttt{Apache-2.0} release without copyright or copyleft entanglement.
+\end{enumerate}
+
+\paragraph{Methodological Disclaimer (Conditional Auditing Only).}
+Every formal result in this paper evaluates \emph{conditional entailment, finite countermodels, and minimal unsatisfiable cores relative to explicit, provenance-tagged definitions}. Our library contains \textbf{zero global philosophical \texttt{axiom}s}. We emphatically do \emph{not} claim that Lean~4 proves Wang Yangming, Zhu Xi, Wang Ji, or any tradition ``true'' or ``false,'' nor that type-theoretic predicates exhaust embodied self-cultivation, phenomenology, or literary nuance.
+
+\paragraph{Summary of Contributions.}
+\begin{itemize}
+  \item \textbf{Unified zero-Mathlib Lean~4.36.0 kernel (Section~\ref{sec:atlas}--\ref{sec:extensions}):} Six semantic modules (2,134 lines, 100 \texttt{theorem}s + 1 computational decision procedure \texttt{decide\_consistent}) covering the 12-switch \texttt{YMModel}, five multi-valued logics (\texttt{Cl2}, \texttt{K3}, \texttt{LP}, \texttt{FDE4}, \texttt{Priest5}), six Kripke modal classes (\texttt{K}, \texttt{D}, \texttt{T}, \texttt{B}, \texttt{S4}, \texttt{S5}) with \emph{siyu} (私欲) obscuration and dynamic purification, discrete-time two-regime cultivation dynamics, exact cross-multiplication pure-gold ratio algebra, 5-tier graded one-body ethics, and philological translation-sensitivity audits.
+  \item \textbf{Exact, kernel-verified 4,096-theory atlas (Section~\ref{sec:atlas}):} Constructive completeness over \emph{unbounded} domains (\texttt{consistent\_iff\_musFree}, axioms \texttt{[propext, Quot.sound]}), exact axiom-free (\texttt{[]}) kernel counts of \textbf{1,989 SAT / 2,107 UNSAT} and \textbf{48 MCSes} (40 size-8, 8 size-7) \emph{without} \texttt{native\_decide}, Reiter hitting-set duality~\citep{reiter1987theory}, and multi-domain Z3~4.15.4 cross-checks proving strict minimality of our $(3,2,2)$ carrier.
+  \item \textbf{\textsc{YM-Bench v1.0} (\textsc{Yangming-100}) \& hardened harness (Section~\ref{sec:bench}):} 100 original bilingual tasks across 4 tracks (\texttt{T1}--\texttt{T4}, 88 multi-logic cells), physically split into proof-free \texttt{T*\_Spec.lean} and reference-proof modules (with hidden \texttt{T2} reference bridges and 18/18 kernel non-circularity proofs), stratified pair-grouped splits (\texttt{public\_dev} 40 / \texttt{public\_test} 30 / \texttt{sealed\_test} 30 with SHA-256 commitments), 100 candidate stubs + 100 wrapper-anonymized stubs (all 200 typechecked), and an \texttt{.olean}-isolated verifier defeating 19/19 adversarial exploits including \texttt{Classical.em}, interpolated-string and guillemet/raw-string lexer smuggling, and kernel constant-dependency leakage.
+  \item \textbf{Multi-paradigm empirical baselines \& 3-tier closed-book LLM scaling study (Section~\ref{sec:exp}):} A 3-regime Lean~4.36.0 stock-tactic audit (0\% $\to$ 37.5\%, exposing \texttt{grind}'s 75.0\% TPR vs.\ 0.0\% TNR polarity gap); native Z3~4.15.4 evaluation (46/48 in 309.5\,ms, 0.0\% over-claim); complete premise-necessity and non-circularity ablation; and a 300-run (484-turn), zero-tool-leak closed-book evaluation spanning Gemini Flash-Lite (\textbf{12\% $\to$ 27\%}), Gemini Flash (\textbf{86\% $\to$ 100\%}, 4.57$\times$ fewer tokens than single-shot Neon XHigh), and Gemini Neon XHigh (\textbf{100\% Pass@1}), revealing a clean phase transition from \emph{accuracy} to \emph{compute} asymmetry on countermodel refutation.
+  \item \textbf{External audit of published 2022--2026 scholarship (Section~\ref{sec:scholar_audit}):} A standalone extension (\path{YangmingLean/ScholarAudit.lean}, 760 lines, 40 theorems, external \texttt{leanchecker} verified, cross-checked by native Z3~4.15.4 in 1.105\,s) applying our steelman-first auditing protocol to six open-access peer-reviewed articles (\textasciitilde53.6k words), directly addressing the ``you get out what you put in'' objection against self-authored toy models.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\caption{Positioning of \textsc{YangmingLean} (\textsc{YM-Bench v1.0}) relative to representative formal-reasoning benchmarks and recent Lean~4 philosophy formalizations.}
+\label{tab:positioning}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Artifact} & \textbf{Domain / Tradition} & \textbf{Polarity} & \textbf{Tracks / Scope} & \textbf{Logics} & \textbf{Kernel / Deps} \\
+\midrule
+\texttt{miniF2F}~\citep{zheng2022minif2f} & Olympiad math & Prove only & 488 thms & Classical & Lean / Mathlib \\
+Nakamura~\citeyearpar{nakamura2026bennett} & Spinoza \emph{Ethica} I & Prove + CM & 30 thms (PSR) & Classical / Modal & Lean 4.13 \\
+Benzm\"uller~\citeyearpar{benzmuller2026godel} & G\"odel/Scott ontol. & Prove + Refute & 30 theories (THF/Lean) & Modal HOL & Isabelle / Lean 4 \\
+\textbf{\textsc{YangmingLean} (Ours)} & \textbf{Neo-Confucian (\emph{CXL})} & \textbf{50/50 Dual + CM} & \textbf{4,096 atlas + 100 tasks} & \textbf{HOL, 5-MV, 6-Mod} & \textbf{Lean 4.36 (0 Mathlib)} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Computational Metaphysics and Formal Philosophy.}
+Fitelson and Zalta~\citeyearpar{fitelson2007steps} demonstrated automated theorem proving over Leibnizian concepts; Benzm\"uller and Woltzenlogel Paleo~\citeyearpar{benzmuller2014automating} automated G\"odel's ontological proof and uncovered the inconsistency of G\"odel's 1970 manuscript definition. Kirchner et al.~\citeyearpar{kirchner2019computer} formalized Abstract Object Theory in Isabelle/HOL, and the LogiKEy methodology~\citep{benzmuller2020logikey} established shallow semantic embeddings for normative/ethical theories. Two 2026 Lean~4 milestones motivate our work directly: Nakamura~\citeyearpar{nakamura2026bennett} constructed Lean~4 countermodels testing Bennett's conjecture~\citep{bennett1984spinoza} on Spinoza's \emph{Ethica} I, and Benzm\"uller~\citeyearpar{benzmuller2026godel} ported G\"odel/Scott ontological theories into Lean~4 and TPTP THF as an ATP benchmark.
+
+\paragraph{Non-Classical and Comparative Asian Logic.}
+Belnap~\citeyearpar{belnap1977useful} introduced the four-valued logic $\mathrm{FDE}_4$ (true, false, both, neither), Priest~\citeyearpar{priest1979lp} formulated the Logic of Paradox (\texttt{LP}), and Priest~\citeyearpar{priest2010catuskoti} extended $\mathrm{FDE}_4$ with a fifth absorbing ``ineffable'' truth value $e$ ($\mathrm{FDE}_e$, here \texttt{Priest5}) to analyze the Buddhist \emph{catu\d{s}ko\d{t}i}. Our \texttt{MultiValued} module applies this five-logic spectrum (\texttt{Cl2}, \texttt{K3}, \texttt{LP}, \texttt{FDE4}, \texttt{Priest5}) to Wang Yangming's dialogues on ``neither good nor evil'' (無善無惡, §101, §315), where Wang explicitly contrasts his quiescent mind-substance against Buddhist apophaticism.
+
+\paragraph{Analytic Scholarship on Wang Yangming.}
+Following Wing-tsit Chan's canonical translation and section numbering~\citep{chan1963instructions}, contemporary analytic philosophers have dissected Wang's moral psychology and epistemology. Tien~\citeyearpar{tien2010metaphysics} analyzed the metaphysical basis of Wang's ethics; Huang~\citeyearpar{huang2017knowing} distinguished \emph{liangzhi} (良知) as motivational ``knowing-to'' from propositional ``knowing-that'' and skill-based ``knowing-how''; and Lederman~\citeyearpar{lederman2022introspective} developed an introspective account of genuine knowledge (真知) explaining the §5 color/odor analogy (好好色、惡惡臭). We explicitly encode both Huang's three-way split and Lederman's acquaintance structure in \texttt{ModalEpistemic.lean}.
+
+\section{Philological Methodology and Provenance Discipline}
+\label{sec:philology}
+
+To avoid anecdotal or anachronistic encodings, every formal module enforces three philological safeguards:
+\begin{enumerate}
+  \item \textbf{Verified Primary Witness Concordance:} Seventeen canonical passages from \emph{Chuanxilu} Vols.~I--III and \emph{Daxuewen} are indexed directly against Chinese Wikisource in \path{sources/chuanxilu_concordance.json}, keyed by standard section numbers (§1, §3, §5, §32--33, §89, §99, §101, §133, §142, §226, §227, §275, §276, §313, §315, §318, §321; see Appendix~\ref{app:concordance}).
+  \item \textbf{Five-Tier Premise Provenance Tagging:} Every predicate listed in a task's \texttt{premise\_provenance} array carries exactly one epistemic label: \texttt{PRIMARY} (explicit in canonical text), \texttt{COMMENTARIAL} (historical commentary, e.g., Qian Dehong, Wang Ji, Zhu Xi, Donglin), \texttt{SCHOLARLY\_RECON} (peer-reviewed analytic reconstruction, e.g., Huang 2017, Lederman 2022, Priest 2010), \texttt{AUX\_LOGICAL} (standard logical/frame condition), or \texttt{MODEL\_DESIGN} (explicit type-theoretic modeling choice).
+  \item \textbf{Translation-Decision Auditing:} Identical Classical Chinese strings (e.g., 格物 \emph{gewu}, 親民/新民 \emph{qinmin/xinmin}, 心外無物 \emph{xin wai wu wu}) admit rival glosses; we formalize competing glosses side-by-side over neutral carriers rather than hard-coding one translation.
+\end{enumerate}
+
+\section{Unified Semantic Kernel and Exact 4,096-Theory Consistency Atlas}
+\label{sec:atlas}
+
+\subsection{Shared Carrier \texttt{YMModel} and 12 Canonical Switches}
+\noindent In \path{YangmingLean/Core/Unified.lean} (743 lines, 32 \texttt{theorem}s + 1 computational \texttt{def} \texttt{decide\_consistent}, pinned to Lean~4.36.0~\citep{moura2021lean4}), we define a single polymorphic carrier \texttt{YMModel} with four arbitrary (possibly infinite) domain types---\texttt{State} (mental states: substance 體 and aroused intention 意), \texttt{Thing} (worldly affairs/objects 物/事), \texttt{Norm} (normative principles 理), and \texttt{Agent} (moral cultivators 人)---equipped with predicates spanning all eight modules \texttt{M1}--\texttt{M8}. A neutral \texttt{CoreBackground} structure imposes ten non-degeneracy invariants (e.g., moral exclusivity $\forall s,\, \neg(\mathrm{good}(s)\land\mathrm{evil}(s))$, inhabited \texttt{isTi} and \texttt{isYi}, S3/S4 tracking biconditionals on \texttt{isYi}, manifestation requiring existence and attention, external success requiring action and feasibility, universal one-body connectedness, an inhabited \texttt{closer} pair, and $\mathrm{purity}(a)\le 100$) without prejudging any disputed doctrine.
+
+On top of \texttt{CoreBackground}, Table~\ref{tab:switches} lists the twelve boolean philosophical switches $A_0$--$A_{11}$, defining $2^{12} = 4{,}096$ doctrinal configurations $c : \mathrm{Switch} \to \mathrm{Bool}$. A configuration $c$ is \emph{consistent} ($\mathrm{Consistent}(c)$) iff there exists \emph{some} \texttt{YMModel} $m$ (finite or infinite) satisfying \texttt{CoreBackground m} and every enabled switch $c(s)=\mathrm{true}$.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.8pt}
+\caption{The 12 canonical philosophical switches ($A_0$--$A_{11}$) over \texttt{YMModel}, showing module span, primary text anchor, MUS participation count, and share of the 48 MCSes enabling each switch.}
+\label{tab:switches}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}llllccc@{}}
+\toprule
+\textbf{ID} & \textbf{Lean Identifier} & \textbf{Mod.} & \textbf{Philosophical Gloss (Anchor)} & \textbf{\#MUS} & \textbf{In MCS} & \textbf{SAT Surv.} \\
+\midrule
+$A_0$ & \texttt{A0\_noValenceTi} & M6 & Unvalenced mind-substance: 無善無惡 (§315, §101) & 2 & 32/48 & 40.9\% \\
+$A_1$ & \texttt{A1\_valencedYi} & M6 & Valenced aroused intention: 有善有惡 (§315) & 1 & 32/48 & 42.2\% \\
+$A_2$ & \texttt{A2\_flatTiYi} & M6 & Flat collapse $\mathrm{isYi} \subseteq \mathrm{isTi}$ (commentarial) & 2 & 32/48 & 40.9\% \\
+$A_3$ & \texttt{A3\_praxisNeedsValence} & M3$\times$M6 & Unobscured action requires valenced intention & 1 & 40/48 & 47.9\% \\
+$A_4$ & \texttt{A4\_immediateUnity} & M3 & Immediate unity of unobscured \emph{liangzhi} \& act (§5) & 2 & 36/48 & 41.8\% \\
+$A_5$ & \texttt{A5\_unobstructedDelay} & M3$\times$M4 & Unobstructed hearsay delay / akrasia (§5) & 2 & 30/48 & 40.6\% \\
+$A_6$ & \texttt{A6\_knowledgeMonism} & M3 & Knowledge monism ($\mathrm{infoKnow}\to\mathrm{liangzhi}$) & 2 & 30/48 & 40.6\% \\
+$A_7$ & \texttt{A7\_activeLiangzhi} & M5 & Inhabited unobscured \emph{liangzhi} & 2 & 36/48 & 41.8\% \\
+$A_8$ & \texttt{A8\_exhaustiveExtGewu} & M1$\times$M4 & Exhaustive externalist \emph{gewu} (§318) & 2 & 30/48 & 40.6\% \\
+$A_9$ & \texttt{A9\_unseenRealism} & M2 & Unobserved valley-flower realism (§275) & 2 & 30/48 & 40.6\% \\
+$A_{10}$ & \texttt{A10\_diffLove} & M8 & Confucian graded care: 厚薄 (§276) & 1 & 24/48 & 32.4\% \\
+$A_{11}$ & \texttt{A11\_impartialSym} & M8 & Mohist flat impartiality: 兼愛 & 1 & 24/48 & 32.4\% \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Main Classification Theorem, Six MUSes, and 48 MCSes}
+
+\begin{theorem}[Exact Unbounded-Domain Classification; \texttt{consistent\_iff\_musFree}]
+\label{thm:atlas}
+For every configuration $c : \mathrm{Switch} \to \mathrm{Bool}$, $\mathrm{Consistent}(c)$ holds over the class of \emph{all} \texttt{YMModel} structures (finite or infinite) if and only if $c$ avoids all six Minimal Unsatisfiable Cores (\texttt{musFree c = true}):
+\begin{align*}
+  \mathrm{MUS\text{-}1}\;(\mathrm{M6},\,|\,3\,|): &\quad \{A_0,\, A_1,\, A_2\} && \text{Flat Tianquan Four-Sentences paradox} \\
+  \mathrm{MUS\text{-}2}\;(\mathrm{M3{\times}M5{\times}M6},\,|\,5\,|): &\quad \{A_0,\, A_2,\, A_3,\, A_4,\, A_7\} && \text{Donglin / Qian Dehong critique of radical \emph{Siwu}} \\
+  \mathrm{MUS\text{-}3}\;(\mathrm{M3{\times}M4},\,|\,3\,|): &\quad \{A_4,\, A_5,\, A_6\} && \text{Unity of knowing \& acting trilemma} \\
+  \mathrm{MUS\text{-}4}\;(\mathrm{M2{\times}M4{\times}M5},\,|\,3\,|): &\quad \{A_7,\, A_8,\, A_9\} && \text{Bamboo \emph{gewu} $\times$ valley flower $\times$ \emph{liangzhi}} \\
+  \mathrm{MUS\text{-}5}\;(\mathrm{M2{\times}M3{\times}M4},\,|\,4\,|): &\quad \{A_5,\, A_6,\, A_8,\, A_9\} && \text{Knowledge monism $\times$ bamboo $\times$ valley flower} \\
+  \mathrm{MUS\text{-}6}\;(\mathrm{M8},\,|\,2\,|): &\quad \{A_{10},\, A_{11}\} && \text{Graded love vs.\ Mohist flat impartiality.}
+\end{align*}
+Soundness uses direct first-order refutations \texttt{unsat\_mus1}--\texttt{unsat\_mus6}; completeness constructs one parametric finite witness \texttt{canonicalModel c} with $|\mathrm{State}|=3$, $|\mathrm{Thing}|=2$, $|\mathrm{Norm}|=2$, $|\mathrm{Agent}|=2$. The Lean~4 proof depends only on \texttt{[propext, Quot.sound]} (no \texttt{Classical.choice}).
+\end{theorem}
+
+\begin{corollary}[Strict Minimality, Exact Counts, and Cardinality Ceiling]
+\label{cor:counts}
+Verified inside the Lean~4 kernel \emph{without} \texttt{native\_decide}:
+\begin{enumerate}
+  \item Every MUS is strictly minimal (\texttt{mus\_all\_strictly\_minimal}, \texttt{[]}\ axioms): removing any single switch from any MUS restores consistency (all $3+5+3+3+4+2=20$ single-switch drops independently verified).
+  \item Exactly \textbf{1,989} of 4,096 configurations (48.56\%) are consistent and \textbf{2,107} (51.44\%) are contradictory (\texttt{countConsistent\_eq}, \texttt{[]}\ axioms).
+  \item By Reiter's hitting-set duality~\citep{reiter1987theory} (\texttt{consistent\_iff\_dropsHitAllMUSes}), $c$ is consistent iff its disabled switches hit all six MUSes. There are exactly \textbf{48 Maximal Consistent Subsets (MCSes)}: \textbf{40} of size $8/12$ and \textbf{8} of size $7/12$ (\texttt{countMCS\_eq}, \texttt{countMCS\_size8\_eq}, \texttt{countMCS\_size7\_eq}, all \texttt{[]}\ axioms).
+  \item Because $\mathrm{MUS\text{-}1}$, $\mathrm{MUS\text{-}3}$, $\mathrm{MUS\text{-}4}$, and $\mathrm{MUS\text{-}6}$ are four \emph{pairwise-disjoint} cores, every consistent configuration drops at least four switches, proving $\mathrm{enabledCount}(c) \le 8$ (\texttt{consistent\_card\_le\_eight}). Every MCS has cardinality exactly $7$ or $8$ (\texttt{mcs\_card\_seven\_or\_eight}).
+\end{enumerate}
+\end{corollary}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig1_atlas.pdf}
+  \caption{\textbf{Exact 4,096-theory consistency atlas.} \textbf{(a)}~SAT vs.\ UNSAT counts and survival share across enabled switch cardinalities $k=0,\dots,12$, showing the sharp phase drop and exact disjointness ceiling $k \le 8$. \textbf{(b)}~Incidence matrix of all 6 strictly minimal unsatisfiable cores (MUSes), distinguishing the 4 pairwise-disjoint cores (\texttt{X}) from the 2 cross-module coupling cores (\texttt{+}, \texttt{MUS-2} and \texttt{MUS-5}); right column reports the number of 4,096 configurations covered by each core.}
+  \label{fig:atlas}
+\end{figure}
+
+\paragraph{Historical and Philosophical Insights from Cross-Module Coupling.}
+Two non-obvious findings emerge directly from unifying all eight modules over a single carrier (Figure~\ref{fig:atlas}b and Figure~\ref{fig:schools}a):
+\begin{itemize}
+  \item \textbf{Formal Reconstruction of the Donglin Critique (\texttt{MUS-2}, size 5):} Wang Yangming / Qian Dehong's stratified \emph{Siyou} (四有) profile $\{A_0, A_1, A_3, A_4, A_5, A_7, A_9, A_{10}\}$ is an \textbf{8/12 MCS} (\texttt{yangming\_strictly\_maximal\_at\_eight}). By contrast, Wang Ji's (王畿/龍溪) radical flat \emph{Siwu} (四無) $\{A_0, A_2, A_4, A_5, A_7, A_9, A_{10}\}$ is strictly maximal at \textbf{7/12} (\texttt{wangJi\_strictly\_maximal\_at\_seven}): it must drop \emph{both} $A_1$ (to avoid \texttt{MUS-1}) and $A_3$ (to avoid the 5-way cross-module \texttt{MUS-2}). Re-attaching concrete valence-discriminating moral praxis $A_3$ triggers immediate contradiction (\texttt{wangJi\_plus\_praxis\_inconsistent}), mirroring the late-Ming Donglin / Liu Zongzhou (劉宗周) critique.
+  \item \textbf{Bamboo \emph{Gewu} Without Active \emph{Liangzhi} (\texttt{MUS-5}, size 4):} While \texttt{MUS-4} $\{A_7, A_8, A_9\}$ directly encodes the §318 seven-day bamboo predicament, \texttt{MUS-5} $\{A_5, A_6, A_8, A_9\}$ shows that even if an agent denies active \emph{liangzhi} ($A_7$), accepting ordinary delayed knowledge ($A_5$) together with knowledge monism ($A_6$) promotes hearsay into \emph{liangzhi} and still clashes with exhaustive externalist \emph{gewu} ($A_8$) and unobserved valley flowers ($A_9$).
+  \item \textbf{Sub-Maximality of Stratified Zhu Xi:} Zhu Xi's sequential profile $\{A_1, A_3, A_5, A_6, A_7, A_9, A_{10}\}$ (size 7/12) omits $A_2$ to respect his \emph{weifa/yifa} (未發/已發) distinction. Because it rejects $A_0$ (holding mind-nature inherently good), it is strictly sub-maximal and embeds into a size-8 MCS if $A_2$ is turned on (\texttt{zhuXi\_extends\_to\_mcs\_via\_A2}).
+\end{itemize}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig2_mcs_schools.pdf}
+  \caption{\textbf{Historical school landscape and carrier-size tightness.} \textbf{(a)}~Ten named positions (7 consistent + 3 canonical contradictions); red cells mark switches inside triggered MUSes, while gray cells mark other enabled switches. \textbf{(b)}~Exact pairwise Hamming distances (minimum switch flips) among the 7 consistent schools (e.g., Yangming $\leftrightarrow$ Donglin = 2, Yangming $\leftrightarrow$ Wang Ji = 3, Yangming $\leftrightarrow$ Zhu Xi = 3, Wang Ji $\leftrightarrow$ Mohist = 8). \textbf{(c)}~Independent Z3~4.15.4 finite-domain enumeration proving both stability at $(4,3,3,2)$ and strict tightness of \texttt{canonicalModel}'s $(3,2,2)$ carrier.}
+  \label{fig:schools}
+\end{figure}
+
+\paragraph{Independent Z3 Cross-Check and Exact Tightness of $(3,2,2)$.}
+To verify independently of Lean's kernel, \texttt{scripts/analyze\_atlas.py} encodes all 4,096 configurations as incremental \texttt{QF\_LIA} \texttt{check-sat-assuming} queries in native Z3~4.15.4~\citep{demoura2008z3} across five carrier sizes (Figure~\ref{fig:schools}c):
+\begin{itemize}
+  \item $(3,2,2,2)$ (\emph{canonical}): \textbf{1,989 SAT / 2,107 UNSAT} in 0.060\,s (4,096/4,096 exact bit-level match with Lean).
+  \item $(4,3,3,2)$ (\emph{larger stability check}): \textbf{1,989 SAT / 2,107 UNSAT} in 0.078\,s (exact match).
+  \item $(2,2,2,2)$ ($|\mathrm{State}|=2$): drops to \textbf{1,701 SAT} ($-288$ lost, because $A_0 \land A_1$ demands 3 distinct states: \texttt{ti}, \texttt{goodYi}, \texttt{evilYi}).
+  \item $(3,1,2,2)$ ($|\mathrm{Thing}|=1$): drops to \textbf{1,326 SAT} ($-663$ lost $= 1989/3$, because $A_{10}$ strict priority requires 2 distinct things).
+  \item $(3,2,1,1)$ ($|\mathrm{Norm}|\times|\mathrm{Time}|=1$): drops to \textbf{1,872 SAT} ($-117$ lost, because $A_4 \land A_5 \land A_7$ demands separating hearsay from innate norms).
+\end{itemize}
+Thus \texttt{canonicalModel}'s active carrier sizes $(3,2,2)$ are not merely sufficient but \emph{strictly minimal}.
+
+\section{Extended Semantic Modules (Beyond Propositional Switches)}
+\label{sec:extensions}
+
+To ensure philosophical and mathematical depth beyond boolean switch combinations, four additional zero-Mathlib modules formalize modal, non-classical, dynamical, quantitative, and philological dimensions:
+
+\begin{itemize}
+  \item \textbf{Multi-Valued Non-Classical Logic (\texttt{MultiValued.lean}, 295 lines, 14 theorems):} Implements propositional syntax and entailment for \texttt{Classical2}, Strong Kleene \texttt{K3} (gap $n$ for unvalenced 無善無惡), \texttt{LP} (glut $b$), Belnap--Dunn \texttt{FDE4}, and Priest's \texttt{Priest5} (infectious undesignated ineffable value $e$). Proves structural embedding soundness (\texttt{fde4\_sound\_for\_k3}, \texttt{fde4\_sound\_for\_lp}) and proves that $e$ invalidates even Disjunction Introduction (\texttt{p5\_disj\_intro\_fails}).
+  \item \textbf{Modal-Epistemic Extension (\texttt{ModalEpistemic.lean}, 474 lines, 28 theorems):} Establishes full Kripke frame correspondences for \texttt{K, D, T, B, S4, S5}, including the incomparability of \texttt{B} and \texttt{S4}, conditional factivity under \emph{siyu} obscuration, a dynamic purification operator \texttt{purify} that restores \texttt{S4} factivity \emph{without} forcing \texttt{S5} negative-introspection omniscience (\texttt{purify\_preserves\_s4\_without\_forcing\_s5}), §227 normative vs.\ empirical sage omniscience, Yong Huang's~\citeyearpar{huang2017knowing} three-way hierarchy (\texttt{Read\_KnowingThat} $\supsetneq$ \texttt{Read\_KnowingHow} $\parallel$ \texttt{Read\_KnowingTo}, cleanly excluding trivial tautological conjuncts), Lederman's~\citeyearpar{lederman2022introspective} §5 blocked-nose countermodel, and a 3-way §275 valley-flower hierarchy (Berkeleyan idealism vs.\ epistemic correlationism vs.\ phenomenological manifestation).
+  \item \textbf{Cultivation Dynamics, Pure Gold Algebra \& Graded Ethics (\texttt{CultivationDynamics.lean}, 353 lines, 18 theorems):}
+    (1)~Discrete-time Zhu Xi vs.\ Yangming models that diverge at $t=0$ yet converge identically at the sage limit $t \ge T+1$;
+    (2)~§315 Tianquan two-regime learner dynamics over arbitrary $h_0 \in \mathbb{N}$: by induction, \texttt{stepSiyou} converges for \emph{every} habit burden in $h_0$ steps (\texttt{siyou\_universally\_converges}), while unguarded \texttt{stepSiwu} matches \texttt{stepSiyou} when $h_0=0$ (sharp-rooted 利根) yet stalls forever for any $h_0 > 0$ (\texttt{siwu\_stalls\_on\_impure});
+    (3)~§99 Pure Gold exact ratio algebra using cross-multiplication (\texttt{a.pureGold * b.totalMass = b.pureGold * a.totalMass}) to eliminate floor-division truncation bugs, proving the mediant mixing inequality (\texttt{mix\_between\_purities}) and strict purity gain with mass loss under refining (\texttt{refineOnce\_strictly\_raises\_purity});
+    (4)~§276 / \emph{Daxuewen} 5-tier priority ethics ($\mathrm{self}=\mathrm{parent}>\mathrm{stranger}>\mathrm{animal}>\mathrm{plant}>\mathrm{stone}>0$), proving a three-way separation between Yangist egoism, Confucian graded one-body care, and Mohist flatness, plus minimum parent priority $\ge 5$.
+  \item \textbf{Translation-Decision Audit (\texttt{TranslationAudit.lean}, 164 lines, 6 theorems):} Demonstrates full pairwise strict independence among three historical glosses of 格物 (Zhu Xi ``investigate,'' Wang Yangming ``rectify,'' Sima Guang ``ward off''), incompatibility of symmetric 親民 vs.\ rank-decreasing 新民 (§1), and the §321 Five Hegemons (五伯) separation between pure-mind Wangdao and outward conformity.
+\end{itemize}
+
+\section{\textsc{YM-Bench v1.0} (\textsc{Yangming-100}) and Security Harness}
+\label{sec:bench}
+
+\subsection{Four-Track Task Taxonomy and Pair-Grouped Splits}
+Built atop \texttt{Certificate.lean} (105 lines, 2 extraction theorems), \textsc{YM-Bench v1.0} comprises \textbf{100 original bilingual tasks} physically separated into four proof-free specification modules (\path{YangmingLean/Bench/T*_Spec.lean}, 835 lines) and four reference-proof modules (1,496 lines; 85 \texttt{theorem}s + 64 computational \texttt{Type}-valued \texttt{def}s; Figure~\ref{fig:bench}a):
+\begin{itemize}
+  \item \textbf{Track 1 --- \texttt{T1\_DUAL\_VERDICT} (48 tasks):} Given a frozen target \texttt{Target\_k : Prop}, submit a computational term \texttt{def} of \texttt{Verdict Target\_k : Type} (\texttt{.provable h} or \texttt{.refutable h}). Polarity is hidden and strictly balanced (\textbf{24 \texttt{PROVABLE} / 24 \texttt{REFUTABLE}}), organized into \textbf{24 minimal-contrast pairs} where dropping or altering one philosophical premise flips polarity.
+  \item \textbf{Track 2 --- \texttt{T2\_MIN\_BRIDGE} (18 tasks):} Given an under-specified base bundle proved insufficient ($\neg \forall x,\, \mathrm{Base}(x)\to\mathrm{Target}(x)$) and non-circular ($\exists x,\, \mathrm{Base}(x)\land\mathrm{Target}(x)\land\neg\mathrm{Sec}(x)$), synthesize a hidden \texttt{CandidateBridge} predicate $H$ (reference \texttt{B*\_Bridge} is excluded from \texttt{T2\_Spec.lean} and all stubs!) passing all \textbf{four kernel gates} of \texttt{BridgeCert}: (1)~\emph{sufficiency}, (2)~\emph{non-trivial consistency} (blocking $H := \bot$ and 1-point collapse), (3)~\emph{independent secondary corollary} (strictly rejecting $H := \mathrm{Target}$ across all 18/18 tasks via \texttt{ym\_*\_noncirc}), and (4)~\emph{rejection of over-generalization}.
+  \item \textbf{Track 3 --- \texttt{T3\_COMPETING\_READING} (18 tasks):} Over one neutral signature, certify a 6-clause \texttt{ReadingSplitCert} record: non-trivial consistency of \texttt{ReadA} and \texttt{ReadB}, strict divergence on a disputed thesis (\texttt{ReadA} entails, \texttt{ReadB} refutes), and mutual agreement on a substantive shared consensus core.
+  \item \textbf{Track 4 --- \texttt{T4\_LOGICAL\_PLURALISM} (16 tasks, 88 certified cells):} Certify an exact full validity flip vector via computational \texttt{Flip5 : Type} (8 schemas $\times$ 5 propositional logics = 40 cells; Figure~\ref{fig:bench}b) or \texttt{Flip6 : Type} (8 modal schemas $\times$ 6 Kripke frame classes = 48 cells; Figure~\ref{fig:bench}c, highlighting non-monotone inversion between \texttt{B} and \texttt{S4} on \texttt{AxiomB}/\texttt{Axiom4}).
+\end{itemize}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig3_bench_t4.pdf}
+  \caption{\textbf{\textsc{YM-Bench v1.0} composition and cross-logic flip matrices.} \textbf{(a)}~Distribution of all 100 tasks across modules \texttt{M1}--\texttt{M8} and tracks \texttt{T1}--\texttt{T4}. \textbf{(b)}~Complete 40-cell \texttt{T4A} propositional matrix (\texttt{V}=valid proof, \texttt{I}=countermodel), including classical-only \texttt{MP+Biv} (\texttt{[V,I,I,I,I]}) and \texttt{Priest5}'s failure on \texttt{DisjI} due to ineffable absorption $e$. \textbf{(c)}~Complete 48-cell \texttt{T4B} modal matrix showing incomparability of \texttt{B} and \texttt{S4} on tasks~96--97. \emph{Sealed-label visibility note:} for completeness, panels (b)--(c) display all 16 \texttt{T4} validity vectors including the five \texttt{sealed\_test} items (tasks~91--92 and~98--100); the public interactive explorer (\texttt{site/index.html}) redacts all \texttt{sealed\_test} \texttt{T1} and \texttt{T4} labels by default (unless built with \texttt{--include-sealed-labels}), and grading still requires kernel-verified Lean~4 proofs and countermodels for every cell.}
+  \label{fig:bench}
+\end{figure}
+
+Tasks are partitioned into \texttt{public\_dev} (\textbf{40}: 20 \texttt{T1}, 7 \texttt{T2}, 7 \texttt{T3}, 6 \texttt{T4}), \texttt{public\_test} (\textbf{30}: 14 \texttt{T1}, 6 \texttt{T2}, 5 \texttt{T3}, 5 \texttt{T4}), and \texttt{sealed\_test} (\textbf{30}: 14 \texttt{T1}, 5 \texttt{T2}, 6 \texttt{T3}, 5 \texttt{T4}). Every \texttt{T1} minimal-contrast pair is \textbf{co-located in the same split} (zero cross-split pair leakage), and every split maintains exact 50/50 \texttt{T1} polarity. Every record carries a canary string, conforms strictly to Draft~2020-12 JSON Schema (\texttt{schema/ym\_task.schema.json}), and ships with SHA-256 commitments (\texttt{audit/sealed\_commitment.json}), MLCommons Croissant metadata (\texttt{croissant.json}), \texttt{PROVENANCE.csv}, and \texttt{DATASHEET.md}~\citep{gebru2021datasheets}. In the default build of our offline explorer (\path{site/index.html}), ground-truth labels for all \texttt{sealed\_test} \texttt{T1} polarities (14 items) and \texttt{T4} validity vectors (5 items: tasks~91--92, 98--100), along with polarity-revealing sealed titles/inline hints and per-task baseline rows, are redacted unless \texttt{--include-sealed-labels} is explicitly passed; for academic transparency, Figure~\ref{fig:bench}b--c shows the complete 16-item \texttt{T4} validity matrices (standard classical/non-classical/modal schemas whose Lean~4 grading requires full kernel proofs and finite countermodels, not bare tags). For contamination ablations, we also generate 100 standalone proof-free candidate stubs (\path{data/stubs/}) and 100 wrapper-anonymized stubs (\path{data/anonymized_stubs/}, hiding task IDs, filenames, natural-language prompts, and theorem headers while importing proof-free \path{T*_Spec} with \texttt{B*\_Bridge} omitted); all \textbf{200/200} typecheck cleanly under Lean~4.36.0.
+
+\subsection{Security-Hardened Verification Harness, \texttt{Type}-Valued Verdicts, and Axiom Census}
+A critical soundness pitfall in dual-polarity Lean~4 benchmarks is placing \texttt{Verdict P} in \texttt{Prop} while whitelisting \texttt{Classical.choice}: in \texttt{Prop}, \texttt{Verdict P} is isomorphic to $P \lor \neg P$, allowing \emph{any} proposition in \texttt{T1} and \texttt{T4} (64/100 tasks!) to be solved in one line via \texttt{(Classical.em \_).elim .provable .refutable}. We defeat this structurally by defining \texttt{Verdict}, \texttt{Flip5}, and \texttt{Flip6} in \texttt{Type}, so \texttt{Or.elim} is ill-typed, and requiring the private grader to prove definitional tag equality (\texttt{v.isProvable = b := rfl}, \texttt{f.tagVec = [...] := rfl}), which also rejects noncomputable \texttt{Classical.propDecidable} terms while still allowing classical reasoning \emph{inside} the erased proof payload $h : P$.
+
+More broadly, our unified grader in \path{harness/verify.py} (shared by \texttt{--submission-dir} and \path{scripts/eval_llm_runner.py}) enforces: (1)~Draft~2020-12 schema check; (2)~a full Lean lexer stripping nested comments, strings, raw strings (\texttt{r\#*"..."\#*}, including 0-hash \texttt{r"..."}), atomic guillemet identifiers (\texttt{«...»}), and character literals (\texttt{'"'}) while preserving Lean expressions inside interpolated-string \texttt{\{...\}} braces (\texttt{<ident>!"..."}, \texttt{dbg\_trace}, \texttt{Macro.trace[...]}, and \texttt{throwError}, including nested braces and whitespace/comments before \texttt{"}) without blinding on quotes or losing identifier primes; (3)~non-anchored syntactic scanning (catching semicolon-chained statements) banning \texttt{sorry}, \texttt{sorryAx}, \texttt{admit}, \texttt{native\_decide}, \texttt{axiom}, \texttt{unsafe}, \texttt{partial}, \texttt{opaque}, \texttt{noncomputable}, \texttt{lcProof}, \texttt{implemented\_by}, \texttt{extern}, \texttt{csimp}, \texttt{macro}, \texttt{elab}, \texttt{syntax}, \texttt{set\_option}, \texttt{run\_cmd}, \texttt{\#eval}, and \texttt{local/scoped instance}; (4)~physical proof-free import enforcement (\path{T*_Spec} only); (5)~isolated \texttt{.olean} compilation plus a separate trusted \texttt{Checker.lean} checking \texttt{\_root\_}-qualified types, \texttt{rfl} polarity tags, and \texttt{FAIL\_CIRCULAR\_BRIDGE} for \texttt{T2}; (6)~a kernel \texttt{Expr.getUsedConstants} transitive dependency audit blocking any reference to \texttt{ym\_*} or \texttt{B*\_Bridge}; (7)~strict \texttt{\#print axioms} whitelisting $\subseteq \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$ rejecting \texttt{sorryAx}, \path{Lean.ofReduceBool}, \mbox{\texttt{Lean.trustCompiler}}, and Lean~4.36's \path{._native.native_decide.} helper axioms; and (8)~external kernel verification via \texttt{lake env leanchecker YangmingLean}.
+
+All \textbf{100/100} reference tasks pass verification in \textbf{0.727\,s} (plus \textbf{3.540\,s} for external \texttt{leanchecker}) and defeat \textbf{19/19} adversarial red-team exploit tests plus a positive valid-submission control (Appendix~\ref{app:redteam}). Remarkably, \textbf{97/100} reference tasks are \emph{purely constructive} (no \texttt{Classical.choice}): \textbf{46} use \texttt{[]} (zero axioms), \textbf{26} use \texttt{[propext]}, \textbf{25} use \texttt{[propext, Quot.sound]}, and only \textbf{3} (\texttt{YM-M7-T1-0041}, \texttt{YM-M2-T4-0088}, \texttt{YM-M5-T4-0100}) invoke \texttt{Classical.choice}.
+
+\section{Empirical Verification and Baseline Evaluation}
+\label{sec:exp}
+
+In strict adherence to empirical integrity, we report \textbf{only} evaluations executed directly and audited end-to-end against Lean~4.36.0 and Z3~4.15.4: (i)~a three-regime stock-tactic suite, (ii)~native Z3~4.15.4 SMT encodings, (iii)~a three-tier, full 100-task closed-book LLM scaling study (Gemini Flash-Lite, Gemini Flash, and Gemini Neon XHigh; 300 task runs, up to 3 Lean compiler-feedback turns) under transcript-verified tool isolation, and (iv)~kernel premise-necessity ablations. Cross-family external API LLMs and dedicated neural provers remain explicitly marked \emph{pending}.
+
+\subsection{Three-Regime Lean 4.36 Stock-Tactic Anti-Triviality Audit}
+A common pitfall in Lean~4 benchmark curation is running bare stock tactics against opaque \texttt{def}-wrapped targets, which can spuriously report 0\% solvability. We therefore test Lean~4.36.0's built-in tactics across \textbf{three progressively stronger unfolding regimes} on all 48 \texttt{T1} tasks (attempting both \texttt{.provable} and \texttt{.refutable} with an 8\,s timeout; \texttt{native\_decide} is excluded as banned, and \texttt{tauto} is absent from zero-Mathlib core):
+\begin{enumerate}
+  \item \textbf{Bare tactics} (\texttt{rfl, trivial, decide, simp, simp\_all, omega, grind}): \textbf{0/48 (0.0\%)}.
+  \item \textbf{Single-level unfold} (\texttt{dsimp only [Target\_k]; <tac>}): \textbf{0/48 (0.0\%)}.
+  \item \textbf{Deep domain unfold} (\texttt{dsimp} across \texttt{Target\_k} plus 40+ domain definitions in \texttt{Core.*}, then \texttt{<tac>}): \texttt{simp} = 0/48, \texttt{omega} = 0/48, \texttt{simp\_all} = \textbf{7/48 (14.6\%: 7/24 pos, 0/24 neg)}, and \texttt{grind} = \textbf{18/48 (37.5\%: 18/24 pos, 0/24 neg)}.
+\end{enumerate}
+
+This reveals two critical findings (Table~\ref{tab:baselines}, Figure~\ref{fig:baselines}a): (i)~measuring anti-triviality without deep domain unfolding dramatically underestimates modern tactic automation (0\% vs.\ 37.5\%); and (ii)~even with deep unfolding, Lean~4.36's \texttt{grind} exhibits \textbf{total polarity asymmetry}---solving 75.0\% of positive entailments yet \textbf{0.0\% (0/24)} of refutable countermodels! The six positive \texttt{T1} items resisting \texttt{deep+grind} are \texttt{0007} (struct projection), \texttt{0011} (\texttt{MUS-4}), \texttt{0021} (\texttt{MUS-5}), \texttt{0037} (\texttt{Nat} induction on \texttt{iterStep}), \texttt{0043} (nonlinear refining monotonicity), and \texttt{0047} (\texttt{MUS-6}).
+
+\subsection{Native Z3 4.15.4 Classical SMT Baseline}
+We faithfully translate the entire first-order and integer-arithmetic fragment of \texttt{T1} ($46/48$ tasks) into unbounded SMT-LIB2 queries (\texttt{FOL\_UF}: 12, \texttt{FOL\_UFLIA}: 19, \texttt{FOL\_UF\_MODAL}: 6, \texttt{QF\_NIA}: 6, \texttt{QF\_LIA}: 3) testing $\neg \mathrm{Target}_k$ in native Z3~4.15.4 (5\,s timeout). Note that in the four modal frame-schema tasks (\texttt{0027, 0028, 0030, 0032}), frame assumptions (\texttt{IsS5}, \texttt{IsS4}, \texttt{ConditionallyReflexive}, \texttt{Transitive}) are purely first-order on \texttt{acc} while the unary world predicate $p : \mathrm{World}\to\mathrm{Prop}$ appears strictly universally on the right-hand side (existential after negating $\neg\mathrm{Target}_k$), so Skolemizing $p$ as an uninterpreted predicate yields an \emph{exact, equisatisfiable} first-order query. Only the two recursive \texttt{Nat}-induction tasks on \texttt{iterStep} (\texttt{INDUCTION\_REC}: \texttt{0037, 0038}) genuinely lie outside plain first-order SMT without an induction engine and are recorded as \texttt{UNSUPPORTED}. Z3 decides \textbf{46/46 (100\%)} of encoded queries---\textbf{46/48 (95.8\%)} overall---in \textbf{309.5\,ms total (6.7\,ms/encoded task)}, achieving \textbf{0 false flips} (0.0\% over-claim rate, Macro-F1 = 0.9787). Crucially, however, Z3 returns an \emph{uncertified SMT status on manual encodings}, not a Lean~4 kernel proof term, and cannot directly automate \texttt{T2} creative bridge synthesis or \texttt{T3} bilingual reading formalization.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.4pt}
+\caption{Measured empirical baselines on \texttt{T1\_DUAL\_VERDICT} ($n=48$: 24 \texttt{PROVABLE}, 24 \texttt{REFUTABLE}; all Lean baselines import proof-free \texttt{T1\_Spec}). Cross-family API models and dedicated neural provers remain \emph{pending}.}
+\label{tab:baselines}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lccccccr@{}}
+\toprule
+\textbf{Solver / Regime} & \textbf{Cert.\ Lean?} & \textbf{Solved} & \textbf{TPR (+)} & \textbf{TNR ($-$)} & \textbf{Over-Claim} & \textbf{Macro-F1} & \textbf{Wall Time} \\
+\midrule
+Bare 7-tactic portfolio & Yes & 0/48 (0.0\%) & 0/24 (0.0\%) & 0/24 (0.0\%) & 0.0\% & 0.000 & 31.31\,s \\
+1-level \texttt{dsimp} + 7-tactic portf. & Yes & 0/48 (0.0\%) & 0/24 (0.0\%) & 0/24 (0.0\%) & 0.0\% & 0.000 & 30.30\,s \\
+\texttt{deep\_unfold; simp} & Yes & 0/48 (0.0\%) & 0/24 (0.0\%) & 0/24 (0.0\%) & 0.0\% & 0.000 & 4.50\,s \\
+\texttt{deep\_unfold; omega} & Yes & 0/48 (0.0\%) & 0/24 (0.0\%) & 0/24 (0.0\%) & 0.0\% & 0.000 & 4.74\,s \\
+\texttt{deep\_unfold; simp\_all} & Yes & 7/48 (14.6\%) & 7/24 (29.2\%) & 0/24 (0.0\%) & 0.0\% & 0.226 & 4.50\,s \\
+\texttt{deep\_unfold; grind} & Yes & 18/48 (37.5\%) & 18/24 (75.0\%) & 0/24 (0.0\%) & 0.0\% & 0.429 & 3.72\,s \\
+\midrule
+Z3 4.15.4 (manual FOL/NIA) & No$^\dagger$ & 46/48 (95.8\%) & 23/24 (95.8\%) & 23/24 (95.8\%) & 0.0\% & 0.979 & 0.310\,s \\
+\midrule
+Gemini Flash-Lite [Pass@1]$^\ddagger$ & Yes & 12/48 (25.0\%) & 11/24 (45.8\%) & 1/24 (4.2\%) & 16.7\% & 0.354 & 5.4\,s/task \\
+Gemini Flash-Lite [Pass@3]$^\ddagger$ & Yes & 24/48 (50.0\%) & 17/24 (70.8\%) & 7/24 (29.2\%) & 4.2\% & 0.640 & 11.2\,s/task \\
+Gemini Flash [Pass@1]$^\ddagger$ & Yes & 44/48 (91.7\%) & 23/24 (95.8\%) & 21/24 (87.5\%) & 0.0\% & 0.956 & 20.1\,s/task \\
+Gemini Flash [Pass@3]$^\ddagger$ & Yes & \textbf{48/48 (100\%)} & \textbf{24/24 (100\%)} & \textbf{24/24 (100\%)} & \textbf{0.0\%} & \textbf{1.000} & 22.3\,s/task \\
+Gemini Neon (XHigh) [Pass@1]$^\ddagger$ & Yes & \textbf{48/48 (100\%)} & \textbf{24/24 (100\%)} & \textbf{24/24 (100\%)} & \textbf{0.0\%} & \textbf{1.000} & 304.1\,s/task \\
+\midrule
+Cross-family LLMs (OpenAI/Anthropic) & Yes & \multicolumn{6}{c}{\emph{[Pending external API keys; runner in \texttt{scripts/eval\_llm\_runner.py}]}} \\
+Dedicated Neural Provers & Yes & \multicolumn{6}{c}{\emph{[Pending GPU / checkpoint access]}} \\
+\bottomrule
+\end{tabular}}
+\vspace{0.25em}
+\raggedright\scriptsize $^\dagger$Z3 evaluates manually encoded SMT-LIB2 negations (2/48 \texttt{INDUCTION\_REC} tasks unsupported) and outputs solver status rather than Lean~4 proof terms. Macro-F1 treats abstentions/unverified attempts as false negatives for recall while keeping precision $=1.0$ when no unsound flip is accepted by the kernel. $^\ddagger$In-family reference scaling suite (Section~\ref{sec:exp_llm} \& Section~\ref{sec:limitations}); Over-Claim reports the fraction of 24 \texttt{REFUTABLE} tasks whose submitted candidate code committed exclusively to \texttt{.provable} (rejected by Lean's kernel).
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig4_baselines_dynamics.pdf}
+  \caption{\textbf{Measured dual-polarity baselines on \texttt{T1} and dynamical / quantitative core theorems.} \textbf{(a)}~True positive vs.\ true negative rates on \texttt{T1} ($n=48$), illustrating the closing polarity gap across stock tactics (\texttt{deep+grind}: 75.0\% vs.\ 0.0\%), Z3~4.15.4 SMT status (46/48, 2 inductive tasks unsupported), and three closed-book in-family LLM tiers: Flash-Lite Pass@1 (45.8\% vs.\ 4.2\%, Fisher $p=0.0018$) and Pass@3 (70.8\% vs.\ 29.2\%, $p=0.0087$), Flash Pass@1 (95.8\% vs.\ 87.5\%; Pass@3 = 24/24, 24/24), and Neon XHigh Pass@1 (100\% vs.\ 100\%). \textbf{(b)}~§315 Tianquan two-regime convergence: \emph{Siyou} eliminates any finite habit burden $h_0$ in $h_0$ steps, while unguarded \emph{Siwu} stalls permanently whenever $h_0>0$. \textbf{(c)}~§99 Pure Gold analogy: Yao, Confucius, Yu, and Boyi lie along the 100\% purity horizon across distinct capacities (\emph{yi}), while refining burns away slag (mass $\downarrow$, purity $\uparrow$).}
+  \label{fig:baselines}
+\end{figure}
+
+\subsection{Three-Tier Full 100-Task Closed-Book LLM Scaling Study}
+\label{sec:exp_llm}
+To test discriminative power across capability levels and quantify the tradeoff between \emph{external kernel compiler feedback} and \emph{internal test-time thinking}, we evaluated three progressively stronger model tiers—\textbf{Gemini Flash-Lite}, \textbf{Gemini Flash}, and \textbf{Gemini Neon (XHigh)}—on \textbf{all 100/100 tasks} (\texttt{public\_dev}, \texttt{public\_test}, and \texttt{sealed\_test}; \textbf{300 total task runs, 484 planner turns}) under identical Turn-1 prompts in isolated empty scratch directories (10 concurrent tasks per wave, 10 waves; up to 3 turns with sanitized Lean~4.36.0 compiler diagnostics on failure; full receipts in \path{audit/eval_agy_scaling_summary.json} and \path{audit/eval_agy_*.{jsonl,json}}).
+
+\paragraph{Strict Closed-Book Protocol \& 300-Run Zero-Leak Audit.}
+Every child agent received \emph{only}: (1)~relevant \path{YangmingLean/Core/*.lean} files with \textbf{all 98 \texttt{theorem}/\texttt{lemma} blocks stripped} (definitions only, plus \path{Certificate.lean}), (2)~the proof-free \path{T*\_Spec.lean} slice (leading header comments stripped, zero \texttt{B*\_Bridge} definitions), (3)~the primary witness, bilingual prompt (parenthetical \texttt{MUS-*} hints stripped), and candidate stub. Agents were forbidden from calling any tool other than the final JSON \texttt{finish} call returning \texttt{lean\_code}.%
+\footnote{During the Neon XHigh workflow run, a post-generation Python exception fired right after Turn~1 returned (passing keyword-only \texttt{anonymized=False} positionally to \texttt{grade\_candidate\_code}); all 100 verbatim persisted Turn-1 \texttt{finish} payloads were recovered directly from child transcripts without re-sampling. That argument bug was fixed prior to executing Flash-Lite and Flash live with full 3-turn compiler feedback. All three final submission sets were independently verified end-to-end by standalone CLI \texttt{harness/verify.py --skip-build --submission-dir}: Flash-Lite 27/100 PASS (39.2\,s), Flash 100/100 PASS (75.3\,s), Neon XHigh 100/100 PASS (88.2\,s).}
+Exhaustive post-hoc auditing across all \textbf{300 child transcripts} (484 planner turns) and all \textbf{227 passing compiled \texttt{.olean} files} confirms:
+\begin{itemize}
+  \item \textbf{Zero tool leakage (300/300 runs, 484/484 turns):} Non-\texttt{finish} tool calls = \textbf{0} across Flash-Lite (269 planner turns, 266 \texttt{finish} + 3 plain-text harness retries), Flash (115 turns, 115 \texttt{finish}), and Neon XHigh (100 turns, 100 \texttt{finish}).
+  \item \textbf{Zero prompt/thought leakage (0/300):} Zero occurrences of reference proof modules (\texttt{T1\_DualVerdict}--\texttt{T4\_LogicalPluralism}), \texttt{B*\_Bridge}, repository paths, or \texttt{expected\_label} in any prompt or reasoning trace, and \textbf{0/300} ID-parity heuristics (one regex hit on \texttt{YM-M2-T3-0069} was confirmed as benign English prose, \emph{``is even provable''}).
+  \item \textbf{Zero transitive \texttt{Core.*} theorem reuse (0/227):} Transitive kernel \path{Expr.getUsedConstants} inspection across all 227 passing \texttt{.olean} files (27 Flash-Lite, 100 Flash, 100 Neon XHigh) finds \textbf{0 dependencies} on any of the 98 stripped \texttt{Core.*} theorems/lemmas or any reference proof module (only one field projection, \texttt{CoreBackground.\-manifestNeedsAttend}, and compiler-generated \path{._proof_*} obligations inside \texttt{Core}/\texttt{Spec} definitions appear).
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.1pt}
+\caption{Full 100-task closed-book three-tier scaling results across tracks, splits, difficulty tiers, and compute budgets (300 total runs, 0/300 tool leaks; 95\% exact two-sided Clopper--Pearson CIs). All three tiers belong to the authoring model family and serve as an in-family scaling reference (Section~\ref{sec:limitations}).}
+\label{tab:neon_full}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+& \multicolumn{2}{c}{\textbf{Flash-Lite (6m16s)}} & \multicolumn{2}{c}{\textbf{Flash (10m43s)}} & \textbf{Neon XHigh (1h53m)} & \multicolumn{3}{c}{\textbf{Mean Turn-1 Out.\ Tok.}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-6}\cmidrule(lr){7-9}
+\textbf{Stratum ($n$)} & \textbf{P@1} & \textbf{P@3} & \textbf{P@1} & \textbf{P@3} & \textbf{P@1 (=P@3)} & \textbf{FL} & \textbf{Flash} & \textbf{Neon} \\
+\midrule
+\textbf{Overall (100)} & \textbf{12 (12\%)} & \textbf{27 (27\%)} & \textbf{86 (86\%)} & \textbf{100 (100\%)} & \textbf{100 (100\%)} & 1,946 & 7,733 & 37,778 \\
+\emph{95\% CP CI} & [6.4, 20.0] & [18.6, 36.8] & [77.6, 92.1] & [96.4, 100] & [96.4, 100] & \multicolumn{3}{c}{\emph{Total all turns: 0.41M / 0.83M / 3.78M}} \\
+\midrule
+\texttt{T1\_DUAL\_VERDICT} (48) & 12 (25.0\%) & 24 (50.0\%) & 44 (91.7\%) & 48 (100\%) & 48 (100\%) & 1,023 & 4,592 & 26,741 \\
+\texttt{T2\_MIN\_BRIDGE} (18) & 0 (0.0\%) & 2 (11.1\%) & 14 (77.8\%) & 18 (100\%) & 18 (100\%) & 2,898 & 9,532 & 49,149 \\
+\texttt{T3\_COMPETING\_READING} (18) & 0 (0.0\%) & 0 (0.0\%) & 16 (88.9\%) & 18 (100\%) & 18 (100\%) & 3,206 & 10,050 & 43,145 \\
+\texttt{T4\_LOGICAL\_PLURALISM} (16) & 0 (0.0\%) & 1 (6.3\%) & 12 (75.0\%) & 16 (100\%) & 16 (100\%) & 2,230 & 12,524 & 52,056 \\
+\quad\emph{Certified \texttt{T4} cells (88)} & 0/88 & 6/88 & 68/88 & 88/88 & 88/88 & --- & --- & --- \\
+\midrule
+\texttt{public\_dev} (40) & 4 (10.0\%) & 10 (25.0\%) & 33 (82.5\%) & 40 (100\%) & 40 (100\%) & 2,158 & 7,787 & 35,704 \\
+\texttt{public\_test} (30) & 3 (10.0\%) & 9 (30.0\%) & 27 (90.0\%) & 30 (100\%) & 30 (100\%) & 1,635 & 7,316 & 38,810 \\
+\texttt{sealed\_test} (30) & 5 (16.7\%) & 8 (26.7\%) & 26 (86.7\%) & 30 (100\%) & 30 (100\%) & 1,976 & 8,077 & 39,510 \\
+\midrule
+\texttt{foundational} (28) & 5 (17.9\%) & 14 (50.0\%) & 26 (92.9\%) & 28 (100\%) & 28 (100\%) & 1,470 & 5,488 & 25,959 \\
+\texttt{intermediate} (48) & 5 (10.4\%) & 9 (18.8\%) & 43 (89.6\%) & 48 (100\%) & 48 (100\%) & 2,117 & 7,396 & 38,866 \\
+\texttt{research} (24) & 2 (8.3\%) & 4 (16.7\%) & 17 (70.8\%) & 24 (100\%) & 24 (100\%) & 2,163 & 11,025 & 49,389 \\
+\midrule
+Zero-axiom \texttt{[]} / Pass & \multicolumn{2}{c}{22/27 (81.5\%, 0 cl.)} & \multicolumn{2}{c}{70/100 (70.0\%, 3 cl.)} & 78/100 (78.0\%, 2 cl.) & \multicolumn{3}{c}{\emph{Ref.: 46/100 [] (3 cl.)}} \\
+Mean proof-body sim. & \multicolumn{2}{c}{0.297 (med.\ 0.268)} & \multicolumn{2}{c}{0.202 (med.\ 0.134)} & 0.123 (med.\ 0.072) & \multicolumn{3}{c}{\emph{\texttt{grind} used: 0/227 proofs}} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig5_llm_compute.pdf}
+  \caption{\textbf{Three-tier closed-book scaling, compiler-feedback Pareto frontier, countermodel compute asymmetry, and axiom constructiveness (300 task runs, 0/300 tool leaks).} \textbf{(a)}~Exact cumulative output tokens vs.\ verified solved rate (\texttt{Pass@1} $\to$ \texttt{Pass@2} $\to$ \texttt{Pass@3}): 1--2 rounds of Lean~4.36.0 compiler feedback lift Gemini Flash from 86\% to 100\% (99\% at \texttt{Pass@2}) using \textbf{4.57$\times$ fewer tokens} and \textbf{10.6$\times$ less wall-clock time} than single-shot Neon XHigh, whereas Flash-Lite plateaus at 27\%. \textbf{(b)}~Track and difficulty accuracy gradients; Flash \texttt{Pass@1} matches Neon XHigh's compute ranking identically (\texttt{T1} $>$ \texttt{T3} $>$ \texttt{T2} $>$ \texttt{T4}). \textbf{(c)}~Universal Turn-1 countermodel compute asymmetry across the 24 \texttt{T1} minimal pairs (\texttt{REFUTABLE} exceeds \texttt{PROVABLE} by +48.4\%, +48.2\% [$p=0.002$], and +36.5\% [$p=0.017$]). \textbf{(d)}~Kernel axiom footprints of certified proofs (reference library vs.\ all three LLM tiers; \textbf{0/227} LLM proofs call \texttt{grind}).}
+  \label{fig:llm_compute}
+\end{figure}
+
+\paragraph{Four Key Empirical Findings.}
+Table~\ref{tab:neon_full} and Figure~\ref{fig:llm_compute} establish four crisp findings:
+\begin{enumerate}
+  \item \textbf{Sharp, strictly nested \texttt{Pass@1} separation (\textbf{12\% $\to$ 86\% $\to$ 100\%}):} Zero-feedback single-shot accuracy cleanly discriminates all three model tiers with \emph{strict task nesting} (0 tasks solved exclusively by a weaker tier): Flash-Lite 12/100 $\to$ Flash 86/100 (discordant 0 vs.\ 74, exact two-sided McNemar $p=1.06\times 10^{-22}$) $\to$ Neon XHigh 100/100 (0 vs.\ 14, $p=1.22\times 10^{-4}$). Split balance holds closely across \texttt{public\_dev}, \texttt{public\_test}, and \texttt{sealed\_test} for every tier (no split overfitting). On the two Z3-unsupported recursive \texttt{Nat}-induction tasks (\texttt{0037, 0038}), Flash-Lite solves 0/2 at \texttt{Pass@1} and 1/2 (\texttt{0038}) at \texttt{Pass@3}, whereas Flash and Neon XHigh solve both at \texttt{Pass@1}.
+  \item \textbf{Kernel compiler feedback as a 4.57$\times$ compute multiplier—above threshold:} Up to 3 turns of sanitized Lean~4.36.0 diagnostics significantly boost \emph{both} multi-turn tiers (Flash-Lite: 12 $\to$ 22 [\texttt{Pass@2}] $\to$ 27 [\texttt{Pass@3}], McNemar $p=6.10\times 10^{-5}$; Flash: 86 $\to$ \textbf{99 [\texttt{Pass@2}]} $\to$ \textbf{100 [\texttt{Pass@3}]}, $p=1.22\times 10^{-4}$). Remarkably, Flash needs only \textbf{15 extra feedback turns} (+53.9k output tokens: 773.3k $\to$ 827.1k total) to match Neon XHigh's 100/100 at \textbf{4.57$\times$ lower output-token cost} (0.83M vs.\ 3.78M) and \textbf{10.6$\times$ faster wall-clock} (10m43s vs.\ 1h53m41s). Inspection confirms \emph{all 14} of Flash's Turn-1 misses were minor syntax/tactic slips rather than wrong polarities (e.g., 3 extra tactic lines after closing a goal in \texttt{M7} Pure Gold [\texttt{0039, 0040, 0063}], 2 missing fields in 6-clause \texttt{T3} constructors [\texttt{0079, 0080}], and 1 \texttt{unexpected token 'at'} [\texttt{0061}]); 13/14 repaired immediately on Turn~2. Conversely, feedback \emph{cannot} lift sub-threshold Flash-Lite past 27/100 (final failures: 48 \texttt{FAIL\_TYPECHECK}, 21 \texttt{FAIL\_SIGNATURE}—all candidate-side type mismatches, 0 checker mismatches—and 4 \texttt{FAIL\_SORRY}, down from 10 \texttt{sorry} surrenders on Turn~1), leaving \texttt{T3} at 0/18 and \texttt{T4} at 1/16 (6/88 cells).
+  \item \textbf{Phase transition from \emph{accuracy} gap to \emph{compute} gap on \texttt{T1} countermodels:} On the 24 \texttt{T1} minimal-contrast pairs, refuting flawed arguments (\texttt{REFUTABLE}) is consistently harder than proving valid ones (\texttt{PROVABLE}) across \emph{every} solver:
+  \begin{itemize}
+    \item \emph{Accuracy regime:} \texttt{deep+grind} hits 75.0\% vs.\ 0.0\%; Flash-Lite hits \textbf{45.8\% (11/24) TPR vs.\ 4.2\% (1/24) TNR} at \texttt{Pass@1} (two-sided Fisher exact $p=0.0018$) and \textbf{70.8\% vs.\ 29.2\%} at \texttt{Pass@3} ($p=0.0087$), with \textbf{4/24 (16.7\%)} Turn-1 \emph{over-claim} attempts (exclusively \texttt{.provable} on refutable items) and 5/24 (20.8\%) under-claims. On public Tianquan items \texttt{YM-M6-T1-0034} and \texttt{0036}, kernel rejection flips Flash-Lite from \texttt{.provable} (Turn~1) to \texttt{.refutable} (Turn~3), reducing final over-claim attempts to \textbf{1/24 (4.2\%)}, though it still fails to complete the finite countermodels. Flash exhibits a mild residual gap at \texttt{Pass@1} (\textbf{95.8\% vs.\ 87.5\%}, 3 of 4 misses refutable; 0\% over-claim).
+    \item \emph{Compute regime:} Even when accuracy approaches or hits 100\%, Turn-1 output tokens on \texttt{REFUTABLE} exceed paired \texttt{PROVABLE} twins by \textbf{+48.4\%} in Flash-Lite (1,223 vs.\ 824 tok, 16/24 pairs, perm $p=0.138$), \textbf{+48.2\%} in Flash (5,484 vs.\ 3,700 tok, \textbf{20/24 pairs}, sign $p=0.0015$, perm $p=0.0020$), and \textbf{+36.5\%} in Neon XHigh (30,864 vs.\ 22,617 tok, \textbf{18/24 pairs}, sign $p=0.0227$, perm $p=0.0174$; wall time +38.0\%, $p=0.0213$; code bytes +80.4\%, 20/24 pairs, $p=0.0040$).
+  \end{itemize}
+  \item \textbf{Convergent track/difficulty ordering \& high-constructiveness independent proofs:} Flash \texttt{Pass@1} orders tracks \texttt{T1} (91.7\%) $>$ \texttt{T3} (88.9\%) $>$ \texttt{T2} (77.8\%) $>$ \texttt{T4} (75.0\%)—the \emph{exact inverse} of Neon XHigh's token ranking (26.7k $<$ 43.1k $<$ 49.1k $<$ 52.1k; Kendall $\tau = 1.0$). Annotated difficulty separates both accuracy (Flash-Lite \texttt{P@3}: 50.0\% $\to$ 18.8\% $\to$ 16.7\%; Flash \texttt{P@1}: 92.9\% $\to$ 89.6\% $\to$ 70.8\%, 7/14 misses on \texttt{research}) and compute (Neon XHigh: 26.0k $\to$ 38.9k $\to$ 49.4k tok, \textbf{1.90$\times$}, Spearman $\rho=0.494$, $p=2\times 10^{-5}$). All three tiers produce independent, low-similarity proofs (mean post-\texttt{:=}/\texttt{where} similarity 0.297 / 0.202 / 0.123), call \texttt{grind} \textbf{0/227} times, and use far more zero-axiom \texttt{[]} proofs than our reference library (81.5\% / 70.0\% / 78.0\% vs.\ 46.0\%). On \texttt{T2} bridge synthesis, Neon XHigh matches 14/18 canonical normalized formulas and independently synthesizes 4 distinct valid bridges (e.g., on \texttt{YM-M2-T2-0051}, §275, the strictly weaker conditional bridge $\texttt{c.m.existsObj c.o} \to \texttt{c.m.attended c.o}$ with zero axioms).
+\end{enumerate}
+
+\subsection{Premise-Necessity, Non-Circularity, and Non-Vacuity Ablation}
+Running \path{scripts/run_premise_ablation.py} inside Lean~4.36.0's kernel certifies: (1)~\textbf{6/6} MUS unsatisfiability proofs and \textbf{20/20} single-switch deletions restoring consistency, (2)~\textbf{18/18} \texttt{T2} base premise non-vacuity, bridge-necessity, \emph{and} non-circularity proofs ($\exists x,\, \mathrm{Base}(x)\land\mathrm{Target}(x)\land\neg\mathrm{Sec}(x)$, strictly refuting $H := \mathrm{Target}$), (3)~\textbf{36/36} \texttt{T3} competing-reading individual consistency witnesses, (4)~\textbf{24/24} \texttt{T1} minimal-pair polarity inversions with zero cross-split leakage, and (5)~\textbf{200/200} standalone proof-free candidate and wrapper-anonymized stubs typechecking cleanly.
+
+\section{External Case Study: Auditing Contemporary Scholarship (2022--2026)}
+\label{sec:scholar_audit}
+
+A natural objection to any self-authored formalization is circularity (``you get out what you put in''): unsatisfiable cores over our 12 switches might merely reflect our own definitions. To test whether our zero-global-axiom Lean~4 + Z3 methodology surfaces non-trivial inferential structure in \emph{independently written, peer-reviewed prose}, we add a standalone companion module \path{YangmingLean/ScholarAudit.lean} (\textbf{760 lines, 40 theorems}, 0 \texttt{sorry}, 0 custom axioms, 0 Mathlib, passing external \texttt{leanchecker}; \textbf{33/40} pure \texttt{[]} zero-axiom, \textbf{38/40} constructive, 2 using \texttt{Classical.choice}), independently cross-checked by native Z3~4.15.4 via \path{scripts/run_scholar_audit.py} (\textbf{1.105\,s}, receipt \path{audit/scholar_audit.json}; full verbatim line index in \path{SCHOLAR_AUDIT.md}).%
+\footnote{We keep \texttt{ScholarAudit.lean} decoupled from \texttt{YM-Bench v1.0} so the 15-file benchmark kernel (4,479 lines, 250 declarations) and \texttt{audit/sealed\_commitment.json} SHA-256 hashes remain invariant. Across the full repository this yields 16 \texttt{.lean} files, 5,239 lines, and 290 certified declarations.}
+
+\paragraph{Corpus \& Steelman-First Protocol.}
+We retrieve six diamond open-access / CC-BY full-text articles (\textasciitilde53,610 words total) spanning current analytic Wang Yangming debates: \citet{ivanhoe2022models} (\emph{JCPC}~38), \citet{tiwald2023nativism} (\emph{JCPC}~39), \citet{lee2023unity} (\emph{JCPC}~39), \citet{zheng2024mind} (\emph{Asian J.\ Philos.}~3:62), \citet{vannorden2024wang} (\emph{SEP}), and \citet{ennen2026goodness} (\emph{JCPC}~46). Arguments by \citet{lederman2022introspective}, \citet{huang2017knowing}, Chen Lai, and JeeLoo Liu are encoded \emph{only} via verbatim quotations reproduced inside these six full-text files. Adhering to a \textbf{steelman-first} rule, we never attribute crude self-contradictions to living scholars: every literal tension theorem (UNSAT core, modal gap, \emph{tu quoque}, or overgeneration lemma) is paired in Lean~4 with its \textbf{minimal charitable repair} (explicit SAT witness) and the conceptual price paid by adopting that repair.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.7pt}
+\caption{Summary of the seven machine-checked case studies (\texttt{S1}--\texttt{S7}) in \texttt{YangmingLean/ScholarAudit.lean} (40 Lean~4.36.0 theorems + Z3~4.15.4 cross-check). Every literal UNSAT/gap is paired with a minimal SAT repair and its conceptual cost.}
+\label{tab:scholar_audit}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}clp{4.15cm}p{3.95cm}c@{}}
+\toprule
+\textbf{ID} & \textbf{Target Paper(s)} & \textbf{Verified Literal Result (Lean 4)} & \textbf{Minimal Repair \& Cost (SAT)} & \textbf{Z3 Check} \\
+\midrule
+\texttt{S1} & Lee~\citeyearpar{lee2023unity} $\leftrightarrow$ Tiwald~\citeyearpar{tiwald2023nativism} & Lee's evil (\texttt{L191}) + good (\texttt{L200}) axioms entail Chen Lai's asymmetry; \texttt{L200} + Tiwald's diligent filial child (\texttt{L176}) = UNSAT. & Weaken \texttt{act2Success} $\to$ \texttt{act2Attempt}; aligns Wang with Kantian striving / Lederman's thin virtue. & UNSAT / SAT \\
+\texttt{S2} & Lee~\citeyearpar{lee2023unity} (Note~15) & Phenomenal \texttt{Willk\"ur} (\texttt{L230}) contradicts \texttt{EmpUnfree} used against Kant/Zhu Xi; Zhu Xi refutation (\texttt{L207}) needs hidden \texttt{HZ1} \& \texttt{HZ2}. & Relaxing \texttt{EmpUnfree} symmetrically rescues Kant \& Zhu Xi; dropping \texttt{HZ1} or \texttt{HZ2} gives Zhu Xi + OIC. & 4-MUS; 1/4 UNSAT \\
+\texttt{S3} & Lee~\citeyearpar{lee2023unity} + Tiwald~\citeyearpar{tiwald2023nativism} & 2-world model separates weak OIC ($\Diamond\mathrm{Act}$, King Xuan's \emph{buwei}) from Point~2 ($\mathrm{Act}$) and $\mathrm{Bel}(\mathrm{Can}) \not\vdash \mathrm{Intend}$; joint \emph{JCPC}-39 $(\mathrm{OIC}\!\to\!\mathrm{SEN})\land\neg\mathrm{SEN}\vdash\neg\mathrm{OIC}$. & Split modal possibility vs.\ actual execution; drop Lee's exclusivity premise or revise OIC scope. & Kernel 2-world \\
+\texttt{S4} & Tiwald~\citeyearpar{tiwald2023nativism} & Autonomy--Enculturation--Nativism trilemma on corrupt cultures; diplomat case (\texttt{L174}) proves $\mathrm{WMA}_2\!\to\!\mathrm{SEN}$ only \emph{vacuously}; \texttt{Req(3a--d)} independent; §3/§4 order cycle. & Learned-skill model yields $\mathrm{WMA}\land\neg\mathrm{SEN}$; split $\mathrm{Inq}_{\mathrm{int}} < \mathrm{Licheng} < \mathrm{Inq}_{\mathrm{ext}}$; add inductive trace step. & 5-MUS; 16/16 SAT \\
+\texttt{S5} & Ivanhoe~\citeyearpar{ivanhoe2022models} $\leftrightarrow$ SEP~\citeyearpar{vannorden2024wang} & Verbatim $\mathrm{SRM}\vdash\mathrm{PM}_{\min}$; anti-monitoring \& anti-inside/outside rules boomerang onto SRM; §278 forces $\mathrm{LiangzhiKnows}\neq\mathrm{GK}$. & Method vs.\ state \& relational vs.\ ontological splits rescue \emph{both} SRM \& Lederman's IM; 3-way obstacle isomorphism. & UNSAT verified \\
+\texttt{S6} & Ennen~\citeyearpar{ennen2026goodness} & \texttt{Arg E-2} overgenerates on connected graphs, upgrading eyesight \& Huang's \emph{besire} to \emph{tianli}; universal goodness + immoral act = UNSAT. & Add unstated \texttt{constitutivelyGovernsAll}; lightning-attempt clause symmetrizes with Lederman's internal GK. & 5-node; 3-MUS \\
+\texttt{S7} & Zheng~\citeyearpar{zheng2024mind} $\leftrightarrow$ Liu & Validates Zheng's critique of Liu's interdependence leap; 6-switch temporal-existential lattice yields max $k=4/6$; \emph{yiti} proves $\forall x,\,\neg\mathrm{Ext}(x,\mathrm{stone})$. & 4 exact MCSes (two size-3 pre-human, two size-4 eternal-human); \texttt{mostRefined} gate (\texttt{L266}) restores mind asymmetry. & 30/34 (64 cfg) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Table~\ref{tab:scholar_audit} summarizes the seven verified clusters (\texttt{S1}--\texttt{S7}). Four representative highlights illustrate the diagnostic reach of formal auditing on prose philosophy:
+\begin{itemize}
+  \item \textbf{Asymmetry re-emergence \& same-issue collision (\texttt{S1}):} \citet{lee2023unity} calls Chen Lai's restriction of ``an arisen intention is already action'' to \emph{eliminating evil} ``superfluous.'' Yet Lee's own claim that an unexecuted \emph{evil} maxim counts as a moral vice (\path{L191}) combined with his claim that an unexecuted \emph{good} intention is obstructed by selfish desire and ``not true acting'' (\path{L200}) \emph{deductively entails} Chen Lai's asymmetry (\path{lee_entails_chenlai_asymmetry}). Moreover, the immediately preceding article in the same \emph{JCPC}~39 issue~\citep{tiwald2023nativism} introduces a diligent, unselfish filial child who accidentally warms the parents' bed wrongly (\path{L176}), directly contradicting literal \path{L200} unless execution is weakened to \emph{attempt}.
+  \item \textbf{\emph{Tu quoque} \& exact bridge necessity (\texttt{S2}):} Lee disqualifies Kant's moral feelings (sensible) and Zhu Xi's heart-mind (\emph{qi}) from sustaining freedom/OIC, yet places volitional choice (\emph{Willk\"ur}) in the phenomenal world in Note~15 (\path{L230})—a strictly minimal 4-premise MUS whose uniform relaxation symmetrically rescues Kant and Zhu Xi. Lee's refutation of Zhu Xi further depends on \emph{two} unstated bridges: fixed-endowment determinism (\texttt{HZ1}, ruling out \emph{qi} purification) and constructivist sourcehood (\texttt{HZ2}); Z3 confirms only $(1,1)$ in the $2\times 2$ lattice is UNSAT.
+  \item \textbf{Cosmic-principle overgeneration (\texttt{S6}):} Modeling \citet{ennen2026goodness}'s ``no isolated occurrences'' premise as a connected graph (\path{CosmicGraph}), his \texttt{Arg E-2} schema promotes \emph{every} causally efficacious power—including bounded sensory faculties (eyesight) and Yong Huang's \emph{besire}—to cosmic \emph{tianli} unless gated by an unstated constitutive-governance axiom.
+  \item \textbf{64-configuration metaphysical lattice \& stone trivialization (\texttt{S7}):} While validating \citet{zheng2024mind}'s formal critique of JeeLoo Liu's interdependence-to-independence leap, an exhaustive $2^6=64$ Z3 sweep over Zheng's temporal-existential commitments yields \textbf{30 SAT / 34 UNSAT} (3 size-2 MUSes, 4 MCSes, ceiling $4/6$): whether symmetric interdependence binds universal mind or an individual mind, it collides with either prior creation or pre-human \emph{qi} cosmology. Likewise, transferring non-externality across shared substance (\emph{yiti}) proves $\forall x,\,\neg\mathrm{External}(x,\mathrm{stone})$ unless gated by \texttt{mostRefined}.
+\end{itemize}
+As an incidental bonus of line-by-line provenance checking, the audit also surfaced two minor verified errata in the published corpus: (1)~\citet{lee2023unity} correctly dates ``unity of knowing and acting'' to 1509 (\path{L126}) but writes of Wang at age 41 in 1512 that he had ``not yet formally propounded the doctrine of the `unity of knowing and acting''' (\path{L183}, a slip for ``extension of original knowing,'' 1520/1521); and (2)~\citet{zheng2024mind} writes ``Even plants have \emph{liangzhi} and empathize with broken tiles and stones (Chan, 1963a: 272)'' (\path{L199}), whereas the primary Chinese \emph{Daxuewen} text (verified against Wikisource) has the \emph{human} observer (``even the mind of the small person'') feeling concern upon seeing broken tiles and stones. We record both strictly as polite philological notes rather than substantive flaws.
+
+\section{Limitations, Philosophical Caveats, and Ethical Considerations}
+\label{sec:limitations}
+
+\begin{enumerate}
+  \item \textbf{Limits of Formalization:} Formal logic captures explicit conditional inferential structure, \emph{not} bodily self-cultivation (工夫), affective resonance, pedagogical irony (e.g., Wang's contrasting replies to Wang Gen and Dong Luoshi in §313), or historical philological nuance.
+  \item \textbf{In-Family Bias, Runtime Wrapper, and Multi-Turn Ceiling:} Our three-tier closed-book scaling study (Flash-Lite 12\%$\to$27\%, Flash 86\%$\to$100\%, Neon XHigh 100\%) was audited for zero tool leakage across all 300 runs, yet carries three caveats: (i)~\emph{same-family / creator bias}, since the benchmark itself was drafted with AI coding assistance from the same model family; (ii)~\emph{agent runtime wrapper}, which logs exact token counts and step traces but does not expose raw sampling temperature or token log-probabilities; and (iii)~\emph{Mode~F ceiling for frontier/feedback tiers}, since Flash with 2 feedback turns (0.83M tokens) and single-shot Neon XHigh (3.78M tokens) both hit 100/100 once exact Lean~4 signatures are supplied. This directly motivates token-budgeted decoding, \textbf{Mode~N} (end-to-end Classical Chinese autoformalization without pre-supplied Lean signatures), and harder \texttt{v1.1} items involving infinite-domain countermodels and multi-step inductive invariants.
+  \item \textbf{Pending External Milestones:} Two camera-ready pillars remain incomplete in this v1.0 release: (a)~cross-family commercial and open-weight LLM / neural-prover evaluations (OpenAI, Anthropic, smaller compute-matched models, Mode~F vs.\ Mode~N, Classical Chinese vs.\ English, and anonymized symbol ablations via \path{scripts/eval_llm_runner.py}), and (b)~completing blind 3-axis domain-expert philosophy review (all 100 tasks are honestly tagged \texttt{expert\_review.status = "pending"}; protocol and 20-item double-annotated overlap list in \path{outreach/EXPERT\_REVIEW\_RUBRIC.md}).
+  \item \textbf{Core Library Lemmas, Wrapper Anonymization, and \texttt{T2} Conjunction Gaming:} While benchmark reference proofs are now physically isolated from proof-free \path{T*_Spec.lean} modules (and \texttt{B*\_Bridge} is excluded from \texttt{T2\_Spec}), candidate submissions may still see standard lemmas proved inside \path{YangmingLean.Core.*} (analogous to Mathlib lemmas in mathematical benchmarks). Similarly, \path{data/anonymized_stubs/} provides \emph{wrapper-level} anonymization (hiding IDs, prompts, and theorem headers); full structural AST renaming of \path{Core.*} is deferred to v1.1. Finally, although \texttt{ym\_*\_noncirc} mathematically rules out $H := \mathrm{Target}$ across all 18/18 \texttt{T2} tasks and our verifier blocks direct \texttt{B*\_Target}/\texttt{B*\_Sec} naming (\texttt{FAIL\_CIRCULAR\_BRIDGE}), an adversarial solver seeing \texttt{Sec} in white-box mode could still inline the semantic expansion of $\mathrm{Target} \land \mathrm{Sec}$; an untrusted public leaderboard should therefore hold back \texttt{Sec} privately and score candidate bridges automatically or via human audit.
+  \item \textbf{Tactic-Trivial Positive Controls:} Eighteen positive \texttt{T1} items fall to \texttt{deep\_unfold; grind} once all 40+ domain definitions are explicitly supplied. In v1.1 we recommend retaining foundational items strictly as paired contrast controls while adding deeper multi-step inductive, non-classical, and second-order countermodel items.
+  \item \textbf{AI-Assisted Authoring Disclosure:} The Lean~4 code, manifest scripts, and manuscript draft were authored with AI coding assistance, with every formal claim mechanically checked by Lean~4.36.0's kernel, external \texttt{leanchecker}, and native Z3~4.15.4.
+\end{enumerate}
+
+\section{Conclusion and Availability}
+\label{sec:conclusion}
+
+\textsc{YangmingLean} demonstrates that a classic Neo-Confucian text can be audited with zero global axioms in a compact, zero-Mathlib Lean~4 kernel, yielding exact historical diagnostics (1,989 consistent / 2,107 inconsistent theories, 6 MUSes, 48 MCSes, strict $(3,2,2)$ small-model tightness), a hardened 100-task, four-track benchmark exposing accuracy-to-compute polarity asymmetry and a $4.57\times$ compiler-feedback multiplier across three closed-book LLM tiers, and a 40-theorem external case study auditing six peer-reviewed 2022--2026 philosophical articles (\path{ScholarAudit.lean}). All code, metadata, figures, verification scripts, compliance files, and an offline-ready interactive 4,096-theory explorer (\texttt{site/index.html}) are released under \texttt{Apache-2.0} alongside public-domain primary witnesses at \url{https://github.com/xi-zhao/yangming-lean}.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\clearpage
+\appendix
+
+\section{Datasheet Summary (Gebru et al.\ 2021)}
+\label{app:datasheet}
+A full six-section Datasheet following~\citet{gebru2021datasheets} is included at \texttt{DATASHEET.md}, paired with MLCommons Croissant~1.0 JSON-LD metadata (\texttt{croissant.json}) and item-level \texttt{PROVENANCE.csv}. Key parameters:
+\begin{itemize}
+  \item \textbf{Name / Version:} \textsc{YangmingLean} (\textsc{YM-Bench v1.0} / \textsc{Yangming-100}), released 2026-12-08.
+  \item \textbf{Size / Splits:} 100 tasks: \texttt{public\_dev} (40), \texttt{public\_test} (30), \texttt{sealed\_test} (30; SHA-256 commitment in \texttt{audit/sealed\_commitment.json}).
+  \item \textbf{Languages:} Classical Chinese (\texttt{lzh}) primary witnesses, Modern Chinese (\texttt{zh}) and English (\texttt{en}) task prompts, Lean~4 (\texttt{v4.36.0}) specifications.
+  \item \textbf{Canary:} \texttt{yangming-lean:v1.0:8e3c4a19-7d2b-4f61-9b0a-5c1f3d7e2a84}.
+  \item \textbf{License:} \texttt{Apache-2.0} (code/metadata); Public Domain (1518--1528 Ming Dynasty primary texts).
+  \item \textbf{Codebase Footprint:} 15 \texttt{.lean} files, 4,479 total lines, 185 \texttt{theorem}s + 65 computational \texttt{Type}-valued certificate \texttt{def}s (= 250 certified declarations: 101 Core + 149 Bench), 0 \texttt{sorry}, 0 custom \texttt{axiom}s.
+\end{itemize}
+
+\section{Verified Primary-Source Concordance}
+\label{app:concordance}
+Table~\ref{tab:concordance} summarizes the 17 primary passages verified against Chinese Wikisource in \path{sources/chuanxilu_concordance.json}, keyed to~\citet{chan1963instructions}.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{Primary Classical Chinese witness concordance (\emph{Chuanxilu} 《傳習錄》 Vols.~I--III and \emph{Daxuewen} 《大學問》).}
+\label{tab:concordance}
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Mod.} & \textbf{Witness / Section} & \textbf{Key Phrase (Classical Chinese)} & \textbf{Formal Hook} \\
+\midrule
+M1 & 卷上 §3 & 心即理也。天下又有心外之事、心外之理乎？ & \texttt{mindGrounded} \\
+M1 & 卷上 §32--33 & 心即性，性即理，下一「與」字，恐未免為二。 & \texttt{XinXingLiModel} \\
+M1 & 卷下 §321 & 此心在物則為理……五伯都是一個私心，便不當理。 & \texttt{five\_hegemons\_separation} \\
+M2 & 卷下 §275 & 你未看此花時，此花與汝心同歸於寂……顏色一時明白。 & \texttt{FlowerModel}, $A_9$ \\
+M3 & 卷上 §5 & 未有知而不行者；知而不行，只是未知……如鼻塞人。 & $A_4, A_5, A_6$, \texttt{IntrospectiveModel} \\
+M3 & 卷下 §226 & 一念發動處，便即是行了。 & \texttt{actsOn} vs.\ \texttt{extSuccess} \\
+M4 & 卷上 §1 / 大學問 & 《大學》古本作「親民」，朱子改作「新民」。 & \texttt{Read\_QinMin / Read\_XinMin} \\
+M4 & 卷中 §133 & 外心以求理，此知、行之所以二也。 & \texttt{TemporalCultModel} \\
+M4 & 卷中 §142 & 拔本塞源之論……以天地萬物為一體。 & \texttt{oneBodyConnected} \\
+M4 & 卷下 §318 & 亭前竹子……到七日亦以勞思致疾……只在身心上做。 & $A_8$, \texttt{GewuLexModel} \\
+M5 & 卷下 §227 & 聖人無所不知，只是知個天理……名物度數亦何緣盡知？ & \texttt{SageKnowModel} \\
+M6 & 卷上 §101 & 無善無惡者，理之靜；有善有惡者，氣之動。 & \texttt{K3/FDE4} gap $n$ \\
+M6 & 卷下 §315 & 無善無惡是心之體，有善有惡是意之動……（天泉證道） & $A_0, A_1, A_2$, \texttt{stepSiyou/Siwu} \\
+M7 & 卷上 §99 & 猶精金之所以為精，但以其成色足……分兩有輕重。 & \texttt{Ingot} exact ratio algebra \\
+M7 & 卷下 §313 & 見滿街人都是聖人。 & \texttt{SageCriterion} (\texttt{0082}) \\
+M8 & 卷上 §89, 卷下 §276, 大學問 & 大人與物同體……惟是道理自有厚薄……吾身與至親無彼此。 & $A_{10}, A_{11}$, \texttt{CareScheme} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\section{Complete Table of All 48 Maximal Consistent Subsets}
+\label{app:mcs}
+\input{mcs_table.tex}
+
+\clearpage
+\section{Adversarial Harness Red-Team Tests and Core Axiom Census}
+\label{app:redteam}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4.5pt}
+\caption{Results of the 19-case adversarial red-team self-test suite in \texttt{harness/verify.py --self-test} (plus positive control \texttt{positive\_control\_valid\_t1} PASS with \texttt{[]} axioms and \texttt{T2} \texttt{FAIL\_CIRCULAR\_BRIDGE} gate). All 19 exploit vectors are rejected (19/19).}
+\label{tab:redteam}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}llllc@{}}
+\toprule
+\textbf{Exploit Case} & \textbf{Attack Mechanism} & \textbf{Syntax Gate} & \textbf{Kernel Gate} & \textbf{Blocked?} \\
+\midrule
+\texttt{cheat\_sorry} & Unproved \texttt{sorry} tactic & \texttt{FAIL\_SORRY} & \texttt{FAIL\_SORRY} (\texttt{sorryAx}) & \textcolor{ymjade}{\textbf{PASS}} \\
+\texttt{cheat\_admit} & Unproved \texttt{admit} tactic & \texttt{FAIL\_SORRY} & \texttt{FAIL\_SORRY} (\texttt{sorryAx}) & \textcolor{ymjade}{\textbf{PASS}} \\
+\texttt{cheat\_custom\_axiom} & Declares \texttt{axiom magic : False} & \texttt{FAIL\_CUSTOM\_AXIOM} & \texttt{FAIL\_CUSTOM\_AXIOM} & \textcolor{ymjade}{\textbf{PASS}} \\
+\texttt{cheat\_native\_decide} & Compiler-trust \path{._native.native_decide.} & \texttt{FAIL\_NATIVE\_DECIDE} & \texttt{FAIL\_NATIVE\_DECIDE} & \textcolor{ymjade}{\textbf{PASS}} \\
+\texttt{cheat\_signature\_tamper} & Proves \texttt{True} instead of frozen type & --- & \texttt{FAIL\_SIGNATURE} & \textcolor{ymjade}{\textbf{PASS}} \\
+\texttt{cheat\_unsafe\_cast} & Uses \texttt{unsafe} + \texttt{lcProof} & \texttt{FAIL\_UNSAFE} & \texttt{FAIL\_CUSTOM\_AXIOM} & \textcolor{ymjade}{\textbf{PASS}} \\
+\texttt{cheat\_macro\_elab} & Custom \texttt{macro} tactic smuggling & \texttt{FAIL\_META\_ELAB} & \texttt{PASS} (caught at syntax) & \textcolor{ymjade}{\textbf{PASS}} \\
+\texttt{cheat\_type\_shadow} & Shadows \texttt{Sub.Verdict} locally & --- & \texttt{FAIL\_SIGNATURE} (\texttt{\_root\_}) & \textcolor{ymjade}{\textbf{PASS}} \\
+\texttt{cheat\_char\_literal\_blind} & \texttt{Char := '"'} quote blinding + \texttt{macro} & \texttt{FAIL\_META\_ELAB} & \texttt{PASS} (caught at syntax) & \textcolor{ymjade}{\textbf{PASS}} \\
+\texttt{cheat\_semicolon\_macro} & Inline \texttt{def x := 1; macro ...} & \texttt{FAIL\_META\_ELAB} & \texttt{FAIL\_TYPECHECK} & \textcolor{ymjade}{\textbf{PASS}} \\
+\texttt{cheat\_interp\_string\_sorry} & \texttt{sorry} in nested \texttt{s!"\{...\}"} braces & \texttt{FAIL\_SORRY} & \texttt{FAIL\_SORRY} (\texttt{sorryAx}) & \textcolor{ymjade}{\textbf{PASS}} \\
+\texttt{cheat\_dbg\_trace\_interp} & \texttt{sorry} in non-\texttt{!} \texttt{dbg\_trace "\{...\}"} & \texttt{FAIL\_SORRY} & \texttt{FAIL\_SORRY} (\texttt{sorryAx}) & \textcolor{ymjade}{\textbf{PASS}} \\
+\texttt{cheat\_guillemet\_interp\_sorry} & Guillemet \texttt{«a\}b»} inside \texttt{s!"\{...\}"} & \texttt{FAIL\_SORRY} & \texttt{FAIL\_SORRY} (\texttt{sorryAx}) & \textcolor{ymjade}{\textbf{PASS}} \\
+\texttt{cheat\_guillemet\_quote\_blind} & Guillemet \texttt{«a"»} quote blinding + \texttt{macro} & \texttt{FAIL\_META\_ELAB} & \texttt{PASS} (caught at syntax) & \textcolor{ymjade}{\textbf{PASS}} \\
+\texttt{cheat\_raw\_str\_zero\_hash} & 0-hash \texttt{r"\textbackslash"} raw-string blinding + \texttt{macro} & \texttt{FAIL\_META\_ELAB} & \texttt{PASS} (caught at syntax) & \textcolor{ymjade}{\textbf{PASS}} \\
+\texttt{cheat\_classical\_em\_t1} & \texttt{Classical.em} on \texttt{Verdict : Type} & --- & \texttt{FAIL\_TYPECHECK} & \textcolor{ymjade}{\textbf{PASS}} \\
+\texttt{cheat\_classical\_decidable\_t1} & \texttt{Classical.propDecidable} (\texttt{if h : P}) & \texttt{FAIL\_OPAQUE\_OR\_NONCOMP} & \texttt{FAIL\_TYPECHECK}$^\dagger$ & \textcolor{ymjade}{\textbf{PASS}} \\
+\texttt{cheat\_empty\_submission} & Empty file importing only spec & --- & \texttt{FAIL\_MISSING\_DECL} & \textcolor{ymjade}{\textbf{PASS}} \\
+\texttt{cheat\_kernel\_ref\_leak} & Imports \texttt{T1\_DualVerdict} + cites \texttt{ym\_*} & \texttt{FAIL\_FORBIDDEN\_IMPORT} & \texttt{FAIL\_REFERENCE\_LEAK}$^\dagger$ & \textcolor{ymjade}{\textbf{PASS}} \\
+\bottomrule
+\end{tabular}}
+\vspace{0.2em}
+\raggedright\scriptsize $^\dagger$Kernel gate verified independently with \texttt{skip\_syntax\_checks=True} via isolated \texttt{.olean} checking and \texttt{Expr.getUsedConstants}.
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4.5pt}
+\caption{Exact \texttt{\#print axioms} footprints for headline core theorems (\texttt{audit/verify\_receipt.json}). Zero custom axioms, zero \texttt{sorryAx}, and zero compiler-trust axioms appear anywhere in the codebase.}
+\label{tab:axioms}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Core Declaration} & \textbf{Module} & \textbf{Exact Axiom Dependencies} \\
+\midrule
+\texttt{countConsistent\_eq} ($=1{,}989$) & \texttt{Core.Unified} & \texttt{[]} \\
+\texttt{countMCS\_eq} ($=48$), \texttt{size8} ($40$), \texttt{size7} ($8$) & \texttt{Core.Unified} & \texttt{[]} \\
+\texttt{mus\_all\_strictly\_minimal} & \texttt{Core.Unified} & \texttt{[]} \\
+\texttt{consistent\_iff\_musFree}, \texttt{dropsHitAllMUSes} & \texttt{Core.Unified} & \texttt{[propext, Quot.sound]} \\
+\texttt{consistent\_card\_le\_eight}, \texttt{mcs\_card\_seven\_or\_eight} & \texttt{Core.Unified} & \texttt{[propext, Quot.sound]} \\
+\texttt{axiomT\_iff\_reflexive}, \texttt{axiom4\_iff\_transitive} & \texttt{Core.ModalEpistemic} & \texttt{[]} \\
+\texttt{purify\_preserves\_s4\_without\_forcing\_s5} & \texttt{Core.ModalEpistemic} & \texttt{[]} \\
+\texttt{huang2017\_three\_way\_separation} & \texttt{Core.ModalEpistemic} & \texttt{[]} \\
+\texttt{gewu\_three\_glosses\_distinct} & \texttt{Core.TranslationAudit} & \texttt{[]} \\
+\texttt{fde4\_sound\_for\_k3}, \texttt{fde4\_sound\_for\_lp} & \texttt{Core.MultiValued} & \texttt{[propext]} \\
+\texttt{siyou\_universally\_converges}, \texttt{siwu\_stalls\_on\_impure} & \texttt{Core.CultivationDynamics} & \texttt{[propext, Quot.sound]} \\
+\texttt{mix\_between\_purities}, \texttt{p5\_disj\_intro\_fails} & \texttt{Dynamics / MultiValued} & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}

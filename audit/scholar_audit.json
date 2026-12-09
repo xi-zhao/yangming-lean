@@ -1,0 +1,234 @@
+{
+  "schema_version": "1.0",
+  "date": "2026-12-08",
+  "corpus": [
+    {
+      "id": "ivanhoe2022",
+      "author": "Philip J. Ivanhoe",
+      "year": 2022,
+      "venue": "JCPC Vol. 38, pp. 43-65",
+      "doi": "10.22916/jcpc.2022..38.43"
+    },
+    {
+      "id": "tiwald2023",
+      "author": "Justin Tiwald",
+      "year": 2023,
+      "venue": "JCPC Vol. 39, pp. 65-90",
+      "doi": "10.22916/jcpc.2023..39.65"
+    },
+    {
+      "id": "lee2023",
+      "author": "Ming-huei Lee",
+      "year": 2023,
+      "venue": "JCPC Vol. 39, pp. 91-128",
+      "doi": "10.22916/jcpc.2023..39.91"
+    },
+    {
+      "id": "zheng2024",
+      "author": "Zemian Zheng",
+      "year": 2024,
+      "venue": "Asian Journal of Philosophy 3:62, pp. 1-8",
+      "doi": "10.1007/s44204-024-00194-3"
+    },
+    {
+      "id": "vannorden2024",
+      "author": "Bryan W. Van Norden",
+      "year": 2024,
+      "venue": "Stanford Encyclopedia of Philosophy (rev. Sep 17, 2024)",
+      "url": "https://plato.stanford.edu/entries/wang-yangming/"
+    },
+    {
+      "id": "ennen2026",
+      "author": "Timo Ennen",
+      "year": 2026,
+      "venue": "JCPC Vol. 46, pp. 115-136",
+      "doi": "10.22916/jcpc.2026..46.115"
+    }
+  ],
+  "lean_kernel_audit": {
+    "file": "YangmingLean/ScholarAudit.lean",
+    "lines": 760,
+    "theorem_count": 40,
+    "sorry_count": 0,
+    "custom_axiom_count": 0,
+    "axiom_census": {
+      "[]": 33,
+      "['Classical.choice', 'Quot.sound', 'propext']": 2,
+      "['propext']": 5
+    },
+    "constructive_count": 38,
+    "theorems": {
+      "YangmingLean.ScholarAudit.S1_LeeChenTiwald.lee_entails_chenlai_asymmetry_constructive": [],
+      "YangmingLean.ScholarAudit.S1_LeeChenTiwald.lee_L200_conflicts_tiwald_child": [],
+      "YangmingLean.ScholarAudit.S1_LeeChenTiwald.lee_attempt_repair_sat": [],
+      "YangmingLean.ScholarAudit.S2_LeeNote15ZhuXi.note15_phenomenal_volition_unsat": [],
+      "YangmingLean.ScholarAudit.S2_LeeNote15ZhuXi.weakening_emp_unfree_rescues_kant_and_zhuxi": [],
+      "YangmingLean.ScholarAudit.S2_LeeNote15ZhuXi.lee_zhuxi_valid_with_bridges": [],
+      "YangmingLean.ScholarAudit.S2_LeeNote15ZhuXi.lee_zhuxi_bridges_both_necessary": [],
+      "YangmingLean.ScholarAudit.S3_ModalOICAndSyllogism.oic_does_not_entail_actuality_or_intention": [],
+      "YangmingLean.ScholarAudit.S3_ModalOICAndSyllogism.jcpc39_joint_syllogism": [],
+      "YangmingLean.ScholarAudit.S4_TiwaldNativism.autonomy_enculturation_nativism_trilemma": [],
+      "YangmingLean.ScholarAudit.S4_TiwaldNativism.vacuous_nonseparability": [],
+      "YangmingLean.ScholarAudit.S4_TiwaldNativism.learned_skill_separates_wma_from_sen": [],
+      "YangmingLean.ScholarAudit.S4_TiwaldNativism.req3_all_16_assignments_realizable": [],
+      "YangmingLean.ScholarAudit.S4_TiwaldNativism.sec3_sec4_cycle_unsat": [],
+      "YangmingLean.ScholarAudit.S4_TiwaldNativism.sec3_sec4_split_repair_sat": [],
+      "YangmingLean.ScholarAudit.S5_IvanhoeLedermanSEP.srm_entails_pm_minimal": [],
+      "YangmingLean.ScholarAudit.S5_IvanhoeLedermanSEP.ivanhoe_monitoring_rule_hits_srm": [],
+      "YangmingLean.ScholarAudit.S5_IvanhoeLedermanSEP.ivanhoe_inout_rule_hits_srm": [],
+      "YangmingLean.ScholarAudit.S5_IvanhoeLedermanSEP.charitable_split_rescues_both_srm_and_im": [],
+      "YangmingLean.ScholarAudit.S5_IvanhoeLedermanSEP.sec278_forces_liangzhi_neq_gk": [],
+      "YangmingLean.ScholarAudit.S5_IvanhoeLedermanSEP.sep_global_triad_unsat": [],
+      "YangmingLean.ScholarAudit.S6_EnnenCosmicLiangzhi.modal_leap_countermodel": [],
+      "YangmingLean.ScholarAudit.S6_EnnenCosmicLiangzhi.argE2_overgenerates_to_all_efficacious_powers": [],
+      "YangmingLean.ScholarAudit.S6_EnnenCosmicLiangzhi.argE2_contradicts_bounded_sense_power": [],
+      "YangmingLean.ScholarAudit.S6_EnnenCosmicLiangzhi.panbonism_or_fractured_cosmos": [],
+      "YangmingLean.ScholarAudit.S7_ZhengLiuIdealism.liu_interdependence_contradiction": [],
+      "YangmingLean.ScholarAudit.S7_ZhengLiuIdealism.liu_spinozistic_bridge_unsat": [],
+      "YangmingLean.ScholarAudit.S7_ZhengLiuIdealism.zheng_quadrilemma_univ_unsat": [],
+      "YangmingLean.ScholarAudit.S7_ZhengLiuIdealism.zheng_quadrilemma_ind_unsat": [],
+      "YangmingLean.ScholarAudit.S7_ZhengLiuIdealism.zheng_quadrilemma_ind_death_collapse": [],
+      "YangmingLean.ScholarAudit.S7_ZhengLiuIdealism.zheng_A3_A4_unsat": [],
+      "YangmingLean.ScholarAudit.S7_ZhengLiuIdealism.strict_identity_collapses_minds": [],
+      "YangmingLean.ScholarAudit.S7_ZhengLiuIdealism.shared_substance_trivializes_to_stone": [],
+      "YangmingLean.ScholarAudit.S1_LeeChenTiwald.lee_entails_chenlai_asymmetry": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "YangmingLean.ScholarAudit.S4_TiwaldNativism.va_base_does_not_entail_trace": [
+        "propext"
+      ],
+      "YangmingLean.ScholarAudit.S5_IvanhoeLedermanSEP.obstacle_schema_isomorphism": [
+        "propext"
+      ],
+      "YangmingLean.ScholarAudit.S6_EnnenCosmicLiangzhi.argE2_repair_with_constitutive_governance": [
+        "propext"
+      ],
+      "YangmingLean.ScholarAudit.S6_EnnenCosmicLiangzhi.attempt_symmetry_explicit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "YangmingLean.ScholarAudit.S7_ZhengLiuIdealism.zheng_repairs_sat": [
+        "propext"
+      ],
+      "YangmingLean.ScholarAudit.S7_ZhengLiuIdealism.clarity_gate_restores_mind_asymmetry": [
+        "propext"
+      ]
+    }
+  },
+  "z3_crosschecks": {
+    "S1_lee_chen_tiwald": {
+      "lee_L191_L200_entails_chenlai_asymmetry": true,
+      "lee_L200_conflicts_tiwald_child": true,
+      "attempt_repair_jointly_sat": true
+    },
+    "S2_lee_note15_zhuxi": {
+      "note15_sat_subsets": 15,
+      "note15_unsat_subsets": 1,
+      "note15_muses": [
+        [
+          "OIC",
+          "ImpNeedsFree",
+          "EmpUnfree",
+          "Note15_PhenomChoice"
+        ]
+      ],
+      "note15_mcs_count": 4,
+      "zhuxi_oic_bridge_grid": {
+        "HZ1=0,HZ2=0": "sat",
+        "HZ1=0,HZ2=1": "sat",
+        "HZ1=1,HZ2=0": "sat",
+        "HZ1=1,HZ2=1": "unsat"
+      }
+    },
+    "S4_tiwald_nativism": {
+      "trilemma_sat_subsets": 31,
+      "trilemma_unsat_subsets": 1,
+      "trilemma_strict_mus": [
+        [
+          "Exhaustive",
+          "CorruptCulture",
+          "WMA1",
+          "NoSEN",
+          "AntiSchol"
+        ]
+      ],
+      "trilemma_mcs_count": 5,
+      "req3_realizable_assignments": 16
+    },
+    "S5_S6_ivanhoe_ennen": {
+      "ivanhoe_srm_entails_pm_minimal": true,
+      "ennen_argE2_forces_eyesight_and_besire_to_tianli": true,
+      "ennen_panbonism_muses": [
+        [
+          "UnivGov_Tianli",
+          "SameGoodness",
+          "ImmoralActExists"
+        ]
+      ],
+      "ennen_panbonism_mcs_count": 3
+    },
+    "S7_zheng_6switch_lattice": {
+      "total_configs": 64,
+      "sat_count": 30,
+      "unsat_count": 34,
+      "max_consistent_size": 4,
+      "mus_count": 3,
+      "muses": [
+        [
+          "A1_UnivBeforeWorld",
+          "A2_Sym_Univ"
+        ],
+        [
+          "A2_Sym_Ind_p0",
+          "A3_PreHumanCosmos"
+        ],
+        [
+          "A3_PreHumanCosmos",
+          "A4_AnthroDep"
+        ]
+      ],
+      "mcs_count": 4,
+      "mcses": [
+        [
+          "A1_UnivBeforeWorld",
+          "A3_PreHumanCosmos",
+          "A4_UnivDep"
+        ],
+        [
+          "A2_Sym_Univ",
+          "A3_PreHumanCosmos",
+          "A4_UnivDep"
+        ],
+        [
+          "A1_UnivBeforeWorld",
+          "A2_Sym_Ind_p0",
+          "A4_AnthroDep",
+          "A4_UnivDep"
+        ],
+        [
+          "A2_Sym_Univ",
+          "A2_Sym_Ind_p0",
+          "A4_AnthroDep",
+          "A4_UnivDep"
+        ]
+      ],
+      "stone_nonexternality_forced": true
+    }
+  },
+  "verified_minor_published_errata": [
+    {
+      "paper": "Lee (2023, JCPC 39)",
+      "location": "L126 vs. L183",
+      "summary": "L126 dates 'unity of knowing and acting' to 1509 (year after 1508, age 37), whereas L183 (discussing 1512, age 41) writes Wang 'had not yet formally propounded the doctrine of the \"unity of knowing and acting\"' (slip for 'extension of original knowing', 1520/1521)."
+    },
+    {
+      "paper": "Zheng (2024, AJP 3:62)",
+      "location": "L199 (citing Chan 1963a: 272)",
+      "summary": "Writes 'Even plants have liangzhi and empathize with broken tiles and stones (Chan, 1963a: 272)'; in Wang's Daxuewen (Chan 1963a: 272), it is human beings (even the mind of the small person) who feel concern and regret for broken tiles and stones, not plants."
+    }
+  ],
+  "elapsed_seconds": 1.105
+}

@@ -1,0 +1,6 @@
+name = "YangmingLean"
+version = "0.1.0"
+defaultTargets = ["YangmingLean"]
+
+[[lean_lib]]
+name = "YangmingLean"
