@@ -2,10 +2,14 @@
 
 **A zero-Mathlib Lean 4.36.0 unified formalization, exact 4,096-theory consistency atlas, and 100-task dual-polarity reasoning benchmark for Wang Yangming's philosophy (*Chuanxilu* 《传习录》 & *Daxuewen* 《大学问》).**
 
+[![alphaXiv](https://img.shields.io/badge/alphaXiv-2612.yangminglean-A83526.svg)](https://www.alphaxiv.org/abs/2612.yangminglean-dual-polarity-reasoning-benchmark)
+[![Live Explorer](https://img.shields.io/badge/Live%20Explorer-GitHub%20Pages-2F5475.svg)](https://xi-zhao.github.io/yangming-lean/)
 [![Lean 4.36.0](https://img.shields.io/badge/Lean-v4.36.0-25634E.svg)](lean-toolchain)
 [![Zero Mathlib](https://img.shields.io/badge/Mathlib-Zero%20Deps-2F5475.svg)](lakefile.toml)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-9A711C.svg)](LICENSE)
 [![Verified](https://img.shields.io/badge/YM--Bench-100%2F100%20Verified-25634E.svg)](audit/verify_receipt.json)
+
+**Paper (alphaXiv)**: [Abstract](https://www.alphaxiv.org/abs/2612.yangminglean-dual-polarity-reasoning-benchmark) · [PDF](https://www.alphaxiv.org/pdf/2612.yangminglean-dual-polarity-reasoning-benchmark) &nbsp;|&nbsp; **Interactive 4,096-Theory Explorer**: [xi-zhao.github.io/yangming-lean](https://xi-zhao.github.io/yangming-lean/)
 
 > **Methodological Disclaimer**: Every formal theorem, countermodel, and unsatisfiable core in this repository evaluates **conditional inferential structure** relative to explicitly tagged, zero-global-axiom definitions. We **never** claim that Lean 4 proves Wang Yangming, Zhu Xi, Wang Ji, or any philosophical tradition "true" or "false."
 
@@ -103,7 +107,10 @@ ANTHROPIC_API_KEY=sk-ant-... python3 scripts/eval_llm_runner.py \
   author       = {Xi Zhao},
   title        = {Chuanxilu in Lean 4: A Unified Formalization, Exact Consistency Atlas, and Dual-Polarity Reasoning Benchmark for Wang Yangming's Philosophy},
   year         = {2026},
-  howpublished = {\url{https://github.com/xi-zhao/yangming-lean}}
+  month        = dec,
+  howpublished = {alphaXiv preprint \texttt{2612.yangminglean-dual-polarity-reasoning-benchmark}},
+  url          = {https://www.alphaxiv.org/abs/2612.yangminglean-dual-polarity-reasoning-benchmark},
+  note         = {Code and interactive explorer: \url{https://github.com/xi-zhao/yangming-lean}}
 }
 ```
 
