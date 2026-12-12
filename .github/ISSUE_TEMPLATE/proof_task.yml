@@ -1,0 +1,76 @@
+name: Proof / Formalization Task
+description: Propose or track a Lean 4 theorem, countermodel, axiom reduction, YM-Bench item, or scholarly audit proof
+title: "[Proof]: "
+labels:
+  - proof
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form to propose or track a Lean 4 formalization task.
+        All merged proofs must remain **zero-Mathlib**, **zero-`sorry`**, **zero-`native_decide`**, and **zero-custom-axiom**, and evaluate conditional inferential structure under explicit definitions.
+  - type: dropdown
+    id: module
+    attributes:
+      label: Target Module
+      options:
+        - YangmingLean/Core
+        - YangmingLean/Bench (T1 Dual Verdict)
+        - YangmingLean/Bench (T2 Min Bridge)
+        - YangmingLean/Bench (T3 Competing Reading)
+        - YangmingLean/Bench (T4 Logical Pluralism)
+        - YangmingLean/ScholarAudit.lean
+        - New module / architecture proposal
+    validations:
+      required: true
+  - type: dropdown
+    id: task_kind
+    attributes:
+      label: Task Type
+      options:
+        - Prove new theorem or lemma
+        - Construct countermodel / refutation
+        - Reduce axioms (e.g., eliminate Classical.choice)
+        - Add or refine YM-Bench task / spec
+        - Scholarly passage or translation audit
+        - Refactor or simplify existing proof
+    validations:
+      required: true
+  - type: textarea
+    id: statement
+    attributes:
+      label: Target Statement or Formal Goal
+      description: Provide the candidate Lean 4 declaration signature, formal claim, or semantic specification.
+      placeholder: |
+        theorem example_goal ... : ... := by
+          -- goal outline
+      render: lean
+    validations:
+      required: true
+  - type: textarea
+    id: textual_grounding
+    attributes:
+      label: Textual / Philosophical Grounding
+      description: Cite relevant Chuanxilu / Daxuewen passages, scholarly articles, or explicit modeling assumptions (if applicable).
+    validations:
+      required: false
+  - type: input
+    id: axiom_budget
+    attributes:
+      label: Target Axiom Budget & Constraints
+      description: Expected `#print axioms` footprint and any benchmark isolation constraints.
+      placeholder: "e.g. [] (zero-axiom) or ⊆ {propext, Quot.sound}; proof-free T*_Spec.lean"
+    validations:
+      required: false
+  - type: checkboxes
+    id: acceptance
+    attributes:
+      label: Proof Hygiene Acceptance Criteria
+      options:
+        - label: No `sorry`, `admit`, `native_decide`, or custom `axiom` declarations
+          required: true
+        - label: Preserves zero-Mathlib policy and proof-free `T*_Spec.lean` / hidden `B*_Bridge` isolation
+          required: true
+        - label: Passes `lake build`, `lake env leanchecker`, and relevant `harness/verify.py` checks
+          required: true

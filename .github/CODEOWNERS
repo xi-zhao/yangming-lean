@@ -1,0 +1,12 @@
+# Default code owners for yangming-lean.
+# GitHub automatically requests review from owners listed here on pull requests.
+#
+# Co-founder / collaborator onboarding:
+# Once additional maintainers have write access, append their GitHub handles
+# to the default rule below (or add path-specific overrides):
+# * @xi-zhao @cofounder-handle
+# /YangmingLean/ @xi-zhao @cofounder-handle
+# /harness/ @xi-zhao @cofounder-handle
+# /.github/ @xi-zhao @cofounder-handle
+
+* @xi-zhao

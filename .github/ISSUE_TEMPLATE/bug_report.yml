@@ -1,0 +1,64 @@
+name: Bug Report
+description: Report a bug in Lean formalizations, verification harness, scripts, CI, or the interactive explorer
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting an issue in **yangming-lean**. Please include exact commands and Lean/Python diagnostics so collaborators can reproduce it cleanly.
+  - type: dropdown
+    id: component
+    attributes:
+      label: Affected Component
+      options:
+        - YangmingLean/Core (Unified / MultiValued / ModalEpistemic / CultivationDynamics / TranslationAudit / Certificate)
+        - YangmingLean/Bench (T*_Spec or reference proof modules)
+        - YangmingLean/ScholarAudit.lean
+        - harness/verify.py or schema/
+        - scripts/ or audit/ receipts
+        - site/ (Interactive Explorer), docs, or CI workflows
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Concise description of the bug or unexpected behavior.
+      placeholder: Describe the issue and link any relevant file paths or theorem names.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction Steps
+      description: Exact commands or minimal Lean snippet that reproduces the bug.
+      placeholder: |
+        1. Checkout commit ...
+        2. Run `lake build` or `python3 harness/verify.py ...`
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Behavior
+      description: What you expected to happen instead.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, `lean --version`, `python3 --version`, and `z3 --version` (if relevant).
+      placeholder: "e.g. macOS 15 / Ubuntu 24.04, Lean v4.36.0, Python 3.12, Z3 4.15.4"
+    validations:
+      required: false
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error Output / Logs
+      description: Paste relevant compiler, `leanchecker`, or harness output.
+      render: shell
+    validations:
+      required: false

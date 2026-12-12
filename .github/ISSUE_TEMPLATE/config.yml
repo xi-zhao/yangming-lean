@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Contributing & Proof Hygiene Guide
+    url: https://github.com/xi-zhao/yangming-lean/blob/main/CONTRIBUTING.md
+    about: Branching rules, Lean 4.36.0 verification commands, and proof hygiene standards.
+  - name: Interactive 4,096-Theory Explorer
+    url: https://xi-zhao.github.io/yangming-lean/
+    about: Browse the verified consistency atlas, MUSes, MCSes, and YM-Bench tasks online.
